@@ -76,13 +76,13 @@ DreamsAdConfig.init({
 ### 2. Place ad components
 
 ```html
-<dreams-ad-engine slot="top-1" auto-targeting></dreams-ad-engine>
-<dreams-ad-engine slot="box-1" auto-targeting></dreams-ad-engine>
+<dreams-ad-engine ad-slot="top-1" auto-targeting></dreams-ad-engine>
+<dreams-ad-engine ad-slot="box-1" auto-targeting></dreams-ad-engine>
 ```
 
 That's it. The component resolves network ID, ad unit path, size mapping, and APS configuration from `DreamsAdConfig` automatically.
 
-> **Race-safe:** Components using `slot` that mount before `init()` completes will wait automatically (up to 5s). This handles Next.js dynamic imports, lazy hydration, and async module loading without any special ordering.
+> **Race-safe:** Components using `ad-slot` that mount before `init()` completes will wait automatically (up to 5s). This handles Next.js dynamic imports, lazy hydration, and async module loading without any special ordering.
 
 ### Manual configuration (no config provider)
 
@@ -281,7 +281,7 @@ Override or extend with `slots` in `init()`.
 
 | Property        | Type    | Default       | Description                             |
 |-----------------|---------|---------------|-----------------------------------------|
-| `slot`          | String  | --            | Slot name from config (e.g., `"top-1"`) |
+| `ad-slot`       | String  | --            | Slot name from config (e.g., `"top-1"`) |
 | `networkId`     | String  | --            | GAM network ID (auto from config)       |
 | `adUnit`        | String  | --            | Ad unit path (auto from config)         |
 | `divId`         | String  | generated     | GPT container id. Kept when set; otherwise `div-gpt-ad-${adUnit}-${uuid}`. Must be unique on the page |
@@ -295,13 +295,13 @@ Override or extend with `slots` in `init()`.
 | `trackViewability` | Boolean | `false`    | Enable legacy IntersectionObserver tracking (deprecated) |
 | `showSkeleton`  | Boolean | `false`       | Show skeleton loader until ad renders   |
 
-When using `slot` with `DreamsAdConfig`, the component auto-resolves `networkId`, `adUnit`, `mapping`, `sizing`, `pubId`, and APS settings from the config provider.
+When using `ad-slot` with `DreamsAdConfig`, the component auto-resolves `networkId`, `adUnit`, `mapping`, `sizing`, `pubId`, and APS settings from the config provider.
 
 ### GPT Lifecycle
 
 The component manages GPT with the following sequence:
 
-1. **First component mounts** -- waits for `DreamsAdConfig.whenReady()` if config is pending, then calls `disableInitialLoad()`, applies `lazyLoad` and `threadYield` via `googletag.setConfig()` (falls back to `enableLazyLoad()` on older GPT versions), applies `centering` and `privacy`, then `enableServices()`. After services are enabled, registers interstitial/anchor out-of-page slots if configured (once only, guarded against re-registration).
+1. **First component mounts** -- waits for `DreamsAdConfig.whenReady()` if config is pending, then calls `disableInitialLoad()`, applies `lazyLoad` and `threadYield` via `googletag.setConfig()` (falls back to `enableLazyLoad()` on older GPT versions), applies `centering` and `privacy`, then `enableServices()`. After services are enabled, registers interstitial/anchor out-of-page slots if configured (once per pageview, registered again after SPA navigation).
 2. **Each component** -- defines a slot, registers size mapping, calls `display()` (register only), then `refresh()` (actual fetch)
 3. **With APS** -- `display()` registers the slot, `fetchBids()` requests bids, `setDisplayBids()` applies targeting, then `refresh()` fetches with bid data
 4. **On disconnect** -- destroys the GPT slot, removes all event listeners (slotRenderEnded, impressionViewable, slotVisibilityChanged), clears pending timeouts
@@ -535,7 +535,7 @@ export default function RootLayout({ children }) {
 import "@dreamsengine/dreams-ad-engine";
 
 export default function Ad({ slot }: { slot: string }) {
-  return <dreams-ad-engine slot={slot} auto-targeting />;
+  return <dreams-ad-engine ad-slot={slot} auto-targeting />;
 }
 ```
 
@@ -585,7 +585,7 @@ window.dfp = {
 Add `auto-targeting` to the component:
 
 ```html
-<dreams-ad-engine slot="top-1" auto-targeting></dreams-ad-engine>
+<dreams-ad-engine ad-slot="top-1" auto-targeting></dreams-ad-engine>
 ```
 
 The service polls for `window.dfp["@context"]` (max 20 retries at 100ms), builds targeting, caches per URL, and clears on navigation.
@@ -639,7 +639,7 @@ ViewabilityService.configure({
 });
 
 // Or enable per-component:
-// <dreams-ad-engine slot="top-1" track-viewability />
+// <dreams-ad-engine ad-slot="top-1" track-viewability />
 ```
 
 **Recommended (v0.5.0+):** Use native GPT events instead:
@@ -655,7 +655,7 @@ document.querySelector("dreams-ad-engine").addEventListener("ad:viewable", (e) =
 Shimmer placeholder while ads load. Dimensions auto-calculated from slot type and viewport.
 
 ```html
-<dreams-ad-engine slot="top-1" show-skeleton></dreams-ad-engine>
+<dreams-ad-engine ad-slot="top-1" show-skeleton></dreams-ad-engine>
 ```
 
 ```typescript
@@ -892,7 +892,7 @@ function App() {
     import("@dreamsengine/dreams-ad-engine");
   }, []);
 
-  return <dreams-ad-engine slot="top-1" auto-targeting />;
+  return <dreams-ad-engine ad-slot="top-1" auto-targeting />;
 }
 ```
 
@@ -914,7 +914,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <dreams-ad-engine :slot="slot" auto-targeting />
+  <dreams-ad-engine :ad-slot="slot" auto-targeting />
 </template>
 ```
 
@@ -945,7 +945,7 @@ In Nuxt, wrap with `<ClientOnly>`:
 
 ```html
 <!-- In templates -->
-<dreams-ad-engine slot="top-1" auto-targeting></dreams-ad-engine>
+<dreams-ad-engine ad-slot="top-1" auto-targeting></dreams-ad-engine>
 ```
 
 ### Vanilla HTML
@@ -957,8 +957,8 @@ In Nuxt, wrap with `<ClientOnly>`:
   DreamsAdConfig.init({ networkId: '270959339', sitePrefix: 'mysite' });
 </script>
 
-<dreams-ad-engine slot="top-1"></dreams-ad-engine>
-<dreams-ad-engine slot="box-1"></dreams-ad-engine>
+<dreams-ad-engine ad-slot="top-1"></dreams-ad-engine>
+<dreams-ad-engine ad-slot="box-1"></dreams-ad-engine>
 ```
 
 ---
