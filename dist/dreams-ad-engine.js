@@ -1788,7 +1788,7 @@ qt = function() {
   const s = () => {
     window.googletag.cmd.push(() => {
       if (window.dreamsAllSlots = window.dreamsAllSlots || [], window.dreamsSlotsToUpdate = window.dreamsSlotsToUpdate || [], window.googletag.pubadsReady === !0) return;
-      g.isInitialized() && g.getLazyLoad() || window.googletag.pubads().disableInitialLoad(), window.googletag.pubads().enableSingleRequest(), window.googletag.enableServices();
+      g.isInitialized() && g.getLazyLoad() || window.googletag.pubads().disableInitialLoad(), typeof window.googletag.setConfig == "function" ? window.googletag.setConfig({ singleRequest: !0 }) : window.googletag.pubads().enableSingleRequest(), window.googletag.enableServices();
     });
   }, t = () => {
     g.isInitialized() && (d.configApplied || (d.configApplied = !0, window.googletag.cmd.push(() => {

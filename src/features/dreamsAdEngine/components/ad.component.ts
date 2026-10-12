@@ -262,7 +262,11 @@ export class DreamsAdComponent extends LitElement {
         // documenting intent guards against future default changes and
         // matches Google's published best practice. Idempotent + must
         // precede the first display() call (we're still pre-display here).
-        window.googletag.pubads().enableSingleRequest();
+        if (typeof window.googletag.setConfig === "function") {
+          window.googletag.setConfig({ singleRequest: true });
+        } else {
+          window.googletag.pubads().enableSingleRequest();
+        }
 
         window.googletag.enableServices();
       });
