@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, loadEnv } from "vite";
 import { resolve } from "node:path";
 
@@ -32,6 +33,9 @@ export default ({ mode }) => {
 			},
 			cssCodeSplit: false,
 			chunkSizeWarningLimit: 1000,
+		},
+		test: {
+			environment: "happy-dom",
 		},
 	});
 };
