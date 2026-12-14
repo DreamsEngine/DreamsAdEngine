@@ -101,8 +101,10 @@ export interface AdConfigInit {
    * When set, each pageview's first ad request waits up to 300 ms for it and
    * sends it through `googletag.setConfig({ ipAddress })`; any other answer
    * or a timeout sends the request without it. Unset (default) changes
-   * nothing. An IP address is personal data: cover it in the privacy notice
-   * before turning this on.
+   * nothing. No request is made while `restrictDataProcessing`,
+   * `childDirectedTreatment` or `underAgeOfConsent` is on. Call `init()`
+   * before the first slot mounts. An IP address is personal data: cover it
+   * in the privacy notice before turning this on.
    */
   ipEndpoint?: string;
   /**

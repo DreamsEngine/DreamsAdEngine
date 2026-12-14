@@ -120,8 +120,9 @@ removals, no renames. Target version: `0.7.0`.
   each pageview's first ad requests (slots and out-of-page formats) wait
   at most 300 ms for it, then call `googletag.setConfig({ ipAddress })`,
   or `ipAddress: null` when the answer is missing or invalid. One
-  request per pageview, fetched again after SPA navigation, never
-  stored. New `DreamsAdConfig.getIpEndpoint()` and exported
+  request per pageview, fetched again after SPA navigation (the old
+  request is aborted), never stored, and skipped while a privacy flag
+  restricts processing. New `DreamsAdConfig.getIpEndpoint()` and exported
   `IpAddressService`.
 
 ### Changed

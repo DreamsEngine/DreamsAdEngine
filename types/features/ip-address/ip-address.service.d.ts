@@ -7,7 +7,13 @@
  * `googletag.setConfig({ ipAddress })`, or `ipAddress: null` when there is
  * none, and only then do the queued callbacks run. Google applies the value
  * only to ad requests made after the call. The payload is never kept past
- * the pageview: `reset()` on navigation makes the next `run()` fetch again.
+ * the pageview: `reset()` on navigation aborts the request in flight, and
+ * callbacks still waiting on it move to the next pageview's request.
+ *
+ * No request is made while a privacy flag restricts processing
+ * (`restrictDataProcessing`, `childDirectedTreatment`, `underAgeOfConsent`).
+ * `DreamsAdConfig.init()` must run before the first slot mounts; a slot that
+ * mounts earlier requests without the IP.
  */
 export declare class IpAddressService {
     #private;
@@ -16,6 +22,6 @@ export declare class IpAddressService {
      * pageview's IP has been set or skipped. Never throws or rejects.
      */
     static run(fn: () => void): void;
-    /** Forget the current pageview's request; called on SPA navigation. */
+    /** Start a new pageview: abort the request in flight; called on SPA navigation. */
     static reset(): void;
 }

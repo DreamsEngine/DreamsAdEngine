@@ -59,6 +59,8 @@ describe("ipEndpoint", () => {
     document.body.appendChild(document.createElement("dreams-ad-engine"));
     await vi.waitFor(() => expect(calls).toContain("out-of-page"));
     expect(fetchSpy).toHaveBeenCalledTimes(2);
-    expect(calls.indexOf(`ipAddress:${PAYLOAD}`)).toBeLessThan(calls.indexOf("out-of-page"));
+    const second = calls.indexOf(`ipAddress:${PAYLOAD}`);
+    expect(second).toBeGreaterThan(-1);
+    expect(second).toBeLessThan(calls.indexOf("out-of-page"));
   });
 });

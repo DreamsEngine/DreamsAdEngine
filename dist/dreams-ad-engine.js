@@ -1549,39 +1549,70 @@ E.config = zt, E.refreshTimer = null, E.running = !1, E.viewableSlots = /* @__PU
 let j = E;
 const ze = 300, xe = /^[A-Za-z0-9_-]{67,124}$/;
 class X {
+  static #i = null;
   static #t = null;
+  static #e = 0;
+  static #s = !1;
   /**
    * Run `fn` now when no endpoint is configured; otherwise once the current
    * pageview's IP has been set or skipped. Never throws or rejects.
    */
   static run(t) {
-    const e = g.isInitialized() ? g.getIpEndpoint() : null;
+    const e = this.#r();
     if (!e) {
-      t();
+      this.#s && this.#n(null), t();
       return;
     }
-    this.#t ??= this.#e(e), this.#t.then(t).catch((i) => f.warn("ad callback failed", i));
-  }
-  /** Forget the current pageview's request; called on SPA navigation. */
-  static reset() {
-    this.#t = null;
-  }
-  static async #e(t) {
-    const e = await this.#i(t);
-    window.googletag = window.googletag || { cmd: [] }, window.googletag.cmd.push(() => {
+    const i = this.#e;
+    this.#i ??= this.#o(e, i), this.#i.then(() => {
+      if (i !== this.#e) {
+        this.run(t);
+        return;
+      }
       try {
-        window.googletag.setConfig({ ipAddress: e });
-      } catch (i) {
-        f.warn("setConfig({ ipAddress }) failed", i);
+        t();
+      } catch (n) {
+        f.error("ad callback failed", n);
       }
     });
   }
-  static async #i(t) {
+  /** Start a new pageview: abort the request in flight; called on SPA navigation. */
+  static reset() {
+    this.#e++, this.#t?.abort(), this.#t = null, this.#i = null;
+  }
+  static #r() {
+    if (!g.isInitialized()) return null;
+    const t = g.getIpEndpoint();
+    if (!t) return null;
+    const e = g.getPrivacy();
+    return e?.restrictDataProcessing || e?.childDirectedTreatment || e?.underAgeOfConsent ? null : t;
+  }
+  static async #o(t, e) {
+    try {
+      const i = await this.#a(t);
+      e === this.#e && this.#n(i);
+    } catch (i) {
+      f.error("ipAddress setup failed", i);
+    }
+  }
+  static #n(t) {
+    this.#s = t !== null, window.googletag = window.googletag || { cmd: [] }, window.googletag.cmd.push(() => {
+      try {
+        window.googletag.setConfig({ ipAddress: t });
+      } catch (e) {
+        f.warn("setConfig({ ipAddress }) failed", e);
+      }
+    });
+  }
+  static async #a(t) {
     if (typeof fetch != "function" || typeof AbortController != "function")
       return null;
-    const e = new AbortController(), i = setTimeout(() => e.abort(), ze);
+    const e = new AbortController();
+    this.#t = e;
+    const i = setTimeout(() => e.abort(), ze);
     try {
       const n = await fetch(t, {
+        mode: "same-origin",
         credentials: "same-origin",
         cache: "no-store",
         signal: e.signal
@@ -1592,7 +1623,7 @@ class X {
     } catch {
       return null;
     } finally {
-      clearTimeout(i);
+      clearTimeout(i), this.#t === e && (this.#t = null);
     }
   }
 }
@@ -1854,10 +1885,10 @@ Gt = function() {
       const r = g.getTargeting();
       r && (e.targeting = r), Object.keys(e).length > 0 && (typeof window.googletag.setConfig == "function" ? window.googletag.setConfig(e) : i && window.googletag.pubads().enableLazyLoad(i)), g.getCentering() && window.googletag.pubads().setCentering(!0);
       const o = g.getPrivacy();
-      o && window.googletag.pubads().setPrivacySettings(o), X.run(
-        () => window.googletag.cmd.push(() => A(this, $, ct).call(this))
-      );
-    })));
+      o && window.googletag.pubads().setPrivacySettings(o);
+    }), X.run(
+      () => window.googletag.cmd.push(() => A(this, $, ct).call(this))
+    )));
   };
   s(), g.isInitialized() ? t() : g.whenReady().then(t).catch(() => {
   }), d._setupNavigationListeners();

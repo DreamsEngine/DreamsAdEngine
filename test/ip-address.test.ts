@@ -5,8 +5,8 @@ import { IpAddressService } from "../src/features/ip-address";
 const PAYLOAD = "A".repeat(43) + "b-_".repeat(10);
 const calls: string[] = [];
 
-const init = (ipEndpoint?: string) =>
-  DreamsAdConfig.init({ networkId: "1", sitePrefix: "s", ipEndpoint, force: true });
+const init = (ipEndpoint?: string, privacy?: Record<string, boolean>) =>
+  DreamsAdConfig.init({ networkId: "1", sitePrefix: "s", ipEndpoint, privacy, force: true });
 
 const respond = (status: number, body: unknown) =>
   vi.fn(async () => new Response(body === null ? null : JSON.stringify(body), { status }));
@@ -20,6 +20,7 @@ beforeEach(() => {
     cmd: { push: (fn: () => void) => fn() },
     setConfig: (c: { ipAddress?: string | null }) =>
       calls.push(`setConfig:${c.ipAddress}`),
+    pubads: () => ({ setPrivacySettings: () => {} }),
   } as any;
 });
 
@@ -49,7 +50,7 @@ describe("IpAddressService", () => {
     expect(calls).toEqual([`setConfig:${PAYLOAD}`, "display"]);
     expect(fetchSpy).toHaveBeenCalledWith(
       "/_aip",
-      expect.objectContaining({ credentials: "same-origin", cache: "no-store" }),
+      expect.objectContaining({ mode: "same-origin", credentials: "same-origin", cache: "no-store" }),
     );
   });
 
@@ -114,6 +115,53 @@ describe("IpAddressService", () => {
     expect(calls).toEqual([
       `setConfig:${PAYLOAD}`, "slot-1", "slot-2", `setConfig:${PAYLOAD}`, "slot-3",
     ]);
+  });
+
+  it("drops the old pageview's answer and moves its waiting callbacks to the new pageview", async () => {
+    init("/_aip");
+    const signals: AbortSignal[] = [];
+    const fetchSpy = vi.fn((_url: string, { signal }: RequestInit) => {
+      signals.push(signal as AbortSignal);
+      if (signals.length === 1) {
+        return new Promise<Response>((_resolve, reject) =>
+          signal?.addEventListener("abort", () => reject(new DOMException("", "AbortError"))),
+        );
+      }
+      return Promise.resolve(new Response(JSON.stringify({ ip: PAYLOAD })));
+    });
+    vi.stubGlobal("fetch", fetchSpy);
+    IpAddressService.run(() => calls.push("old-slot"));
+    IpAddressService.reset();
+    expect(signals[0].aborted).toBe(true);
+    IpAddressService.run(() => calls.push("new-slot"));
+    await settle();
+    await settle();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "new-slot", "old-slot"]);
+  });
+
+  it.each(["restrictDataProcessing", "childDirectedTreatment", "underAgeOfConsent"])(
+    "makes no request while %s is on",
+    (flag) => {
+      init("/_aip", { [flag]: true });
+      const fetchSpy = vi.fn();
+      vi.stubGlobal("fetch", fetchSpy);
+      IpAddressService.run(() => calls.push("display"));
+      expect(calls.filter((c) => c !== "setConfig:null")).toEqual(["display"]);
+      expect(fetchSpy).not.toHaveBeenCalled();
+    },
+  );
+
+  it("clears a sent IP once the endpoint is unset or privacy restricts it", async () => {
+    init("/_aip");
+    vi.stubGlobal("fetch", respond(200, { ip: PAYLOAD }));
+    IpAddressService.run(() => calls.push("page-1"));
+    await settle();
+    IpAddressService.reset();
+    DreamsAdConfig.setPrivacy({ restrictDataProcessing: true });
+    IpAddressService.run(() => calls.push("page-2"));
+    IpAddressService.run(() => calls.push("page-2b"));
+    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "page-1", "setConfig:null", "page-2", "page-2b"]);
   });
 
   it("never throws when a callback fails", async () => {

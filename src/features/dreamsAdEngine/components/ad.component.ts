@@ -338,11 +338,11 @@ export class DreamsAdComponent extends LitElement {
             .pubads()
             .setPrivacySettings(privacy as Record<string, boolean>);
         }
-
-        IpAddressService.run(() =>
-          window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
-        );
       });
+
+      IpAddressService.run(() =>
+        window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
+      );
     };
 
     enableGptServices();
