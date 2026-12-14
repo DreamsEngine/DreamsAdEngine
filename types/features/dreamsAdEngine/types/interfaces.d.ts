@@ -26,6 +26,8 @@ export interface PageSettingsConfig {
     /** Page-level key-value targeting. Keys merge across calls. */
     targeting?: Record<string, string | string[]>;
     singleRequest?: boolean;
+    /** Encrypted visitor IP (publisher-provided IP); `null` clears it. */
+    ipAddress?: string | null;
     /** Forward-compat escape hatch — unknown keys pass through to GPT. */
     [key: string]: unknown;
 }

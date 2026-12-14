@@ -114,6 +114,15 @@ removals, no renames. Target version: `0.7.0`.
   `history.replaceState`. The default keeps today's behaviour. New
   `DreamsAdConfig.getNavigationScope()` and exported `NavigationScope`
   type.
+- **`ipEndpoint` config option** (default unset): a same-origin URL
+  that returns the visitor's IP encrypted for Google
+  (`{"ip": "<payload>"}`, Google's publisher-provided IP). When set,
+  each pageview's first ad requests (slots and out-of-page formats) wait
+  at most 300 ms for it, then call `googletag.setConfig({ ipAddress })`,
+  or `ipAddress: null` when the answer is missing or invalid. One
+  request per pageview, fetched again after SPA navigation, never
+  stored. New `DreamsAdConfig.getIpEndpoint()` and exported
+  `IpAddressService`.
 
 ### Changed
 

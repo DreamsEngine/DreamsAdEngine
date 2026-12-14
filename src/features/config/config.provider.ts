@@ -80,6 +80,7 @@ export class DreamsAdConfig {
       collapseEmptyDivs: config.collapseEmptyDivs ?? "DISABLED",
       keepEmptyReserve: config.keepEmptyReserve ?? false,
       navigationScope: config.navigationScope ?? "href",
+      ipEndpoint: config.ipEndpoint || null,
       targeting: config.targeting || null,
     };
 
@@ -243,6 +244,11 @@ export class DreamsAdConfig {
   static getNavigationScope(): NavigationScope {
     this.assertInitialized();
     return this.instance!.navigationScope;
+  }
+
+  static getIpEndpoint(): string | null {
+    this.assertInitialized();
+    return this.instance!.ipEndpoint;
   }
 
   static getTargeting(): Record<string, string | string[]> | null {

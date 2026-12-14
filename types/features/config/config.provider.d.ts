@@ -33,6 +33,7 @@ export declare class DreamsAdConfig {
     static getCollapseEmptyDivs(): "DISABLED" | "AFTER_FETCH" | "BEFORE_FETCH";
     static getKeepEmptyReserve(): boolean;
     static getNavigationScope(): NavigationScope;
+    static getIpEndpoint(): string | null;
     static getTargeting(): Record<string, string | string[]> | null;
     /**
      * Update page-level targeting at runtime (e.g. on SPA route changes).

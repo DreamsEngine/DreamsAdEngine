@@ -13,6 +13,7 @@ import { Logger } from "../../logging";
 import { DreamsTargetingService } from "../../targeting";
 import { ViewabilityService } from "../../viewability";
 import { RefreshManager } from "../../refresh";
+import { IpAddressService } from "../../ip-address";
 import "../../skeleton/skeleton.component";
 
 let adStylesInjected = false;
@@ -91,6 +92,9 @@ export class DreamsAdComponent extends LitElement {
 
     // Reset per-pageview refresh state (counts, backfill, viewability)
     RefreshManager.resetPageview();
+
+    // The next pageview fetches its own encrypted IP
+    IpAddressService.reset();
   };
 
   /**
@@ -157,7 +161,9 @@ export class DreamsAdComponent extends LitElement {
     } else {
       DreamsAdComponent._handleNavigation();
       if (DreamsAdComponent.configApplied) {
-        window.googletag.cmd.push(() => this.#registerOutOfPageSlots());
+        IpAddressService.run(() =>
+          window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
+        );
       }
     }
   }
@@ -333,7 +339,9 @@ export class DreamsAdComponent extends LitElement {
             .setPrivacySettings(privacy as Record<string, boolean>);
         }
 
-        this.#registerOutOfPageSlots();
+        IpAddressService.run(() =>
+          window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
+        );
       });
     };
 
@@ -448,7 +456,7 @@ export class DreamsAdComponent extends LitElement {
     this.ready = true;
     // Wait for Lit to flush the ready render so dae-serving is in the DOM
     await this.updateComplete;
-    this.#renderSlot();
+    IpAddressService.run(() => this.#renderSlot());
   }
 
   async #resolveConfiguration() {

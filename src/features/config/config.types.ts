@@ -96,6 +96,16 @@ export interface AdConfigInit {
    */
   navigationScope?: NavigationScope;
   /**
+   * Same-origin URL that returns the visitor's IP encrypted for Google, as
+   * JSON `{"ip": "<payload>"}` (publisher-provided IP, Google's "Method 2").
+   * When set, each pageview's first ad request waits up to 300 ms for it and
+   * sends it through `googletag.setConfig({ ipAddress })`; any other answer
+   * or a timeout sends the request without it. Unset (default) changes
+   * nothing. An IP address is personal data: cover it in the privacy notice
+   * before turning this on.
+   */
+  ipEndpoint?: string;
+  /**
    * Page-level key-value targeting, applied once via
    * `googletag.setConfig({ targeting })` when GPT config is applied.
    * Update it on SPA route changes with `DreamsAdConfig.setPageTargeting()`.
@@ -127,5 +137,6 @@ export interface AdConfigData {
   collapseEmptyDivs: "DISABLED" | "AFTER_FETCH" | "BEFORE_FETCH";
   keepEmptyReserve: boolean;
   navigationScope: NavigationScope;
+  ipEndpoint: string | null;
   targeting: Record<string, string | string[]> | null;
 }

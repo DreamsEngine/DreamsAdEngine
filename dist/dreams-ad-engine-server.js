@@ -3,8 +3,8 @@ var d = (s) => {
 };
 var f = (s, i, t) => i.has(s) || d("Cannot " + t);
 var c = (s, i, t) => i.has(s) ? d("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(s) : i.set(s, t);
-var g = (s, i, t) => (f(s, i, "access private method"), t);
-const p = {
+var p = (s, i, t) => (f(s, i, "access private method"), t);
+const g = {
   enabled: "auto",
   prefix: "[DreamsAdEngine]",
   verbose: !1
@@ -13,7 +13,7 @@ const p = {
    * Configure the logger
    */
   static configure(i) {
-    this.config = { ...p, ...i };
+    this.config = { ...g, ...i };
   }
   /**
    * Log info message
@@ -106,7 +106,7 @@ const p = {
     return i !== "localhost" && !i.includes(".local") && !i.includes("127.0.0.1") && !i.includes("192.168.") && !i.includes("0.0.0.0");
   }
 };
-a.config = p;
+a.config = g;
 let n = a;
 const w = {
   "top-1": {
@@ -354,7 +354,7 @@ const e = class e {
   }
   static init(i) {
     var r;
-    if (g(r = e, l, h).call(r, i.debug), this.instance && !i.force) {
+    if (p(r = e, l, h).call(r, i.debug), this.instance && !i.force) {
       n.warn(
         "Already initialized. Use { force: true } to override."
       );
@@ -379,6 +379,7 @@ const e = class e {
       collapseEmptyDivs: i.collapseEmptyDivs ?? "DISABLED",
       keepEmptyReserve: i.keepEmptyReserve ?? !1,
       navigationScope: i.navigationScope ?? "href",
+      ipEndpoint: i.ipEndpoint || null,
       targeting: i.targeting || null
     }, this.readyResolve && (this.readyResolve(), this.readyResolve = null);
   }
@@ -468,6 +469,9 @@ const e = class e {
   }
   static getNavigationScope() {
     return this.assertInitialized(), this.instance.navigationScope;
+  }
+  static getIpEndpoint() {
+    return this.assertInitialized(), this.instance.ipEndpoint;
   }
   static getTargeting() {
     return this.assertInitialized(), this.instance.targeting;
