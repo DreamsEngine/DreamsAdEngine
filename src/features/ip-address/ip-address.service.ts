@@ -3,6 +3,13 @@ import { Logger } from "../logging";
 
 const TIMEOUT_MS = 300;
 const PAYLOAD = /^[A-Za-z0-9_-]{67,124}$/;
+const RESTRICTING = [
+  "restrictDataProcessing",
+  "childDirectedTreatment",
+  "underAgeOfConsent",
+  "nonPersonalizedAds",
+  "limitedAds",
+] as const;
 
 /**
  * Passes the visitor's encrypted IP to Google (publisher-provided IP,
@@ -16,70 +23,104 @@ const PAYLOAD = /^[A-Za-z0-9_-]{67,124}$/;
  * the pageview: `reset()` on navigation aborts the request in flight, and
  * callbacks still waiting on it move to the next pageview's request.
  *
- * No request is made while a privacy flag restricts processing
- * (`restrictDataProcessing`, `childDirectedTreatment`, `underAgeOfConsent`).
+ * No request is made while a privacy flag in `DreamsAdConfig` restricts
+ * processing (`restrictDataProcessing`, `childDirectedTreatment`,
+ * `underAgeOfConsent`, `nonPersonalizedAds`, `limitedAds`). Turning one on
+ * with `setPrivacy()`, or unsetting the endpoint, aborts the request and
+ * clears an IP already sent. Consent held only in a CMP is not seen.
  * `DreamsAdConfig.init()` must run before the first slot mounts; a slot that
  * mounts earlier requests without the IP.
  */
 export class IpAddressService {
   static #pending: Promise<void> | null = null;
+  static #settled = false;
   static #controller: AbortController | null = null;
+  static #waiting: Array<() => void> = [];
   static #generation = 0;
   static #sent = false;
+  static #listening = false;
 
   /**
    * Run `fn` now when no endpoint is configured; otherwise once the current
-   * pageview's IP has been set or skipped. Never throws or rejects.
+   * pageview's IP has been set or skipped, in the order `run()` was called.
+   * Never throws or rejects.
    */
   static run(fn: () => void): void {
+    this.#listen();
     const endpoint = this.#endpoint();
     if (!endpoint) {
-      if (this.#sent) this.#set(null);
+      this.#clear();
       fn();
       return;
     }
-    const generation = this.#generation;
-    this.#pending ??= this.#apply(endpoint, generation);
-    this.#pending.then(() => {
-      if (generation !== this.#generation) {
-        this.run(fn);
-        return;
-      }
+    this.#waiting.push(fn);
+    if (this.#settled) this.#flush();
+    else this.#pending ??= this.#apply(endpoint, this.#generation);
+  }
+
+  /**
+   * Start a new pageview; called on SPA navigation. Aborts the request in
+   * flight, and callbacks still waiting move to a fresh request.
+   */
+  static reset(): void {
+    this.#abort();
+    const endpoint = this.#endpoint();
+    if (!this.#waiting.length) return;
+    if (endpoint) this.#pending = this.#apply(endpoint, this.#generation);
+    else this.#flush();
+  }
+
+  static #listen(): void {
+    if (this.#listening) return;
+    this.#listening = true;
+    DreamsAdConfig.onChange(() => {
+      if (!this.#endpoint()) this.#clear();
+    });
+  }
+
+  static #abort(): void {
+    this.#generation++;
+    this.#controller?.abort();
+    this.#controller = null;
+    this.#pending = null;
+    this.#settled = false;
+  }
+
+  static #clear(): void {
+    if (this.#pending || this.#settled) this.#abort();
+    if (this.#sent) this.#set(null);
+    this.#flush();
+  }
+
+  static #flush(): void {
+    for (const fn of this.#waiting.splice(0)) {
       try {
         fn();
       } catch (e) {
         Logger.error("ad callback failed", e);
       }
-    });
-  }
-
-  /** Start a new pageview: abort the request in flight; called on SPA navigation. */
-  static reset(): void {
-    this.#generation++;
-    this.#controller?.abort();
-    this.#controller = null;
-    this.#pending = null;
+    }
   }
 
   static #endpoint(): string | null {
     if (!DreamsAdConfig.isInitialized()) return null;
     const endpoint = DreamsAdConfig.getIpEndpoint();
     if (!endpoint) return null;
-    const privacy = DreamsAdConfig.getPrivacy();
-    const restricted =
-      privacy?.restrictDataProcessing ||
-      privacy?.childDirectedTreatment ||
-      privacy?.underAgeOfConsent;
-    return restricted ? null : endpoint;
+    const privacy = DreamsAdConfig.getPrivacy() as Record<string, unknown> | null;
+    return RESTRICTING.some((flag) => privacy?.[flag]) ? null : endpoint;
   }
 
   static async #apply(endpoint: string, generation: number): Promise<void> {
+    let ipAddress: string | null = null;
     try {
-      const ipAddress = await this.#fetch(endpoint);
-      if (generation === this.#generation) this.#set(ipAddress);
+      ipAddress = await this.#fetch(endpoint);
     } catch (e) {
-      Logger.error("ipAddress setup failed", e);
+      Logger.error("ipAddress request failed", e);
     }
+    if (generation !== this.#generation) return;
+    this.#settled = true;
+    this.#set(this.#endpoint() ? ipAddress : null);
+    this.#flush();
   }
 
   static #set(ipAddress: string | null): void {
@@ -100,13 +141,28 @@ export class IpAddressService {
     }
     const controller = new AbortController();
     this.#controller = controller;
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<null>((resolve) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        resolve(null);
+      }, TIMEOUT_MS);
+    });
+    try {
+      return await Promise.race([this.#request(endpoint, controller.signal), timeout]);
+    } finally {
+      clearTimeout(timer);
+      if (this.#controller === controller) this.#controller = null;
+    }
+  }
+
+  static async #request(endpoint: string, signal: AbortSignal): Promise<string | null> {
     try {
       const res = await fetch(endpoint, {
         mode: "same-origin",
         credentials: "same-origin",
         cache: "no-store",
-        signal: controller.signal,
+        signal,
       });
       if (res.status !== 200) return null;
       const body: unknown = await res.json();
@@ -114,9 +170,6 @@ export class IpAddressService {
       return typeof ip === "string" && PAYLOAD.test(ip) ? ip : null;
     } catch {
       return null;
-    } finally {
-      clearTimeout(timer);
-      if (this.#controller === controller) this.#controller = null;
     }
   }
 }

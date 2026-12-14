@@ -42,6 +42,11 @@ export declare class DreamsAdConfig {
      */
     static setPageTargeting(targeting: Record<string, string | string[]>): void;
     static setPrivacy(config: PrivacyConfig): void;
+    /**
+     * Call `fn` after every `init()` and `setPrivacy()`, so services that
+     * depend on the endpoint or privacy flags can react at once.
+     */
+    static onChange(fn: () => void): void;
     static getSlot(slotName: string): SlotConfig | undefined;
     static getSlotMapping(slotName: string): DreamsAdMapping[];
     static getSlotSizing(slotName: string): number[][];

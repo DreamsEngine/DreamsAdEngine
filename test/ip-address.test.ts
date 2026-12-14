@@ -14,14 +14,15 @@ const respond = (status: number, body: unknown) =>
 const settle = () => new Promise((r) => setTimeout(r, 0));
 
 beforeEach(() => {
-  calls.length = 0;
-  IpAddressService.reset();
   window.googletag = {
     cmd: { push: (fn: () => void) => fn() },
     setConfig: (c: { ipAddress?: string | null }) =>
       calls.push(`setConfig:${c.ipAddress}`),
     pubads: () => ({ setPrivacySettings: () => {} }),
   } as any;
+  init();
+  IpAddressService.run(() => {});
+  calls.length = 0;
 });
 
 afterEach(() => {
@@ -137,7 +138,7 @@ describe("IpAddressService", () => {
     await settle();
     await settle();
     expect(fetchSpy).toHaveBeenCalledTimes(2);
-    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "new-slot", "old-slot"]);
+    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "old-slot", "new-slot"]);
   });
 
   it.each(["restrictDataProcessing", "childDirectedTreatment", "underAgeOfConsent"])(
@@ -147,7 +148,7 @@ describe("IpAddressService", () => {
       const fetchSpy = vi.fn();
       vi.stubGlobal("fetch", fetchSpy);
       IpAddressService.run(() => calls.push("display"));
-      expect(calls.filter((c) => c !== "setConfig:null")).toEqual(["display"]);
+      expect(calls).toEqual(["display"]);
       expect(fetchSpy).not.toHaveBeenCalled();
     },
   );
@@ -162,6 +163,58 @@ describe("IpAddressService", () => {
     IpAddressService.run(() => calls.push("page-2"));
     IpAddressService.run(() => calls.push("page-2b"));
     expect(calls).toEqual([`setConfig:${PAYLOAD}`, "page-1", "setConfig:null", "page-2", "page-2b"]);
+  });
+
+  it("sends null when privacy turns restrictive while the request is in flight", async () => {
+    init("/_aip");
+    vi.stubGlobal("fetch", respond(200, { ip: PAYLOAD }));
+    IpAddressService.run(() => calls.push("slot-1"));
+    DreamsAdConfig.setPrivacy({ restrictDataProcessing: true });
+    IpAddressService.run(() => calls.push("slot-2"));
+    await settle();
+    expect(calls).toEqual(["slot-1", "slot-2"]);
+  });
+
+  it("clears a sent IP the moment privacy turns restrictive, and fetches again once it lifts", async () => {
+    init("/_aip");
+    const fetchSpy = respond(200, { ip: PAYLOAD });
+    vi.stubGlobal("fetch", fetchSpy);
+    IpAddressService.run(() => calls.push("slot-1"));
+    await settle();
+    DreamsAdConfig.setPrivacy({ restrictDataProcessing: true });
+    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "slot-1", "setConfig:null"]);
+    DreamsAdConfig.setPrivacy({});
+    IpAddressService.run(() => calls.push("slot-2"));
+    await settle();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+    expect(calls.slice(3)).toEqual([`setConfig:${PAYLOAD}`, "slot-2"]);
+  });
+
+  it("clears a sent IP when a re-init drops the endpoint", async () => {
+    init("/_aip");
+    vi.stubGlobal("fetch", respond(200, { ip: PAYLOAD }));
+    IpAddressService.run(() => {});
+    await settle();
+    init();
+    expect(calls).toEqual([`setConfig:${PAYLOAD}`, "setConfig:null"]);
+  });
+
+  it("holds the 300 ms cap when fetch ignores the abort signal", async () => {
+    vi.useFakeTimers();
+    init("/_aip");
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
+    IpAddressService.run(() => calls.push("display"));
+    await vi.advanceTimersByTimeAsync(300);
+    expect(calls).toEqual(["setConfig:null", "display"]);
+  });
+
+  it.each(["nonPersonalizedAds", "limitedAds"])("makes no request while %s is on", (flag) => {
+    init("/_aip", { [flag]: true });
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    IpAddressService.run(() => calls.push("display"));
+    expect(calls).toEqual(["display"]);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("never throws when a callback fails", async () => {

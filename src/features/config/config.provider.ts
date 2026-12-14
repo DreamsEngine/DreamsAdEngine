@@ -88,6 +88,8 @@ export class DreamsAdConfig {
       this.readyResolve();
       this.readyResolve = null;
     }
+
+    this.#notify();
   }
 
   /**
@@ -282,6 +284,27 @@ export class DreamsAdConfig {
           .pubads()
           .setPrivacySettings(config as Record<string, boolean>);
       });
+    }
+    this.#notify();
+  }
+
+  static #listeners = new Set<() => void>();
+
+  /**
+   * Call `fn` after every `init()` and `setPrivacy()`, so services that
+   * depend on the endpoint or privacy flags can react at once.
+   */
+  static onChange(fn: () => void): void {
+    this.#listeners.add(fn);
+  }
+
+  static #notify(): void {
+    for (const fn of this.#listeners) {
+      try {
+        fn();
+      } catch (e) {
+        Logger.error("config listener failed", e);
+      }
     }
   }
 

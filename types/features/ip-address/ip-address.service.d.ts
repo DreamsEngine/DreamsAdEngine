@@ -10,8 +10,11 @@
  * the pageview: `reset()` on navigation aborts the request in flight, and
  * callbacks still waiting on it move to the next pageview's request.
  *
- * No request is made while a privacy flag restricts processing
- * (`restrictDataProcessing`, `childDirectedTreatment`, `underAgeOfConsent`).
+ * No request is made while a privacy flag in `DreamsAdConfig` restricts
+ * processing (`restrictDataProcessing`, `childDirectedTreatment`,
+ * `underAgeOfConsent`, `nonPersonalizedAds`, `limitedAds`). Turning one on
+ * with `setPrivacy()`, or unsetting the endpoint, aborts the request and
+ * clears an IP already sent. Consent held only in a CMP is not seen.
  * `DreamsAdConfig.init()` must run before the first slot mounts; a slot that
  * mounts earlier requests without the IP.
  */
@@ -19,9 +22,13 @@ export declare class IpAddressService {
     #private;
     /**
      * Run `fn` now when no endpoint is configured; otherwise once the current
-     * pageview's IP has been set or skipped. Never throws or rejects.
+     * pageview's IP has been set or skipped, in the order `run()` was called.
+     * Never throws or rejects.
      */
     static run(fn: () => void): void;
-    /** Start a new pageview: abort the request in flight; called on SPA navigation. */
+    /**
+     * Start a new pageview; called on SPA navigation. Aborts the request in
+     * flight, and callbacks still waiting move to a fresh request.
+     */
     static reset(): void;
 }

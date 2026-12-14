@@ -456,7 +456,7 @@ export class DreamsAdComponent extends LitElement {
     this.ready = true;
     // Wait for Lit to flush the ready render so dae-serving is in the DOM
     await this.updateComplete;
-    IpAddressService.run(() => this.#renderSlot());
+    this.#renderSlot();
   }
 
   async #resolveConfiguration() {
@@ -670,6 +670,17 @@ export class DreamsAdComponent extends LitElement {
 
     // Use setTimeout(0) instead of rAF — rAF never fires in background tabs,
     // which silently prevents slot registration when the page loads unfocused.
+    // With ipEndpoint set, define/display waits for the pageview's IP; the
+    // container and its CLS reserve above are already in place.
+    let waited = false;
+    IpAddressService.run(() => {
+      if (waited && !this.isConnected) return;
+      this.#scheduleSlot(SLOT, CONTAINER_ID);
+    });
+    waited = true;
+  }
+
+  #scheduleSlot(SLOT: string, CONTAINER_ID: string) {
     setTimeout(() => {
       try {
         if (!window.googletag?.cmd?.push) {

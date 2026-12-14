@@ -122,8 +122,12 @@ removals, no renames. Target version: `0.7.0`.
   or `ipAddress: null` when the answer is missing or invalid. One
   request per pageview, fetched again after SPA navigation (the old
   request is aborted), never stored, and skipped while a privacy flag
-  restricts processing. New `DreamsAdConfig.getIpEndpoint()` and exported
-  `IpAddressService`.
+  restricts processing (`restrictDataProcessing`,
+  `childDirectedTreatment`, `underAgeOfConsent`, `nonPersonalizedAds`,
+  `limitedAds`); turning one on clears a sent IP at once. Slot
+  containers and their CLS reserve still render immediately. New
+  `DreamsAdConfig.getIpEndpoint()`, `DreamsAdConfig.onChange()` and
+  exported `IpAddressService`.
 
 ### Changed
 
