@@ -1,13 +1,13 @@
-var ht = (s) => {
+var pt = (s) => {
   throw TypeError(s);
 };
-var Qt = (s, t, e) => t.has(s) || ht("Cannot " + e);
-var pt = (s, t, e) => t.has(s) ? ht("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e);
-var ut = (s, t, e) => (Qt(s, t, "access private method"), e);
-const G = globalThis, nt = G.ShadowRoot && (G.ShadyCSS === void 0 || G.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Lt = /* @__PURE__ */ Symbol(), gt = /* @__PURE__ */ new WeakMap();
+var Qt = (s, t, e) => t.has(s) || pt("Cannot " + e);
+var ut = (s, t, e) => t.has(s) ? pt("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e);
+var gt = (s, t, e) => (Qt(s, t, "access private method"), e);
+const G = globalThis, nt = G.ShadowRoot && (G.ShadyCSS === void 0 || G.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ot = /* @__PURE__ */ Symbol(), ft = /* @__PURE__ */ new WeakMap();
 let te = class {
   constructor(t, e, i) {
-    if (this._$cssResult$ = !0, i !== Lt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== Ot) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = e;
   }
   get styleSheet() {
@@ -15,7 +15,7 @@ let te = class {
     const e = this.t;
     if (nt && t === void 0) {
       const i = e !== void 0 && e.length === 1;
-      i && (t = gt.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && gt.set(e, t));
+      i && (t = ft.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && ft.set(e, t));
     }
     return t;
   }
@@ -23,18 +23,18 @@ let te = class {
     return this.cssText;
   }
 };
-const ee = (s) => new te(typeof s == "string" ? s : s + "", void 0, Lt), ie = (s, t) => {
+const ee = (s) => new te(typeof s == "string" ? s : s + "", void 0, Ot), ie = (s, t) => {
   if (nt) s.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
   else for (const e of t) {
     const i = document.createElement("style"), n = G.litNonce;
     n !== void 0 && i.setAttribute("nonce", n), i.textContent = e.cssText, s.appendChild(i);
   }
-}, ft = nt ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((t) => {
+}, mt = nt ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((t) => {
   let e = "";
   for (const i of t.cssRules) e += i.cssText;
   return ee(e);
 })(s) : s;
-const { is: se, defineProperty: ne, getOwnPropertyDescriptor: re, getOwnPropertyNames: oe, getOwnPropertySymbols: ae, getPrototypeOf: le } = Object, tt = globalThis, mt = tt.trustedTypes, de = mt ? mt.emptyScript : "", ce = tt.reactiveElementPolyfillSupport, O = (s, t) => s, W = { toAttribute(s, t) {
+const { is: se, defineProperty: ne, getOwnPropertyDescriptor: re, getOwnPropertyNames: oe, getOwnPropertySymbols: ae, getPrototypeOf: le } = Object, tt = globalThis, wt = tt.trustedTypes, de = wt ? wt.emptyScript : "", ce = tt.reactiveElementPolyfillSupport, O = (s, t) => s, W = { toAttribute(s, t) {
   switch (t) {
     case Boolean:
       s = s ? de : null;
@@ -62,7 +62,7 @@ const { is: se, defineProperty: ne, getOwnPropertyDescriptor: re, getOwnProperty
       }
   }
   return e;
-} }, rt = (s, t) => !se(s, t), wt = { attribute: !0, type: String, converter: W, reflect: !1, useDefault: !1, hasChanged: rt };
+} }, rt = (s, t) => !se(s, t), yt = { attribute: !0, type: String, converter: W, reflect: !1, useDefault: !1, hasChanged: rt };
 Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), tt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let x = class extends HTMLElement {
   static addInitializer(t) {
@@ -71,7 +71,7 @@ let x = class extends HTMLElement {
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(t, e = wt) {
+  static createProperty(t, e = yt) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
       const i = /* @__PURE__ */ Symbol(), n = this.getPropertyDescriptor(t, i, e);
       n !== void 0 && ne(this.prototype, t, n);
@@ -89,7 +89,7 @@ let x = class extends HTMLElement {
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
-    return this.elementProperties.get(t) ?? wt;
+    return this.elementProperties.get(t) ?? yt;
   }
   static _$Ei() {
     if (this.hasOwnProperty(O("elementProperties"))) return;
@@ -118,8 +118,8 @@ let x = class extends HTMLElement {
     const e = [];
     if (Array.isArray(t)) {
       const i = new Set(t.flat(1 / 0).reverse());
-      for (const n of i) e.unshift(ft(n));
-    } else t !== void 0 && e.push(ft(t));
+      for (const n of i) e.unshift(mt(n));
+    } else t !== void 0 && e.push(mt(t));
     return e;
   }
   static _$Eu(t, e) {
@@ -246,12 +246,12 @@ let x = class extends HTMLElement {
   }
 };
 x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[O("elementProperties")] = /* @__PURE__ */ new Map(), x[O("finalized")] = /* @__PURE__ */ new Map(), ce?.({ ReactiveElement: x }), (tt.reactiveElementVersions ??= []).push("2.1.2");
-const ot = globalThis, yt = (s) => s, K = ot.trustedTypes, bt = K ? K.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Ot = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, Ht = "?" + _, he = `<${Ht}>`, C = document, V = () => C.createComment(""), B = (s) => s === null || typeof s != "object" && typeof s != "function", at = Array.isArray, pe = (s) => at(s) || typeof s?.[Symbol.iterator] == "function", it = `[ 	
-\f\r]`, L = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, vt = /-->/g, $t = />/g, k = RegExp(`>|${it}(?:([^\\s"'>=/]+)(${it}*=${it}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), St = /'/g, At = /"/g, Dt = /^(?:script|style|textarea|title)$/i, ue = (s) => (t, ...e) => ({ _$litType$: s, strings: t, values: e }), T = ue(1), P = /* @__PURE__ */ Symbol.for("lit-noChange"), b = /* @__PURE__ */ Symbol.for("lit-nothing"), Et = /* @__PURE__ */ new WeakMap(), I = C.createTreeWalker(C, 129);
-function Nt(s, t) {
+const ot = globalThis, bt = (s) => s, K = ot.trustedTypes, vt = K ? K.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Ht = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, Dt = "?" + _, he = `<${Dt}>`, C = document, V = () => C.createComment(""), B = (s) => s === null || typeof s != "object" && typeof s != "function", at = Array.isArray, pe = (s) => at(s) || typeof s?.[Symbol.iterator] == "function", it = `[ 	
+\f\r]`, L = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, $t = /-->/g, St = />/g, k = RegExp(`>|${it}(?:([^\\s"'>=/]+)(${it}*=${it}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), At = /'/g, Et = /"/g, Nt = /^(?:script|style|textarea|title)$/i, ue = (s) => (t, ...e) => ({ _$litType$: s, strings: t, values: e }), T = ue(1), P = /* @__PURE__ */ Symbol.for("lit-noChange"), b = /* @__PURE__ */ Symbol.for("lit-nothing"), _t = /* @__PURE__ */ new WeakMap(), I = C.createTreeWalker(C, 129);
+function Vt(s, t) {
   if (!at(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return bt !== void 0 ? bt.createHTML(t) : t;
+  return vt !== void 0 ? vt.createHTML(t) : t;
 }
 const ge = (s, t) => {
   const e = s.length - 1, i = [];
@@ -259,11 +259,11 @@ const ge = (s, t) => {
   for (let o = 0; o < e; o++) {
     const l = s[o];
     let c, h, u = -1, w = 0;
-    for (; w < l.length && (a.lastIndex = w, h = a.exec(l), h !== null); ) w = a.lastIndex, a === L ? h[1] === "!--" ? a = vt : h[1] !== void 0 ? a = $t : h[2] !== void 0 ? (Dt.test(h[2]) && (n = RegExp("</" + h[2], "g")), a = k) : h[3] !== void 0 && (a = k) : a === k ? h[0] === ">" ? (a = n ?? L, u = -1) : h[1] === void 0 ? u = -2 : (u = a.lastIndex - h[2].length, c = h[1], a = h[3] === void 0 ? k : h[3] === '"' ? At : St) : a === At || a === St ? a = k : a === vt || a === $t ? a = L : (a = k, n = void 0);
+    for (; w < l.length && (a.lastIndex = w, h = a.exec(l), h !== null); ) w = a.lastIndex, a === L ? h[1] === "!--" ? a = $t : h[1] !== void 0 ? a = St : h[2] !== void 0 ? (Nt.test(h[2]) && (n = RegExp("</" + h[2], "g")), a = k) : h[3] !== void 0 && (a = k) : a === k ? h[0] === ">" ? (a = n ?? L, u = -1) : h[1] === void 0 ? u = -2 : (u = a.lastIndex - h[2].length, c = h[1], a = h[3] === void 0 ? k : h[3] === '"' ? Et : At) : a === Et || a === At ? a = k : a === $t || a === St ? a = L : (a = k, n = void 0);
     const p = a === k && s[o + 1].startsWith("/>") ? " " : "";
-    r += a === L ? l + he : u >= 0 ? (i.push(c), l.slice(0, u) + Ot + l.slice(u) + _ + p) : l + _ + (u === -2 ? o : p);
+    r += a === L ? l + he : u >= 0 ? (i.push(c), l.slice(0, u) + Ht + l.slice(u) + _ + p) : l + _ + (u === -2 ? o : p);
   }
-  return [Nt(s, r + (s[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
+  return [Vt(s, r + (s[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
 class M {
   constructor({ strings: t, _$litType$: e }, i) {
@@ -277,11 +277,11 @@ class M {
     }
     for (; (n = I.nextNode()) !== null && l.length < o; ) {
       if (n.nodeType === 1) {
-        if (n.hasAttributes()) for (const u of n.getAttributeNames()) if (u.endsWith(Ot)) {
+        if (n.hasAttributes()) for (const u of n.getAttributeNames()) if (u.endsWith(Ht)) {
           const w = h[a++], p = n.getAttribute(u).split(_), v = /([.?@])?(.*)/.exec(w);
           l.push({ type: 1, index: r, name: v[2], strings: p, ctor: v[1] === "." ? me : v[1] === "?" ? we : v[1] === "@" ? ye : et }), n.removeAttribute(u);
         } else u.startsWith(_) && (l.push({ type: 6, index: r }), n.removeAttribute(u));
-        if (Dt.test(n.tagName)) {
+        if (Nt.test(n.tagName)) {
           const u = n.textContent.split(_), w = u.length - 1;
           if (w > 0) {
             n.textContent = K ? K.emptyScript : "";
@@ -289,7 +289,7 @@ class M {
             n.append(u[w], V());
           }
         }
-      } else if (n.nodeType === 8) if (n.data === Ht) l.push({ type: 2, index: r });
+      } else if (n.nodeType === 8) if (n.data === Dt) l.push({ type: 2, index: r });
       else {
         let u = -1;
         for (; (u = n.data.indexOf(_, u + 1)) !== -1; ) l.push({ type: 7, index: r }), u += _.length - 1;
@@ -302,11 +302,11 @@ class M {
     return i.innerHTML = t, i;
   }
 }
-function U(s, t, e = s, i) {
+function R(s, t, e = s, i) {
   if (t === P) return t;
   let n = i !== void 0 ? e._$Co?.[i] : e._$Cl;
   const r = B(t) ? void 0 : t._$litDirective$;
-  return n?.constructor !== r && (n?._$AO?.(!1), r === void 0 ? n = void 0 : (n = new r(s), n._$AT(s, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = n : e._$Cl = n), n !== void 0 && (t = U(s, n._$AS(s, t.values), n, i)), t;
+  return n?.constructor !== r && (n?._$AO?.(!1), r === void 0 ? n = void 0 : (n = new r(s), n._$AT(s, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = n : e._$Cl = n), n !== void 0 && (t = R(s, n._$AS(s, t.values), n, i)), t;
 }
 class fe {
   constructor(t, e) {
@@ -355,7 +355,7 @@ class F {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = U(this, t, e), B(t) ? t === b || t == null || t === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : t !== this._$AH && t !== P && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : pe(t) ? this.k(t) : this._(t);
+    t = R(this, t, e), B(t) ? t === b || t == null || t === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : t !== this._$AH && t !== P && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : pe(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -367,7 +367,7 @@ class F {
     this._$AH !== b && B(this._$AH) ? this._$AA.nextSibling.data = t : this.T(C.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: e, _$litType$: i } = t, n = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = M.createElement(Nt(i.h, i.h[0]), this.options)), i);
+    const { values: e, _$litType$: i } = t, n = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = M.createElement(Vt(i.h, i.h[0]), this.options)), i);
     if (this._$AH?._$AD === n) this._$AH.p(e);
     else {
       const r = new fe(n, this), a = r.u(this.options);
@@ -375,8 +375,8 @@ class F {
     }
   }
   _$AC(t) {
-    let e = Et.get(t.strings);
-    return e === void 0 && Et.set(t.strings, e = new M(t)), e;
+    let e = _t.get(t.strings);
+    return e === void 0 && _t.set(t.strings, e = new M(t)), e;
   }
   k(t) {
     at(this._$AH) || (this._$AH = [], this._$AR());
@@ -387,8 +387,8 @@ class F {
   }
   _$AR(t = this._$AA.nextSibling, e) {
     for (this._$AP?.(!1, !0, e); t !== this._$AB; ) {
-      const i = yt(t).nextSibling;
-      yt(t).remove(), t = i;
+      const i = bt(t).nextSibling;
+      bt(t).remove(), t = i;
     }
   }
   setConnected(t) {
@@ -408,11 +408,11 @@ class et {
   _$AI(t, e = this, i, n) {
     const r = this.strings;
     let a = !1;
-    if (r === void 0) t = U(this, t, e, 0), a = !B(t) || t !== this._$AH && t !== P, a && (this._$AH = t);
+    if (r === void 0) t = R(this, t, e, 0), a = !B(t) || t !== this._$AH && t !== P, a && (this._$AH = t);
     else {
       const o = t;
       let l, c;
-      for (t = r[0], l = 0; l < r.length - 1; l++) c = U(this, o[i + l], e, l), c === P && (c = this._$AH[l]), a ||= !B(c) || c !== this._$AH[l], c === b ? t = b : t !== b && (t += (c ?? "") + r[l + 1]), this._$AH[l] = c;
+      for (t = r[0], l = 0; l < r.length - 1; l++) c = R(this, o[i + l], e, l), c === P && (c = this._$AH[l]), a ||= !B(c) || c !== this._$AH[l], c === b ? t = b : t !== b && (t += (c ?? "") + r[l + 1]), this._$AH[l] = c;
     }
     a && !n && this.j(t);
   }
@@ -441,7 +441,7 @@ class ye extends et {
     super(t, e, i, n, r), this.type = 5;
   }
   _$AI(t, e = this) {
-    if ((t = U(this, t, e, 0) ?? b) === P) return;
+    if ((t = R(this, t, e, 0) ?? b) === P) return;
     const i = this._$AH, n = t === b && i !== b || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, r = t !== b && (i === b || n);
     n && this.element.removeEventListener(this.name, this, i), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
@@ -457,7 +457,7 @@ class be {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    U(this, t);
+    R(this, t);
   }
 }
 const ve = ot.litHtmlPolyfillSupport;
@@ -498,7 +498,7 @@ z._$litElement$ = !0, z.finalized = !0, lt.litElementHydrateSupport?.({ LitEleme
 const Se = lt.litElementPolyfillSupport;
 Se?.({ LitElement: z });
 (lt.litElementVersions ??= []).push("4.2.2");
-const Vt = (s) => (t, e) => {
+const Bt = (s) => (t, e) => {
   e !== void 0 ? e.addInitializer(() => {
     customElements.define(s, t);
   }) : customElements.define(s, t);
@@ -530,7 +530,7 @@ function m(s) {
     return n.constructor.createProperty(r, i), a ? Object.getOwnPropertyDescriptor(n, r) : void 0;
   })(s, t, e);
 }
-function Bt(s) {
+function Mt(s) {
   return m({ ...s, state: !0, attribute: !1 });
 }
 const _e = `dreams-ad-engine {
@@ -637,7 +637,7 @@ dreams-ad-engine > .dae-slot {
     animation: none;
   }
 }
-`, _t = {
+`, kt = {
   enabled: "auto",
   prefix: "[DreamsAdEngine]",
   verbose: !1
@@ -646,7 +646,7 @@ dreams-ad-engine > .dae-slot {
    * Configure the logger
    */
   static configure(t) {
-    this.config = { ..._t, ...t };
+    this.config = { ...kt, ...t };
   }
   /**
    * Log info message
@@ -739,7 +739,7 @@ dreams-ad-engine > .dae-slot {
     return t !== "localhost" && !t.includes(".local") && !t.includes("127.0.0.1") && !t.includes("192.168.") && !t.includes("0.0.0.0");
   }
 };
-X.config = _t;
+X.config = kt;
 let f = X;
 const ke = {
   "top-1": {
@@ -978,16 +978,16 @@ const ke = {
     return !1;
   }
 })();
-var Z, Mt;
-const $ = class $ {
+var Z, jt;
+const S = class S {
   static createReadyPromise() {
     return new Promise((t) => {
-      $.readyResolve = t;
+      S.readyResolve = t;
     });
   }
   static init(t) {
     var i;
-    if (ut(i = $, Z, Mt).call(i, t.debug), this.instance && !t.force) {
+    if (gt(i = S, Z, jt).call(i, t.debug), this.instance && !t.force) {
       f.warn(
         "Already initialized. Use { force: true } to override."
       );
@@ -1160,7 +1160,7 @@ const $ = class $ {
     this.assertInitialized(), this.instance.slots[t] = e;
   }
   static reset() {
-    this.instance = null, this.pendingReady = null, this.readyPromise = $.createReadyPromise();
+    this.instance = null, this.pendingReady = null, this.readyPromise = S.createReadyPromise();
   }
   static assertInitialized() {
     if (!this.instance)
@@ -1169,7 +1169,7 @@ const $ = class $ {
       );
   }
 };
-Z = new WeakSet(), Mt = function(t) {
+Z = new WeakSet(), jt = function(t) {
   if (t === !0 || t === !1) {
     f.configure({
       enabled: t,
@@ -1181,9 +1181,9 @@ Z = new WeakSet(), Mt = function(t) {
     f.configure({ enabled: !0, verbose: !0 });
     return;
   }
-}, pt($, Z), $.instance = null, $.readyResolve = null, $.readyPromise = $.createReadyPromise(), $.pendingReady = null;
-let g = $;
-const kt = {
+}, ut(S, Z), S.instance = null, S.readyResolve = null, S.readyPromise = S.createReadyPromise(), S.pendingReady = null;
+let g = S;
+const Tt = {
   contextKey: "@context",
   maxRetries: 20,
   retryInterval: 100,
@@ -1191,7 +1191,7 @@ const kt = {
   customSegmentFn: "_rl_gen_sg"
 }, H = class H {
   static async getTargeting(t) {
-    const e = { ...kt, ...t }, i = typeof window < "u" ? window.location.href : "";
+    const e = { ...Tt, ...t }, i = typeof window < "u" ? window.location.href : "";
     if (this.cache && this.cacheUrl === i)
       return { targeting: this.cache, source: "cache" };
     if (this.pendingPromise)
@@ -1232,7 +1232,7 @@ const kt = {
     });
   }
   static buildFromContext(t, e) {
-    const i = { ...kt, ...e }, n = [];
+    const i = { ...Tt, ...e }, n = [];
     if (i.includeUrl && typeof window < "u" && n.push({ key: "url", value: window.location.pathname }), t.dataSection?.catName && n.push({ key: "catName", value: t.dataSection.catName }), t.postId && n.push({ key: "postId", value: t.postId }), t.catId && n.push({ key: "catId", value: t.catId }), t.tagId && n.push({ key: "tag", value: t.tagId }), t.typeId && n.push({ key: "type", value: t.typeId }), t.taxId && n.push({ key: "taxId", value: t.taxId }), t.dataSection?.author && n.push({ key: "author", value: t.dataSection.author }), typeof window < "u" && i.customSegmentFn) {
       const r = window[i.customSegmentFn];
       if (typeof r == "function") {
@@ -1252,7 +1252,7 @@ const kt = {
 };
 H.cache = null, H.cacheUrl = "", H.pendingPromise = null;
 let J = H;
-const Tt = {
+const It = {
   threshold: 0.5,
   // IAB: 50% visible
   duration: 2e3,
@@ -1263,7 +1263,7 @@ const Tt = {
    * Configure the viewability service
    */
   static configure(t) {
-    this.config = { ...Tt, ...t };
+    this.config = { ...It, ...t };
   }
   /**
    * Start tracking an ad element for viewability
@@ -1381,9 +1381,9 @@ const Tt = {
     window.dispatchEvent(n);
   }
 };
-Q.config = Tt, Q.trackedAds = /* @__PURE__ */ new Map();
+Q.config = It, Q.trackedAds = /* @__PURE__ */ new Map();
 let Y = Q;
-const st = 3e4, It = {
+const st = 3e4, Ct = {
   enabled: !1,
   interval: 6e4,
   checkVisibility: !0,
@@ -1398,7 +1398,7 @@ const st = 3e4, It = {
    * Configure the refresh manager
    */
   static configure(t) {
-    this.config = { ...It, ...t }, this.config.interval < st && (this.config.interval = st);
+    this.config = { ...Ct, ...t }, this.config.interval < st && (this.config.interval = st);
   }
   /**
    * Start auto-refresh loop
@@ -1541,7 +1541,7 @@ const st = 3e4, It = {
     );
   }
 };
-E.config = It, E.refreshTimer = null, E.running = !1, E.viewableSlots = /* @__PURE__ */ new Set(), E.refreshCounts = /* @__PURE__ */ new Map(), E.lastRenderBackfill = /* @__PURE__ */ new Map();
+E.config = Ct, E.refreshTimer = null, E.running = !1, E.viewableSlots = /* @__PURE__ */ new Set(), E.refreshCounts = /* @__PURE__ */ new Map(), E.lastRenderBackfill = /* @__PURE__ */ new Map();
 let j = E;
 var Ce = Object.defineProperty, xe = Object.getOwnPropertyDescriptor, q = (s, t, e, i) => {
   for (var n = i > 1 ? void 0 : i ? xe(t, e) : t, r = s.length - 1, a; r >= 0; r--)
@@ -1555,13 +1555,13 @@ dreams-ad-skeleton { display: block; }
 @keyframes dae-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 .dae-skeleton-label { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--dreams-skeleton-label-color, #999); font-family: system-ui, -apple-system, sans-serif; }
 `;
-let Ct = !1;
+let xt = !1;
 function Pe() {
-  if (Ct || typeof document > "u") return;
+  if (xt || typeof document > "u") return;
   const s = document.createElement("style");
-  s.textContent = ze, document.head.appendChild(s), Ct = !0;
+  s.textContent = ze, document.head.appendChild(s), xt = !0;
 }
-let R = class extends z {
+let U = class extends z {
   constructor() {
     super(...arguments), this.width = 300, this.height = 250, this.showLabel = !1, this.label = "Ad";
   }
@@ -1584,19 +1584,19 @@ let R = class extends z {
 };
 q([
   m({ type: Number })
-], R.prototype, "width", 2);
+], U.prototype, "width", 2);
 q([
   m({ type: Number })
-], R.prototype, "height", 2);
+], U.prototype, "height", 2);
 q([
   m({ type: Boolean })
-], R.prototype, "showLabel", 2);
+], U.prototype, "showLabel", 2);
 q([
   m({ type: String })
-], R.prototype, "label", 2);
-R = q([
-  Vt("dreams-ad-skeleton")
-], R);
+], U.prototype, "label", 2);
+U = q([
+  Bt("dreams-ad-skeleton")
+], U);
 function Me(s, t) {
   const e = t >= 1280, i = t >= 728;
   switch (s) {
@@ -1619,23 +1619,23 @@ function Me(s, t) {
       return { width: 300, height: 250 };
   }
 }
-var Ue = Object.defineProperty, Re = Object.getOwnPropertyDescriptor, jt = (s) => {
+var Re = Object.defineProperty, Ue = Object.getOwnPropertyDescriptor, Ft = (s) => {
   throw TypeError(s);
 }, y = (s, t, e, i) => {
-  for (var n = i > 1 ? void 0 : i ? Re(t, e) : t, r = s.length - 1, a; r >= 0; r--)
+  for (var n = i > 1 ? void 0 : i ? Ue(t, e) : t, r = s.length - 1, a; r >= 0; r--)
     (a = s[r]) && (n = (i ? a(t, e, n) : a(n)) || n);
-  return i && n && Ue(t, e, n), n;
-}, Le = (s, t, e) => t.has(s) || jt("Cannot " + e), Oe = (s, t, e) => t.has(s) ? jt("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e), A = (s, t, e) => (Le(s, t, "access private method"), e), S, Ft, qt, Gt, Wt, dt, Kt, Jt, Yt;
-let xt = !1;
+  return i && n && Re(t, e, n), n;
+}, Le = (s, t, e) => t.has(s) || Ft("Cannot " + e), Oe = (s, t, e) => t.has(s) ? Ft("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e), A = (s, t, e) => (Le(s, t, "access private method"), e), $, qt, Gt, Wt, dt, ct, Kt, Jt, Yt;
+let zt = !1;
 const He = "#google_vignette";
 function De() {
-  if (xt || typeof document > "u") return;
+  if (zt || typeof document > "u") return;
   const s = document.createElement("style");
-  s.textContent = _e, document.head.appendChild(s), xt = !0;
+  s.textContent = _e, document.head.appendChild(s), zt = !0;
 }
 let d = class extends z {
   constructor() {
-    super(...arguments), Oe(this, S), this.gptSlot = null, this.slotRenderHandler = null, this.impressionViewableHandler = null, this.slotVisibilityHandler = null, this.slotRequestedHandler = null, this.slotResponseHandler = null, this.slotOnloadHandler = null, this.pendingBidsTimeout = null, this.lastVisibilityPct = -1, this.networkId = "", this.adUnit = "", this.divId = "", this.adSlot = "", this.mapping = [], this.sizing = [], this.targeting = [], this.autoTargeting = !1, this.resolvedTargeting = [], this.refresh = !1, this.enableTitle = !1, this.apstag = !1, this.pubId = "", this.bidTimeout = 2e3, this.prebid = !1, this.prebidConfig = "", this.bidders = [], this.title = "Publicidad", this.trackViewability = !1, this.showSkeleton = !1, this.ready = !1;
+    super(...arguments), Oe(this, $), this.gptSlot = null, this.slotRenderHandler = null, this.impressionViewableHandler = null, this.slotVisibilityHandler = null, this.slotRequestedHandler = null, this.slotResponseHandler = null, this.slotOnloadHandler = null, this.pendingBidsTimeout = null, this.lastVisibilityPct = -1, this.networkId = "", this.adUnit = "", this.divId = "", this.adSlot = "", this.mapping = [], this.sizing = [], this.targeting = [], this.autoTargeting = !1, this.resolvedTargeting = [], this.refresh = !1, this.enableTitle = !1, this.apstag = !1, this.pubId = "", this.bidTimeout = 2e3, this.prebid = !1, this.prebidConfig = "", this.bidders = [], this.title = "Publicidad", this.trackViewability = !1, this.showSkeleton = !1, this.ready = !1;
   }
   createRenderRoot() {
     return this;
@@ -1666,7 +1666,7 @@ let d = class extends z {
     }, d.navigationListenersAttached = !0;
   }
   connectedCallback() {
-    super.connectedCallback(), De(), d.initialized ? d._handleNavigation() : (A(this, S, Ft).call(this), d.initialized = !0, d.old_url = d._navigationKey());
+    super.connectedCallback(), De(), d.initialized ? (d._handleNavigation(), d.configApplied && window.googletag.cmd.push(() => A(this, $, dt).call(this))) : (A(this, $, qt).call(this), d.initialized = !0, d.old_url = d._navigationKey());
   }
   disconnectedCallback() {
     if (super.disconnectedCallback(), this.trackViewability && this.divId && Y.untrack(this.divId), this.pendingBidsTimeout && (clearTimeout(this.pendingBidsTimeout), this.pendingBidsTimeout = null), window.googletag?.pubads) {
@@ -1698,11 +1698,11 @@ let d = class extends z {
     }
   }
   async firstUpdated() {
-    if (await A(this, S, qt).call(this), !this.divId) {
+    if (await A(this, $, Gt).call(this), !this.divId) {
       const s = typeof crypto < "u" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
       this.divId = `div-gpt-ad-${this.adUnit}-${s}`;
     }
-    if (await A(this, S, Gt).call(this), this.apstag && this.pubId && !d.initialized_aps)
+    if (await A(this, $, Wt).call(this), this.apstag && this.pubId && !d.initialized_aps)
       if (typeof window.apstag?.init == "function")
         try {
           window.apstag.init({
@@ -1731,7 +1731,7 @@ let d = class extends z {
                 window.pbjs.setConfig(s);
               }
               window.pbjs.onEvent("bidWon", (s) => {
-                (window.dataLayer = window.dataLayer || []).push({
+                window.dataLayer = window.dataLayer || [], window.dataLayer.push({
                   event: "prebid_bid_won",
                   bidder: s.bidderCode,
                   cpm: s.cpm,
@@ -1761,15 +1761,15 @@ let d = class extends z {
         }
       else
         this.prebid = !1;
-    this.ready = !0, await this.updateComplete, A(this, S, Kt).call(this);
+    this.ready = !0, await this.updateComplete, A(this, $, Kt).call(this);
   }
   render() {
     return this.ready ? T`
 			<div class="dae-container">
 				${this.enableTitle ? T`<span class="dae-label">${this.title}</span>` : ""}
 				${this.showSkeleton ? T`<dreams-ad-skeleton
-              width="${A(this, S, Jt).call(this)}"
-              height="${A(this, S, Yt).call(this)}"
+              width="${A(this, $, Jt).call(this)}"
+              height="${A(this, $, Yt).call(this)}"
             ></dreams-ad-skeleton>` : T`<div class="dae-loader" data-ad-loader="${this.divId}"></div>`}
 				<div
 					class="dae-serving"
@@ -1782,13 +1782,13 @@ let d = class extends z {
 		` : T``;
   }
 };
-S = /* @__PURE__ */ new WeakSet();
-Ft = function() {
+$ = /* @__PURE__ */ new WeakSet();
+qt = function() {
   window.googletag = window.googletag || { cmd: [] };
   const s = () => {
     window.googletag.cmd.push(() => {
       if (window.dreamsAllSlots = window.dreamsAllSlots || [], window.dreamsSlotsToUpdate = window.dreamsSlotsToUpdate || [], window.googletag.pubadsReady === !0) return;
-      g.isInitialized() && g.getLazyLoad() || window.googletag.pubads().disableInitialLoad(), window.googletag.pubads().enableSingleRequest(), window.googletag.enableServices();
+      g.isInitialized() && g.getLazyLoad() || window.googletag.pubads().disableInitialLoad(), typeof window.googletag.setConfig == "function" ? window.googletag.setConfig({ singleRequest: !0 }) : window.googletag.pubads().enableSingleRequest(), window.googletag.enableServices();
     });
   }, t = () => {
     g.isInitialized() && (d.configApplied || (d.configApplied = !0, window.googletag.cmd.push(() => {
@@ -1799,13 +1799,13 @@ Ft = function() {
       const r = g.getTargeting();
       r && (e.targeting = r), Object.keys(e).length > 0 && (typeof window.googletag.setConfig == "function" ? window.googletag.setConfig(e) : i && window.googletag.pubads().enableLazyLoad(i)), g.getCentering() && window.googletag.pubads().setCentering(!0);
       const a = g.getPrivacy();
-      a && window.googletag.pubads().setPrivacySettings(a), A(this, S, Wt).call(this);
+      a && window.googletag.pubads().setPrivacySettings(a), A(this, $, dt).call(this);
     })));
   };
   s(), g.isInitialized() ? t() : g.whenReady().then(t).catch(() => {
   }), d._setupNavigationListeners();
 };
-qt = async function() {
+Gt = async function() {
   if (this.adSlot === "interstitial") {
     f.warn(
       '<dreams-ad-engine ad-slot="interstitial"> is deprecated. Configure interstitials via DreamsAdConfig.init({ interstitial: { enabled: true } }).'
@@ -1842,7 +1842,7 @@ qt = async function() {
       this.bidders = [];
     }
 };
-Gt = async function() {
+Wt = async function() {
   if (this.autoTargeting)
     try {
       const s = await J.getTargeting();
@@ -1864,7 +1864,7 @@ Gt = async function() {
     }
   else this.targeting && this.targeting.length > 0 && (this.resolvedTargeting = this.targeting);
 };
-Wt = function() {
+dt = function() {
   if (d.outOfPageRegistered) return;
   d.outOfPageRegistered = !0;
   const s = g.getNetworkId(), t = g.getSitePrefix(), e = `/${s}/${t}-is-i`, i = (a, o) => {
@@ -1894,7 +1894,7 @@ Wt = function() {
     );
   }
 };
-dt = function() {
+ct = function() {
   const s = (t) => {
     let e = 0;
     for (const i of t) {
@@ -1922,7 +1922,7 @@ dt = function() {
 Kt = function() {
   const s = `/${this.networkId}/${this.adUnit}`, t = this.divId, e = document.createElement("div");
   e.id = t, e.setAttribute("data-ad", this.divId), e.setAttribute("role", "complementary"), e.setAttribute("aria-label", "Advertisement"), e.classList.add("dae-slot"), e.style.cssText = "width:100%";
-  const i = A(this, S, dt).call(this), n = this.querySelector(".dae-serving");
+  const i = A(this, $, ct).call(this), n = this.querySelector(".dae-serving");
   n instanceof HTMLElement ? (n.style.minHeight = `${i}px`, n.appendChild(e)) : this.appendChild(e), setTimeout(() => {
     try {
       if (!window.googletag?.cmd?.push) {
@@ -2002,8 +2002,8 @@ Kt = function() {
               if (w) {
                 const p = new ResizeObserver((v) => {
                   for (const Xt of v) {
-                    const { width: Zt, height: ct } = Xt.contentRect;
-                    Zt > 1 && ct > 1 && (h.style.minHeight = `${ct}px`, p.disconnect());
+                    const { width: Zt, height: ht } = Xt.contentRect;
+                    Zt > 1 && ht > 1 && (h.style.minHeight = `${ht}px`, p.disconnect());
                   }
                 });
                 p.observe(w), setTimeout(() => p.disconnect(), 1e4);
@@ -2234,7 +2234,7 @@ Jt = function() {
   return s >= 1280 ? 970 : s >= 728 ? 728 : 320;
 };
 Yt = function() {
-  return A(this, S, dt).call(this);
+  return A(this, $, ct).call(this);
 };
 d.initialized = !1;
 d.old_url = "";
@@ -2245,7 +2245,7 @@ d.navigationListenersAttached = !1;
 d.outOfPageRegistered = !1;
 d._handleNavigation = () => {
   const s = d._navigationKey();
-  d.old_url !== s && (window.googletag?.destroySlots && window.dreamsAllSlots?.length > 0 && (window.googletag.destroySlots(window.dreamsAllSlots), window.googletag.pubads().updateCorrelator()), d.old_url = s, window.dreamsAllSlots = [], window.dreamsSlotsToUpdate = [], J.clearCache(), j.resetPageview());
+  d.old_url !== s && (window.googletag?.destroySlots && window.dreamsAllSlots?.length > 0 && (window.googletag.destroySlots(window.dreamsAllSlots), window.googletag.pubads().updateCorrelator()), d.old_url = s, window.dreamsAllSlots = [], window.dreamsSlotsToUpdate = [], d.outOfPageRegistered = !1, J.clearCache(), j.resetPageview());
 };
 y([
   m({ type: String })
@@ -2272,7 +2272,7 @@ y([
   m({ type: Boolean, reflect: !0 })
 ], d.prototype, "autoTargeting", 2);
 y([
-  Bt()
+  Mt()
 ], d.prototype, "resolvedTargeting", 2);
 y([
   m({ type: Boolean, reflect: !0 })
@@ -2308,12 +2308,12 @@ y([
   m({ type: Boolean, reflect: !0 })
 ], d.prototype, "showSkeleton", 2);
 y([
-  Bt()
+  Mt()
 ], d.prototype, "ready", 2);
 d = y([
-  Vt("dreams-ad-engine")
+  Bt("dreams-ad-engine")
 ], d);
-const zt = {
+const Pt = {
   enabled: !0,
   addBodyClass: !0,
   bodyClass: "ad-blocker-detected",
@@ -2323,7 +2323,7 @@ const zt = {
    * Configure the ad block detector
    */
   static configure(t) {
-    this.config = { ...zt, ...t };
+    this.config = { ...Pt, ...t };
   }
   /**
    * Check if ad blocker is detected (cached result)
@@ -2425,8 +2425,8 @@ const zt = {
     });
   }
 };
-D.config = zt, D.detected = null, D.detecting = null;
-let Pt = D;
+D.config = Pt, D.detected = null, D.detecting = null;
+let Rt = D;
 const Ut = {
   enabled: !1,
   positions: [],
@@ -2536,17 +2536,17 @@ const Ut = {
   }
 };
 N.config = Ut, N.stickyAds = /* @__PURE__ */ new Map(), N.lastScrollTime = 0;
-let Rt = N;
+let Lt = N;
 export {
-  Pt as AdBlockDetector,
+  Rt as AdBlockDetector,
   ke as DEFAULT_SLOTS,
   d as DreamsAdComponent,
   g as DreamsAdConfig,
-  R as DreamsAdSkeleton,
+  U as DreamsAdSkeleton,
   J as DreamsTargetingService,
   f as Logger,
   j as RefreshManager,
-  Rt as StickyManager,
+  Lt as StickyManager,
   Y as ViewabilityService,
   Me as getSkeletonDimensions
 };

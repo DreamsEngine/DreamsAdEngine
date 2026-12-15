@@ -84,6 +84,7 @@ export class DreamsAdComponent extends LitElement {
     DreamsAdComponent.old_url = currentUrl;
     window.dreamsAllSlots = [];
     window.dreamsSlotsToUpdate = [];
+    DreamsAdComponent.outOfPageRegistered = false;
 
     // Clear targeting cache for new page context
     DreamsTargetingService.clearCache();
@@ -155,6 +156,9 @@ export class DreamsAdComponent extends LitElement {
       DreamsAdComponent.old_url = DreamsAdComponent._navigationKey();
     } else {
       DreamsAdComponent._handleNavigation();
+      if (DreamsAdComponent.configApplied) {
+        window.googletag.cmd.push(() => this.#registerOutOfPageSlots());
+      }
     }
   }
 
@@ -258,7 +262,11 @@ export class DreamsAdComponent extends LitElement {
         // documenting intent guards against future default changes and
         // matches Google's published best practice. Idempotent + must
         // precede the first display() call (we're still pre-display here).
-        window.googletag.pubads().enableSingleRequest();
+        if (typeof window.googletag.setConfig === "function") {
+          window.googletag.setConfig({ singleRequest: true });
+        } else {
+          window.googletag.pubads().enableSingleRequest();
+        }
 
         window.googletag.enableServices();
       });
@@ -400,7 +408,8 @@ export class DreamsAdComponent extends LitElement {
               }
               // bidWon → dataLayer for attribution. Registered once.
               window.pbjs.onEvent("bidWon", (bid: any) => {
-                (window.dataLayer = window.dataLayer || []).push({
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
                   event: "prebid_bid_won",
                   bidder: bid.bidderCode,
                   cpm: bid.cpm,
