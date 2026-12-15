@@ -336,7 +336,7 @@ export class DreamsAdComponent extends LitElement {
         if (privacy) {
           window.googletag
             .pubads()
-            .setPrivacySettings(privacy as Record<string, boolean>);
+            .setPrivacySettings(privacy as Record<string, boolean | null>);
         }
       });
 

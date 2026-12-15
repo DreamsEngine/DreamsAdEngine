@@ -881,11 +881,11 @@ Browsers such as Chrome (IP Protection) and Safari can hide the visitor's IP fro
 DreamsAdConfig.init({ networkId: "270959339", sitePrefix: "mysite", ipEndpoint: "/_aip" });
 ```
 
-On each pageview, including SPA navigation, the engine requests the endpoint once and holds that pageview's first ad requests for at most 300 ms. A `200` with a 67 to 124 character base64url payload goes to `googletag.setConfig({ ipAddress })`. Anything else (another status, a challenge page, bad JSON, a timeout) sets `ipAddress: null` and the ads go out without it. The payload is never stored. Leave `ipEndpoint` unset and nothing changes.
+On each pageview, including SPA navigation, the engine requests the endpoint once and holds that pageview's first ad requests for at most 300 ms. A navigation during the wait starts the next pageview's request, so a slot queued before it waits for both. A `200` with a 67 to 124 character base64url payload goes to `googletag.setConfig({ ipAddress })`. Anything else (another status, a challenge page, bad JSON, a timeout) sets `ipAddress: null` and the ads go out without it. The payload is never stored. Leave `ipEndpoint` unset and nothing changes.
 
 Call `DreamsAdConfig.init()` before the first slot mounts: a slot that mounts earlier requests without the IP. Slot containers and their CLS reserve render at once; only the ad request waits.
 
-No request is made while `restrictDataProcessing`, `childDirectedTreatment`, `underAgeOfConsent`, `nonPersonalizedAds` or `limitedAds` is on. Turning one on with `setPrivacy()`, or re-initialising without `ipEndpoint`, aborts the request and clears an IP already sent at once. The engine does not read a CMP: map a consent refusal to one of these flags, or leave `ipEndpoint` unset.
+No request is made while `restrictDataProcessing`, `childDirectedTreatment`, `underAgeOfConsent`, `nonPersonalizedAds` or `limitedAds` is on. Turning one on with `setPrivacy()`, or re-initialising without `ipEndpoint`, aborts the request and clears an IP already sent at once. `setPrivacy()` merges like GPT's `setPrivacySettings()`: keys you leave out keep their value, so lift a flag with `false` (or `null` for `childDirectedTreatment` and `underAgeOfConsent`). The engine does not read a CMP: map a consent refusal to one of these flags, or leave `ipEndpoint` unset.
 
 An IP address is personal data. Cover it in your privacy notice before you set `ipEndpoint`.
 

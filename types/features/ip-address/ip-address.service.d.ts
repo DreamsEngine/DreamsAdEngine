@@ -3,12 +3,13 @@
  * "Method 2") before the pageview's first ad request.
  *
  * With `ipEndpoint` set, the first `run()` of a pageview starts one request
- * to the endpoint, capped at 300 ms. Its payload goes to
+ * to the endpoint, capped at 300 ms per pageview. Its payload goes to
  * `googletag.setConfig({ ipAddress })`, or `ipAddress: null` when there is
  * none, and only then do the queued callbacks run. Google applies the value
  * only to ad requests made after the call. The payload is never kept past
  * the pageview: `reset()` on navigation aborts the request in flight, and
- * callbacks still waiting on it move to the next pageview's request.
+ * callbacks still waiting on it move to the next pageview's request, so a
+ * callback queued before a navigation can wait up to 300 ms for each.
  *
  * No request is made while a privacy flag in `DreamsAdConfig` restricts
  * processing (`restrictDataProcessing`, `childDirectedTreatment`,

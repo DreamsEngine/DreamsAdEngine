@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { DreamsAdConfig } from "../src/features/config";
+import { DreamsAdConfig, type PrivacyConfig } from "../src/features/config";
 import { IpAddressService } from "../src/features/ip-address";
 
 const PAYLOAD = "A".repeat(43) + "b-_".repeat(10);
 const calls: string[] = [];
+const privacyCalls: unknown[] = [];
 
-const init = (ipEndpoint?: string, privacy?: Record<string, boolean>) =>
+const init = (ipEndpoint?: string, privacy?: PrivacyConfig) =>
   DreamsAdConfig.init({ networkId: "1", sitePrefix: "s", ipEndpoint, privacy, force: true });
 
 const respond = (status: number, body: unknown) =>
@@ -18,11 +19,12 @@ beforeEach(() => {
     cmd: { push: (fn: () => void) => fn() },
     setConfig: (c: { ipAddress?: string | null }) =>
       calls.push(`setConfig:${c.ipAddress}`),
-    pubads: () => ({ setPrivacySettings: () => {} }),
+    pubads: () => ({ setPrivacySettings: (c: unknown) => privacyCalls.push(c) }),
   } as any;
   init();
   IpAddressService.run(() => {});
   calls.length = 0;
+  privacyCalls.length = 0;
 });
 
 afterEach(() => {
@@ -183,7 +185,7 @@ describe("IpAddressService", () => {
     await settle();
     DreamsAdConfig.setPrivacy({ restrictDataProcessing: true });
     expect(calls).toEqual([`setConfig:${PAYLOAD}`, "slot-1", "setConfig:null"]);
-    DreamsAdConfig.setPrivacy({});
+    DreamsAdConfig.setPrivacy({ restrictDataProcessing: false });
     IpAddressService.run(() => calls.push("slot-2"));
     await settle();
     expect(fetchSpy).toHaveBeenCalledTimes(2);
@@ -215,6 +217,49 @@ describe("IpAddressService", () => {
     IpAddressService.run(() => calls.push("display"));
     expect(calls).toEqual(["display"]);
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("keeps flags a partial setPrivacy() leaves out, and lifts them on false or null", async () => {
+    init("/_aip", { childDirectedTreatment: true });
+    const fetchSpy = respond(200, { ip: PAYLOAD });
+    vi.stubGlobal("fetch", fetchSpy);
+    DreamsAdConfig.setPrivacy({ restrictDataProcessing: false });
+    IpAddressService.run(() => calls.push("slot-1"));
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(DreamsAdConfig.getPrivacy()).toEqual({
+      childDirectedTreatment: true,
+      restrictDataProcessing: false,
+    });
+    DreamsAdConfig.setPrivacy({ childDirectedTreatment: null, limitedAds: undefined });
+    expect(privacyCalls.at(-1)).toStrictEqual({ childDirectedTreatment: null });
+    expect(DreamsAdConfig.getPrivacy()).toStrictEqual({
+      childDirectedTreatment: null,
+      restrictDataProcessing: false,
+    });
+    IpAddressService.run(() => calls.push("slot-2"));
+    await settle();
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("carries privacy across a forced re-init and sends new keys to GPT", () => {
+    init("/_aip", { underAgeOfConsent: true });
+    privacyCalls.length = 0;
+    init("/_aip");
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    IpAddressService.run(() => calls.push("display"));
+    expect(fetchSpy).not.toHaveBeenCalled();
+    init("/_aip", { underAgeOfConsent: false });
+    expect(privacyCalls).toEqual([{ underAgeOfConsent: false }]);
+  });
+
+  it("still runs callbacks when googletag.cmd.push throws", async () => {
+    init("/_aip");
+    vi.stubGlobal("fetch", respond(200, { ip: PAYLOAD }));
+    window.googletag = { cmd: { push: () => { throw new Error("broken gpt"); } } } as any;
+    IpAddressService.run(() => calls.push("display"));
+    await settle();
+    expect(calls).toEqual(["display"]);
   });
 
   it("never throws when a callback fails", async () => {

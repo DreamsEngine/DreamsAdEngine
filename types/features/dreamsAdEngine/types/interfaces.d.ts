@@ -78,7 +78,7 @@ interface PubAdsService {
     removeEventListener: (eventType: string, handler: (event: any) => void) => void;
     setCentering: (centerAds: boolean) => void;
     enableLazyLoad: (config: LazyLoadObject) => void;
-    setPrivacySettings: (config: Record<string, boolean>) => void;
+    setPrivacySettings: (config: Record<string, boolean | null>) => void;
     updateCorrelator: () => void;
 }
 interface Slot {

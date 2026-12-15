@@ -1,10 +1,10 @@
-var h = (e) => {
+var f = (e) => {
   throw TypeError(e);
 };
-var f = (e, t, i) => t.has(e) || h("Cannot " + i);
-var p = (e, t, i) => (f(e, t, "read from private field"), i ? i.call(e) : t.get(e)), g = (e, t, i) => t.has(e) ? h("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(e) : t.set(e, i);
-var d = (e, t, i) => (f(e, t, "access private method"), i);
-const w = {
+var w = (e, i, t) => i.has(e) || f("Cannot " + t);
+var p = (e, i, t) => (w(e, i, "read from private field"), t ? t.call(e) : i.get(e)), g = (e, i, t) => i.has(e) ? f("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(e) : i.set(e, t);
+var l = (e, i, t) => (w(e, i, "access private method"), t);
+const z = {
   enabled: "auto",
   prefix: "[DreamsAdEngine]",
   verbose: !1
@@ -12,44 +12,44 @@ const w = {
   /**
    * Configure the logger
    */
-  static configure(t) {
-    this.config = { ...w, ...t };
+  static configure(i) {
+    this.config = { ...z, ...i };
   }
   /**
    * Log info message
    */
-  static log(t, ...i) {
-    this.shouldLog() && console.log(`${this.config.prefix} ${t}`, ...i);
+  static log(i, ...t) {
+    this.shouldLog() && console.log(`${this.config.prefix} ${i}`, ...t);
   }
   /**
    * Log warning message
    */
-  static warn(t, ...i) {
-    this.shouldLog() && console.warn(`${this.config.prefix} ${t}`, ...i);
+  static warn(i, ...t) {
+    this.shouldLog() && console.warn(`${this.config.prefix} ${i}`, ...t);
   }
   /**
    * Log error message (always logs in production, but less verbose)
    */
-  static error(t, ...i) {
-    this.isProduction() ? console.error(`${this.config.prefix} Error: ${t}`) : console.error(`${this.config.prefix} ${t}`, ...i);
+  static error(i, ...t) {
+    this.isProduction() ? console.error(`${this.config.prefix} Error: ${i}`) : console.error(`${this.config.prefix} ${i}`, ...t);
   }
   /**
    * Log verbose/debug message (only when verbose is enabled or runtime forced)
    */
-  static debug(t, ...i) {
-    this.shouldLog() && (!this.config.verbose && !this.isRuntimeForced() || console.debug(`${this.config.prefix} ${t}`, ...i));
+  static debug(i, ...t) {
+    this.shouldLog() && (!this.config.verbose && !this.isRuntimeForced() || console.debug(`${this.config.prefix} ${i}`, ...t));
   }
   /**
    * Log a table (useful for metrics)
    */
-  static table(t) {
-    this.shouldLog() && console.table(t);
+  static table(i) {
+    this.shouldLog() && console.table(i);
   }
   /**
    * Group logs together
    */
-  static group(t) {
-    this.shouldLog() && console.group(`${this.config.prefix} ${t}`);
+  static group(i) {
+    this.shouldLog() && console.group(`${this.config.prefix} ${i}`);
   }
   /**
    * End log group
@@ -60,14 +60,14 @@ const w = {
   /**
    * Time a operation
    */
-  static time(t) {
-    this.shouldLog() && console.time(`${this.config.prefix} ${t}`);
+  static time(i) {
+    this.shouldLog() && console.time(`${this.config.prefix} ${i}`);
   }
   /**
    * End timing
    */
-  static timeEnd(t) {
-    this.shouldLog() && console.timeEnd(`${this.config.prefix} ${t}`);
+  static timeEnd(i) {
+    this.shouldLog() && console.timeEnd(`${this.config.prefix} ${i}`);
   }
   /**
    * Dispatch a structured `ad:error` CustomEvent on the host element and
@@ -77,21 +77,21 @@ const w = {
    * Consumers wire vendor-specific tracking (Sentry, Datadog, etc.) by
    * listening for `ad:error` — the library stays vendor-agnostic.
    */
-  static dispatchAdError(t, i) {
-    t.dispatchEvent(
+  static dispatchAdError(i, t) {
+    i.dispatchEvent(
       new CustomEvent("ad:error", {
         bubbles: !0,
         composed: !0,
-        detail: i
+        detail: t
       })
     ), typeof window < "u" && (window.dataLayer = window.dataLayer || [], window.dataLayer.push({
       event: "dreams_ad_error",
-      phase: i.phase,
-      slotId: i.slotId,
-      adUnit: i.adUnit,
-      error_message: i.error instanceof Error ? i.error.message : String(i.error)
+      phase: t.phase,
+      slotId: t.slotId,
+      adUnit: t.adUnit,
+      error_message: t.error instanceof Error ? t.error.message : String(t.error)
     })), c.error(
-      `[${i.phase}] ${i.slotId || i.adUnit}: ${i.error instanceof Error ? i.error.message : String(i.error)}`
+      `[${t.phase}] ${t.slotId || t.adUnit}: ${t.error instanceof Error ? t.error.message : String(t.error)}`
     );
   }
   static shouldLog() {
@@ -102,13 +102,13 @@ const w = {
   }
   static isProduction() {
     if (typeof window > "u") return !0;
-    const t = window.location.hostname;
-    return t !== "localhost" && !t.includes(".local") && !t.includes("127.0.0.1") && !t.includes("192.168.") && !t.includes("0.0.0.0");
+    const i = window.location.hostname;
+    return i !== "localhost" && !i.includes(".local") && !i.includes("127.0.0.1") && !i.includes("192.168.") && !i.includes("0.0.0.0");
   }
 };
-c.config = w;
-let n = c;
-const v = {
+c.config = z;
+let a = c;
+const m = {
   "top-1": {
     mapping: [
       {
@@ -333,11 +333,11 @@ const v = {
     ],
     position: "footer"
   }
-}, m = {
+}, b = {
   fetchMarginPercent: 500,
   renderMarginPercent: 200,
   mobileScaling: 2
-}, b = (() => {
+}, I = (() => {
   if (typeof window > "u") return !1;
   try {
     return new URLSearchParams(window.location.search).get("dae-debug") === "1";
@@ -345,43 +345,44 @@ const v = {
     return !1;
   }
 })();
-var r, y, a, u;
+var r, v, h, d, u;
 const s = class s {
   static createReadyPromise() {
-    return new Promise((t) => {
-      s.readyResolve = t;
+    return new Promise((i) => {
+      s.readyResolve = i;
     });
   }
-  static init(t) {
+  static init(i) {
     var o;
-    if (d(o = s, r, y).call(o, t.debug), this.instance && !t.force) {
-      n.warn(
+    if (l(o = s, r, v).call(o, i.debug), this.instance && !i.force) {
+      a.warn(
         "Already initialized. Use { force: true } to override."
       );
       return;
     }
-    let i = !1;
-    t.lazyLoad !== void 0 ? i = t.lazyLoad : t.defaultLazyLoad && (i = t.defaultLazyLoad), this.instance = {
-      networkId: t.networkId,
-      sitePrefix: t.sitePrefix,
-      pubId: t.pubId || "",
-      bidTimeout: t.bidTimeout || 2e3,
-      lazyLoad: i,
-      centering: t.centering ?? !1,
+    const t = this.instance !== null;
+    let n = !1;
+    i.lazyLoad !== void 0 ? n = i.lazyLoad : i.defaultLazyLoad && (n = i.defaultLazyLoad), this.instance = {
+      networkId: i.networkId,
+      sitePrefix: i.sitePrefix,
+      pubId: i.pubId || "",
+      bidTimeout: i.bidTimeout || 2e3,
+      lazyLoad: n,
+      centering: i.centering ?? !1,
       slots: {
-        ...v,
-        ...t.slots
+        ...m,
+        ...i.slots
       },
-      privacy: t.privacy || null,
-      interstitial: t.interstitial || null,
-      anchor: t.anchor || null,
-      threadYield: t.threadYield ?? !1,
-      collapseEmptyDivs: t.collapseEmptyDivs ?? "DISABLED",
-      keepEmptyReserve: t.keepEmptyReserve ?? !1,
-      navigationScope: t.navigationScope ?? "href",
-      ipEndpoint: t.ipEndpoint || null,
-      targeting: t.targeting || null
-    }, this.readyResolve && (this.readyResolve(), this.readyResolve = null), d(this, r, u).call(this);
+      privacy: this.instance?.privacy ?? null,
+      interstitial: i.interstitial || null,
+      anchor: i.anchor || null,
+      threadYield: i.threadYield ?? !1,
+      collapseEmptyDivs: i.collapseEmptyDivs ?? "DISABLED",
+      keepEmptyReserve: i.keepEmptyReserve ?? !1,
+      navigationScope: i.navigationScope ?? "href",
+      ipEndpoint: i.ipEndpoint || null,
+      targeting: i.targeting || null
+    }, i.privacy && l(this, r, h).call(this, i.privacy, t), this.readyResolve && (this.readyResolve(), this.readyResolve = null), l(this, r, u).call(this);
   }
   /**
    * Open the GPT Console overlay for ad debugging. Safe to call even
@@ -389,39 +390,39 @@ const s = class s {
    *
    * https://developers.google.com/publisher-tag/reference#googletag.openConsole
    */
-  static openConsole(t) {
+  static openConsole(i) {
     if (typeof window > "u" || !window.googletag) {
-      n.warn("openConsole called but googletag is not available");
+      a.warn("openConsole called but googletag is not available");
       return;
     }
-    const i = window.googletag;
+    const t = window.googletag;
     window.googletag.cmd.push(() => {
       try {
-        typeof i.openConsole == "function" ? i.openConsole(t) : n.warn("googletag.openConsole is not available in this build");
-      } catch (o) {
-        n.error("openConsole failed", o);
+        typeof t.openConsole == "function" ? t.openConsole(i) : a.warn("googletag.openConsole is not available in this build");
+      } catch (n) {
+        a.error("openConsole failed", n);
       }
     });
   }
   /** Resolves when init() has been called. Immediate if already initialized. */
-  static whenReady(t = 5e3) {
+  static whenReady(i = 5e3) {
     if (this.instance) return Promise.resolve();
     if (this.pendingReady) return this.pendingReady;
-    let i;
+    let t;
     return this.pendingReady = Promise.race([
       this.readyPromise,
-      new Promise((o, l) => {
-        i = setTimeout(
-          () => l(
+      new Promise((n, o) => {
+        t = setTimeout(
+          () => o(
             new Error(
               "[DreamsAdConfig] init() not called within timeout. Ensure DreamsAdConfig.init() runs before <dreams-ad-engine> elements mount."
             )
           ),
-          t
+          i
         );
       })
     ]).finally(() => {
-      clearTimeout(i), this.pendingReady = null;
+      clearTimeout(t), this.pendingReady = null;
     }), this.pendingReady;
   }
   static isInitialized() {
@@ -441,7 +442,7 @@ const s = class s {
   }
   /** @deprecated Use `getLazyLoad()` instead */
   static getDefaultLazyLoad() {
-    return this.assertInitialized(), this.instance.lazyLoad || m;
+    return this.assertInitialized(), this.instance.lazyLoad || b;
   }
   static getLazyLoad() {
     return this.assertInitialized(), this.instance.lazyLoad;
@@ -481,44 +482,47 @@ const s = class s {
    * Keys merge with the existing page targeting; keys not passed keep
    * their previous value.
    */
-  static setPageTargeting(t) {
-    this.assertInitialized(), this.instance.targeting = { ...this.instance.targeting, ...t }, typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
-      window.googletag.setConfig({ targeting: t });
+  static setPageTargeting(i) {
+    this.assertInitialized(), this.instance.targeting = { ...this.instance.targeting, ...i }, typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
+      window.googletag.setConfig({ targeting: i });
     });
   }
-  static setPrivacy(t) {
-    this.assertInitialized(), this.instance.privacy = t, typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
-      window.googletag.pubads().setPrivacySettings(t);
-    }), d(this, r, u).call(this);
+  /**
+   * Update privacy settings at runtime. Keys merge with the current ones,
+   * as in GPT: keys not passed keep their value, `false` turns a flag off
+   * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+   */
+  static setPrivacy(i) {
+    this.assertInitialized(), l(this, r, h).call(this, i, !0), l(this, r, u).call(this);
   }
   /**
    * Call `fn` after every `init()` and `setPrivacy()`, so services that
    * depend on the endpoint or privacy flags can react at once.
    */
-  static onChange(t) {
-    p(this, a).add(t);
+  static onChange(i) {
+    p(this, d).add(i);
   }
-  static getSlot(t) {
-    return this.assertInitialized(), this.instance.slots[t];
+  static getSlot(i) {
+    return this.assertInitialized(), this.instance.slots[i];
   }
-  static getSlotMapping(t) {
-    const i = this.getSlot(t);
-    if (!i)
-      throw new Error(`Unknown ad slot: ${t}`);
-    return i.mapping;
+  static getSlotMapping(i) {
+    const t = this.getSlot(i);
+    if (!t)
+      throw new Error(`Unknown ad slot: ${i}`);
+    return t.mapping;
   }
-  static getSlotSizing(t) {
-    const i = this.getSlot(t);
-    if (!i)
-      throw new Error(`Unknown ad slot: ${t}`);
-    return i.sizing;
+  static getSlotSizing(i) {
+    const t = this.getSlot(i);
+    if (!t)
+      throw new Error(`Unknown ad slot: ${i}`);
+    return t.sizing;
   }
-  static getSlotPosition(t) {
-    return this.getSlot(t)?.position || "top";
+  static getSlotPosition(i) {
+    return this.getSlot(i)?.position || "top";
   }
-  static buildAdUnit(t) {
+  static buildAdUnit(i) {
     this.assertInitialized();
-    const i = this.instance.sitePrefix, l = {
+    const t = this.instance.sitePrefix, o = {
       "top-1": "is-t-01",
       "top-2": "is-t-02",
       "top-3": "is-t-03",
@@ -531,11 +535,11 @@ const s = class s {
       "box-5": "is-b-05",
       footer: "is-f-01",
       interstitial: "is-i"
-    }[t];
-    return l ? `${i}-${l}` : `${i}-${t}`;
+    }[i];
+    return o ? `${t}-${o}` : `${t}-${i}`;
   }
-  static registerSlot(t, i) {
-    this.assertInitialized(), this.instance.slots[t] = i;
+  static registerSlot(i, t) {
+    this.assertInitialized(), this.instance.slots[i] = t;
   }
   static reset() {
     this.instance = null, this.pendingReady = null, this.readyPromise = s.createReadyPromise();
@@ -547,28 +551,35 @@ const s = class s {
       );
   }
 };
-r = new WeakSet(), y = function(t) {
-  if (t === !0 || t === !1) {
-    n.configure({
-      enabled: t,
-      verbose: t
+r = new WeakSet(), v = function(i) {
+  if (i === !0 || i === !1) {
+    a.configure({
+      enabled: i,
+      verbose: i
     });
     return;
   }
-  if (b) {
-    n.configure({ enabled: !0, verbose: !0 });
+  if (I) {
+    a.configure({ enabled: !0, verbose: !0 });
     return;
   }
-}, a = new WeakMap(), u = function() {
-  for (const t of p(this, a))
+}, h = function(i, t) {
+  const n = Object.fromEntries(
+    Object.entries(i).filter(([, o]) => o !== void 0)
+  );
+  this.instance.privacy = { ...this.instance.privacy, ...n }, t && typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
+    window.googletag.pubads().setPrivacySettings(n);
+  });
+}, d = new WeakMap(), u = function() {
+  for (const i of p(this, d))
     try {
-      t();
-    } catch (i) {
-      n.error("config listener failed", i);
+      i();
+    } catch (t) {
+      a.error("config listener failed", t);
     }
-}, g(s, r), s.instance = null, s.readyResolve = null, s.readyPromise = s.createReadyPromise(), s.pendingReady = null, g(s, a, /* @__PURE__ */ new Set());
-let z = s;
+}, g(s, r), s.instance = null, s.readyResolve = null, s.readyPromise = s.createReadyPromise(), s.pendingReady = null, g(s, d, /* @__PURE__ */ new Set());
+let y = s;
 export {
-  v as DEFAULT_SLOTS,
-  z as DreamsAdConfig
+  m as DEFAULT_SLOTS,
+  y as DreamsAdConfig
 };

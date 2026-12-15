@@ -41,6 +41,11 @@ export declare class DreamsAdConfig {
      * their previous value.
      */
     static setPageTargeting(targeting: Record<string, string | string[]>): void;
+    /**
+     * Update privacy settings at runtime. Keys merge with the current ones,
+     * as in GPT: keys not passed keep their value, `false` turns a flag off
+     * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+     */
     static setPrivacy(config: PrivacyConfig): void;
     /**
      * Call `fn` after every `init()` and `setPrivacy()`, so services that
