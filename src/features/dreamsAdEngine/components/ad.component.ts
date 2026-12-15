@@ -13,6 +13,7 @@ import { Logger } from "../../logging";
 import { DreamsTargetingService } from "../../targeting";
 import { ViewabilityService } from "../../viewability";
 import { RefreshManager } from "../../refresh";
+import { IpAddressService } from "../../ip-address";
 import "../../skeleton/skeleton.component";
 
 let adStylesInjected = false;
@@ -91,6 +92,9 @@ export class DreamsAdComponent extends LitElement {
 
     // Reset per-pageview refresh state (counts, backfill, viewability)
     RefreshManager.resetPageview();
+
+    // The next pageview fetches its own encrypted IP
+    IpAddressService.reset();
   };
 
   /**
@@ -157,7 +161,9 @@ export class DreamsAdComponent extends LitElement {
     } else {
       DreamsAdComponent._handleNavigation();
       if (DreamsAdComponent.configApplied) {
-        window.googletag.cmd.push(() => this.#registerOutOfPageSlots());
+        IpAddressService.run(() =>
+          window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
+        );
       }
     }
   }
@@ -330,11 +336,13 @@ export class DreamsAdComponent extends LitElement {
         if (privacy) {
           window.googletag
             .pubads()
-            .setPrivacySettings(privacy as Record<string, boolean>);
+            .setPrivacySettings(privacy as Record<string, boolean | null>);
         }
-
-        this.#registerOutOfPageSlots();
       });
+
+      IpAddressService.run(() =>
+        window.googletag.cmd.push(() => this.#registerOutOfPageSlots()),
+      );
     };
 
     enableGptServices();
@@ -662,6 +670,17 @@ export class DreamsAdComponent extends LitElement {
 
     // Use setTimeout(0) instead of rAF — rAF never fires in background tabs,
     // which silently prevents slot registration when the page loads unfocused.
+    // With ipEndpoint set, define/display waits for the pageview's IP; the
+    // container and its CLS reserve above are already in place.
+    let waited = false;
+    IpAddressService.run(() => {
+      if (waited && !this.isConnected) return;
+      this.#scheduleSlot(SLOT, CONTAINER_ID);
+    });
+    waited = true;
+  }
+
+  #scheduleSlot(SLOT: string, CONTAINER_ID: string) {
     setTimeout(() => {
       try {
         if (!window.googletag?.cmd?.push) {

@@ -1,19 +1,19 @@
-var d = (s) => {
-  throw TypeError(s);
+var f = (e) => {
+  throw TypeError(e);
 };
-var f = (s, i, t) => i.has(s) || d("Cannot " + t);
-var c = (s, i, t) => i.has(s) ? d("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(s) : i.set(s, t);
-var g = (s, i, t) => (f(s, i, "access private method"), t);
-const p = {
+var w = (e, i, t) => i.has(e) || f("Cannot " + t);
+var p = (e, i, t) => (w(e, i, "read from private field"), t ? t.call(e) : i.get(e)), g = (e, i, t) => i.has(e) ? f("Cannot add the same private member more than once") : i instanceof WeakSet ? i.add(e) : i.set(e, t);
+var l = (e, i, t) => (w(e, i, "access private method"), t);
+const z = {
   enabled: "auto",
   prefix: "[DreamsAdEngine]",
   verbose: !1
-}, a = class a {
+}, c = class c {
   /**
    * Configure the logger
    */
   static configure(i) {
-    this.config = { ...p, ...i };
+    this.config = { ...z, ...i };
   }
   /**
    * Log info message
@@ -90,7 +90,7 @@ const p = {
       slotId: t.slotId,
       adUnit: t.adUnit,
       error_message: t.error instanceof Error ? t.error.message : String(t.error)
-    })), a.error(
+    })), c.error(
       `[${t.phase}] ${t.slotId || t.adUnit}: ${t.error instanceof Error ? t.error.message : String(t.error)}`
     );
   }
@@ -106,9 +106,9 @@ const p = {
     return i !== "localhost" && !i.includes(".local") && !i.includes("127.0.0.1") && !i.includes("192.168.") && !i.includes("0.0.0.0");
   }
 };
-a.config = p;
-let n = a;
-const w = {
+c.config = z;
+let a = c;
+const m = {
   "top-1": {
     mapping: [
       {
@@ -333,11 +333,11 @@ const w = {
     ],
     position: "footer"
   }
-}, z = {
+}, b = {
   fetchMarginPercent: 500,
   renderMarginPercent: 200,
   mobileScaling: 2
-}, y = (() => {
+}, I = (() => {
   if (typeof window > "u") return !1;
   try {
     return new URLSearchParams(window.location.search).get("dae-debug") === "1";
@@ -345,42 +345,44 @@ const w = {
     return !1;
   }
 })();
-var l, h;
-const e = class e {
+var r, v, h, d, u;
+const s = class s {
   static createReadyPromise() {
     return new Promise((i) => {
-      e.readyResolve = i;
+      s.readyResolve = i;
     });
   }
   static init(i) {
-    var r;
-    if (g(r = e, l, h).call(r, i.debug), this.instance && !i.force) {
-      n.warn(
+    var o;
+    if (l(o = s, r, v).call(o, i.debug), this.instance && !i.force) {
+      a.warn(
         "Already initialized. Use { force: true } to override."
       );
       return;
     }
-    let t = !1;
-    i.lazyLoad !== void 0 ? t = i.lazyLoad : i.defaultLazyLoad && (t = i.defaultLazyLoad), this.instance = {
+    const t = this.instance !== null;
+    let n = !1;
+    i.lazyLoad !== void 0 ? n = i.lazyLoad : i.defaultLazyLoad && (n = i.defaultLazyLoad), this.instance = {
       networkId: i.networkId,
       sitePrefix: i.sitePrefix,
       pubId: i.pubId || "",
       bidTimeout: i.bidTimeout || 2e3,
-      lazyLoad: t,
+      lazyLoad: n,
       centering: i.centering ?? !1,
       slots: {
-        ...w,
+        ...m,
         ...i.slots
       },
-      privacy: i.privacy || null,
+      privacy: this.instance?.privacy ?? null,
       interstitial: i.interstitial || null,
       anchor: i.anchor || null,
       threadYield: i.threadYield ?? !1,
       collapseEmptyDivs: i.collapseEmptyDivs ?? "DISABLED",
       keepEmptyReserve: i.keepEmptyReserve ?? !1,
       navigationScope: i.navigationScope ?? "href",
+      ipEndpoint: i.ipEndpoint || null,
       targeting: i.targeting || null
-    }, this.readyResolve && (this.readyResolve(), this.readyResolve = null);
+    }, i.privacy && l(this, r, h).call(this, i.privacy, t), this.readyResolve && (this.readyResolve(), this.readyResolve = null), l(this, r, u).call(this);
   }
   /**
    * Open the GPT Console overlay for ad debugging. Safe to call even
@@ -390,15 +392,15 @@ const e = class e {
    */
   static openConsole(i) {
     if (typeof window > "u" || !window.googletag) {
-      n.warn("openConsole called but googletag is not available");
+      a.warn("openConsole called but googletag is not available");
       return;
     }
     const t = window.googletag;
     window.googletag.cmd.push(() => {
       try {
-        typeof t.openConsole == "function" ? t.openConsole(i) : n.warn("googletag.openConsole is not available in this build");
-      } catch (r) {
-        n.error("openConsole failed", r);
+        typeof t.openConsole == "function" ? t.openConsole(i) : a.warn("googletag.openConsole is not available in this build");
+      } catch (n) {
+        a.error("openConsole failed", n);
       }
     });
   }
@@ -409,7 +411,7 @@ const e = class e {
     let t;
     return this.pendingReady = Promise.race([
       this.readyPromise,
-      new Promise((r, o) => {
+      new Promise((n, o) => {
         t = setTimeout(
           () => o(
             new Error(
@@ -440,7 +442,7 @@ const e = class e {
   }
   /** @deprecated Use `getLazyLoad()` instead */
   static getDefaultLazyLoad() {
-    return this.assertInitialized(), this.instance.lazyLoad || z;
+    return this.assertInitialized(), this.instance.lazyLoad || b;
   }
   static getLazyLoad() {
     return this.assertInitialized(), this.instance.lazyLoad;
@@ -469,6 +471,9 @@ const e = class e {
   static getNavigationScope() {
     return this.assertInitialized(), this.instance.navigationScope;
   }
+  static getIpEndpoint() {
+    return this.assertInitialized(), this.instance.ipEndpoint;
+  }
   static getTargeting() {
     return this.assertInitialized(), this.instance.targeting;
   }
@@ -482,10 +487,20 @@ const e = class e {
       window.googletag.setConfig({ targeting: i });
     });
   }
+  /**
+   * Update privacy settings at runtime. Keys merge with the current ones,
+   * as in GPT: keys not passed keep their value, `false` turns a flag off
+   * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+   */
   static setPrivacy(i) {
-    this.assertInitialized(), this.instance.privacy = i, typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
-      window.googletag.pubads().setPrivacySettings(i);
-    });
+    this.assertInitialized(), l(this, r, h).call(this, i, !0), l(this, r, u).call(this);
+  }
+  /**
+   * Call `fn` after every `init()` and `setPrivacy()`, so services that
+   * depend on the endpoint or privacy flags can react at once.
+   */
+  static onChange(i) {
+    p(this, d).add(i);
   }
   static getSlot(i) {
     return this.assertInitialized(), this.instance.slots[i];
@@ -527,7 +542,7 @@ const e = class e {
     this.assertInitialized(), this.instance.slots[i] = t;
   }
   static reset() {
-    this.instance = null, this.pendingReady = null, this.readyPromise = e.createReadyPromise();
+    this.instance = null, this.pendingReady = null, this.readyPromise = s.createReadyPromise();
   }
   static assertInitialized() {
     if (!this.instance)
@@ -536,21 +551,35 @@ const e = class e {
       );
   }
 };
-l = new WeakSet(), h = function(i) {
+r = new WeakSet(), v = function(i) {
   if (i === !0 || i === !1) {
-    n.configure({
+    a.configure({
       enabled: i,
       verbose: i
     });
     return;
   }
-  if (y) {
-    n.configure({ enabled: !0, verbose: !0 });
+  if (I) {
+    a.configure({ enabled: !0, verbose: !0 });
     return;
   }
-}, c(e, l), e.instance = null, e.readyResolve = null, e.readyPromise = e.createReadyPromise(), e.pendingReady = null;
-let u = e;
+}, h = function(i, t) {
+  const n = Object.fromEntries(
+    Object.entries(i).filter(([, o]) => o !== void 0)
+  );
+  this.instance.privacy = { ...this.instance.privacy, ...n }, t && typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
+    window.googletag.pubads().setPrivacySettings(n);
+  });
+}, d = new WeakMap(), u = function() {
+  for (const i of p(this, d))
+    try {
+      i();
+    } catch (t) {
+      a.error("config listener failed", t);
+    }
+}, g(s, r), s.instance = null, s.readyResolve = null, s.readyPromise = s.createReadyPromise(), s.pendingReady = null, g(s, d, /* @__PURE__ */ new Set());
+let y = s;
 export {
-  w as DEFAULT_SLOTS,
-  u as DreamsAdConfig
+  m as DEFAULT_SLOTS,
+  y as DreamsAdConfig
 };

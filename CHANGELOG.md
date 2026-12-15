@@ -114,9 +114,30 @@ removals, no renames. Target version: `0.7.0`.
   `history.replaceState`. The default keeps today's behaviour. New
   `DreamsAdConfig.getNavigationScope()` and exported `NavigationScope`
   type.
+- **`ipEndpoint` config option** (default unset): a same-origin URL
+  that returns the visitor's IP encrypted for Google
+  (`{"ip": "<payload>"}`, Google's publisher-provided IP). When set,
+  each pageview's first ad requests (slots and out-of-page formats) wait
+  at most 300 ms per pageview for it (a navigation during the wait
+  starts a new request), then call `googletag.setConfig({ ipAddress })`,
+  or `ipAddress: null` when the answer is missing or invalid. One
+  request per pageview, fetched again after SPA navigation (the old
+  request is aborted), never stored, and skipped while a privacy flag
+  restricts processing (`restrictDataProcessing`,
+  `childDirectedTreatment`, `underAgeOfConsent`, `nonPersonalizedAds`,
+  `limitedAds`); turning one on clears a sent IP at once. Slot
+  containers and their CLS reserve still render immediately. New
+  `DreamsAdConfig.getIpEndpoint()`, `DreamsAdConfig.onChange()` and
+  exported `IpAddressService`.
 
 ### Changed
 
+- **`setPrivacy()` merges instead of replacing**, matching GPT's
+  `setPrivacySettings()`: keys not passed keep their value. A forced
+  re-init carries the current privacy settings over and merges any it
+  passes, sending those to GPT. `PrivacyConfig` gains
+  `nonPersonalizedAds` and `limitedAds`, and accepts `null` for
+  `childDirectedTreatment` and `underAgeOfConsent` (clears them).
 - **Console output now routed through `Logger`** — nine internal
   `console.warn` / `console.error` sites in `ad.component.ts` (8) and
   `config.provider.ts` (1) now go through `Logger.warn` / `Logger.error`

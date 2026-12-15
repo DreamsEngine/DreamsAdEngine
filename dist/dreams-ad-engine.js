@@ -1,21 +1,21 @@
-var pt = (s) => {
-  throw TypeError(s);
+var yt = (n) => {
+  throw TypeError(n);
 };
-var Qt = (s, t, e) => t.has(s) || pt("Cannot " + e);
-var ut = (s, t, e) => t.has(s) ? pt("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e);
-var gt = (s, t, e) => (Qt(s, t, "access private method"), e);
-const G = globalThis, nt = G.ShadowRoot && (G.ShadyCSS === void 0 || G.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, Ot = /* @__PURE__ */ Symbol(), ft = /* @__PURE__ */ new WeakMap();
-let te = class {
+var bt = (n, t, e) => t.has(n) || yt("Cannot " + e);
+var rt = (n, t, e) => (bt(n, t, "read from private field"), e ? e.call(n) : t.get(n)), ot = (n, t, e) => t.has(n) ? yt("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(n) : t.set(n, e);
+var C = (n, t, e) => (bt(n, t, "access private method"), e);
+const J = globalThis, ht = J.ShadowRoot && (J.ShadyCSS === void 0 || J.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, jt = /* @__PURE__ */ Symbol(), vt = /* @__PURE__ */ new WeakMap();
+let se = class {
   constructor(t, e, i) {
-    if (this._$cssResult$ = !0, i !== Ot) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
+    if (this._$cssResult$ = !0, i !== jt) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
     this.cssText = t, this.t = e;
   }
   get styleSheet() {
     let t = this.o;
     const e = this.t;
-    if (nt && t === void 0) {
+    if (ht && t === void 0) {
       const i = e !== void 0 && e.length === 1;
-      i && (t = ft.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && ft.set(e, t));
+      i && (t = vt.get(e)), t === void 0 && ((this.o = t = new CSSStyleSheet()).replaceSync(this.cssText), i && vt.set(e, t));
     }
     return t;
   }
@@ -23,94 +23,94 @@ let te = class {
     return this.cssText;
   }
 };
-const ee = (s) => new te(typeof s == "string" ? s : s + "", void 0, Ot), ie = (s, t) => {
-  if (nt) s.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
+const ne = (n) => new se(typeof n == "string" ? n : n + "", void 0, jt), re = (n, t) => {
+  if (ht) n.adoptedStyleSheets = t.map((e) => e instanceof CSSStyleSheet ? e : e.styleSheet);
   else for (const e of t) {
-    const i = document.createElement("style"), n = G.litNonce;
-    n !== void 0 && i.setAttribute("nonce", n), i.textContent = e.cssText, s.appendChild(i);
+    const i = document.createElement("style"), s = J.litNonce;
+    s !== void 0 && i.setAttribute("nonce", s), i.textContent = e.cssText, n.appendChild(i);
   }
-}, mt = nt ? (s) => s : (s) => s instanceof CSSStyleSheet ? ((t) => {
+}, $t = ht ? (n) => n : (n) => n instanceof CSSStyleSheet ? ((t) => {
   let e = "";
   for (const i of t.cssRules) e += i.cssText;
-  return ee(e);
-})(s) : s;
-const { is: se, defineProperty: ne, getOwnPropertyDescriptor: re, getOwnPropertyNames: oe, getOwnPropertySymbols: ae, getPrototypeOf: le } = Object, tt = globalThis, wt = tt.trustedTypes, de = wt ? wt.emptyScript : "", ce = tt.reactiveElementPolyfillSupport, O = (s, t) => s, W = { toAttribute(s, t) {
+  return ne(e);
+})(n) : n;
+const { is: oe, defineProperty: ae, getOwnPropertyDescriptor: le, getOwnPropertyNames: de, getOwnPropertySymbols: ce, getPrototypeOf: he } = Object, it = globalThis, St = it.trustedTypes, pe = St ? St.emptyScript : "", ue = it.reactiveElementPolyfillSupport, B = (n, t) => n, X = { toAttribute(n, t) {
   switch (t) {
     case Boolean:
-      s = s ? de : null;
+      n = n ? pe : null;
       break;
     case Object:
     case Array:
-      s = s == null ? s : JSON.stringify(s);
+      n = n == null ? n : JSON.stringify(n);
   }
-  return s;
-}, fromAttribute(s, t) {
-  let e = s;
+  return n;
+}, fromAttribute(n, t) {
+  let e = n;
   switch (t) {
     case Boolean:
-      e = s !== null;
+      e = n !== null;
       break;
     case Number:
-      e = s === null ? null : Number(s);
+      e = n === null ? null : Number(n);
       break;
     case Object:
     case Array:
       try {
-        e = JSON.parse(s);
+        e = JSON.parse(n);
       } catch {
         e = null;
       }
   }
   return e;
-} }, rt = (s, t) => !se(s, t), yt = { attribute: !0, type: String, converter: W, reflect: !1, useDefault: !1, hasChanged: rt };
-Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), tt.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
-let x = class extends HTMLElement {
+} }, pt = (n, t) => !oe(n, t), At = { attribute: !0, type: String, converter: X, reflect: !1, useDefault: !1, hasChanged: pt };
+Symbol.metadata ??= /* @__PURE__ */ Symbol("metadata"), it.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
+let U = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ??= []).push(t);
   }
   static get observedAttributes() {
     return this.finalize(), this._$Eh && [...this._$Eh.keys()];
   }
-  static createProperty(t, e = yt) {
+  static createProperty(t, e = At) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
-      const i = /* @__PURE__ */ Symbol(), n = this.getPropertyDescriptor(t, i, e);
-      n !== void 0 && ne(this.prototype, t, n);
+      const i = /* @__PURE__ */ Symbol(), s = this.getPropertyDescriptor(t, i, e);
+      s !== void 0 && ae(this.prototype, t, s);
     }
   }
   static getPropertyDescriptor(t, e, i) {
-    const { get: n, set: r } = re(this.prototype, t) ?? { get() {
+    const { get: s, set: r } = le(this.prototype, t) ?? { get() {
       return this[e];
-    }, set(a) {
-      this[e] = a;
+    }, set(o) {
+      this[e] = o;
     } };
-    return { get: n, set(a) {
-      const o = n?.call(this);
-      r?.call(this, a), this.requestUpdate(t, o, i);
+    return { get: s, set(o) {
+      const d = s?.call(this);
+      r?.call(this, o), this.requestUpdate(t, d, i);
     }, configurable: !0, enumerable: !0 };
   }
   static getPropertyOptions(t) {
-    return this.elementProperties.get(t) ?? yt;
+    return this.elementProperties.get(t) ?? At;
   }
   static _$Ei() {
-    if (this.hasOwnProperty(O("elementProperties"))) return;
-    const t = le(this);
+    if (this.hasOwnProperty(B("elementProperties"))) return;
+    const t = he(this);
     t.finalize(), t.l !== void 0 && (this.l = [...t.l]), this.elementProperties = new Map(t.elementProperties);
   }
   static finalize() {
-    if (this.hasOwnProperty(O("finalized"))) return;
-    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(O("properties"))) {
-      const e = this.properties, i = [...oe(e), ...ae(e)];
-      for (const n of i) this.createProperty(n, e[n]);
+    if (this.hasOwnProperty(B("finalized"))) return;
+    if (this.finalized = !0, this._$Ei(), this.hasOwnProperty(B("properties"))) {
+      const e = this.properties, i = [...de(e), ...ce(e)];
+      for (const s of i) this.createProperty(s, e[s]);
     }
     const t = this[Symbol.metadata];
     if (t !== null) {
       const e = litPropertyMetadata.get(t);
-      if (e !== void 0) for (const [i, n] of e) this.elementProperties.set(i, n);
+      if (e !== void 0) for (const [i, s] of e) this.elementProperties.set(i, s);
     }
     this._$Eh = /* @__PURE__ */ new Map();
     for (const [e, i] of this.elementProperties) {
-      const n = this._$Eu(e, i);
-      n !== void 0 && this._$Eh.set(n, e);
+      const s = this._$Eu(e, i);
+      s !== void 0 && this._$Eh.set(s, e);
     }
     this.elementStyles = this.finalizeStyles(this.styles);
   }
@@ -118,8 +118,8 @@ let x = class extends HTMLElement {
     const e = [];
     if (Array.isArray(t)) {
       const i = new Set(t.flat(1 / 0).reverse());
-      for (const n of i) e.unshift(mt(n));
-    } else t !== void 0 && e.push(mt(t));
+      for (const s of i) e.unshift($t(s));
+    } else t !== void 0 && e.push($t(t));
     return e;
   }
   static _$Eu(t, e) {
@@ -145,7 +145,7 @@ let x = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return ie(t, this.constructor.elementStyles), t;
+    return re(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     this.renderRoot ??= this.createRenderRoot(), this.enableUpdating(!0), this._$EO?.forEach((t) => t.hostConnected?.());
@@ -159,31 +159,31 @@ let x = class extends HTMLElement {
     this._$AK(t, i);
   }
   _$ET(t, e) {
-    const i = this.constructor.elementProperties.get(t), n = this.constructor._$Eu(t, i);
-    if (n !== void 0 && i.reflect === !0) {
-      const r = (i.converter?.toAttribute !== void 0 ? i.converter : W).toAttribute(e, i.type);
-      this._$Em = t, r == null ? this.removeAttribute(n) : this.setAttribute(n, r), this._$Em = null;
+    const i = this.constructor.elementProperties.get(t), s = this.constructor._$Eu(t, i);
+    if (s !== void 0 && i.reflect === !0) {
+      const r = (i.converter?.toAttribute !== void 0 ? i.converter : X).toAttribute(e, i.type);
+      this._$Em = t, r == null ? this.removeAttribute(s) : this.setAttribute(s, r), this._$Em = null;
     }
   }
   _$AK(t, e) {
-    const i = this.constructor, n = i._$Eh.get(t);
-    if (n !== void 0 && this._$Em !== n) {
-      const r = i.getPropertyOptions(n), a = typeof r.converter == "function" ? { fromAttribute: r.converter } : r.converter?.fromAttribute !== void 0 ? r.converter : W;
-      this._$Em = n;
-      const o = a.fromAttribute(e, r.type);
-      this[n] = o ?? this._$Ej?.get(n) ?? o, this._$Em = null;
+    const i = this.constructor, s = i._$Eh.get(t);
+    if (s !== void 0 && this._$Em !== s) {
+      const r = i.getPropertyOptions(s), o = typeof r.converter == "function" ? { fromAttribute: r.converter } : r.converter?.fromAttribute !== void 0 ? r.converter : X;
+      this._$Em = s;
+      const d = o.fromAttribute(e, r.type);
+      this[s] = d ?? this._$Ej?.get(s) ?? d, this._$Em = null;
     }
   }
-  requestUpdate(t, e, i, n = !1, r) {
+  requestUpdate(t, e, i, s = !1, r) {
     if (t !== void 0) {
-      const a = this.constructor;
-      if (n === !1 && (r = this[t]), i ??= a.getPropertyOptions(t), !((i.hasChanged ?? rt)(r, e) || i.useDefault && i.reflect && r === this._$Ej?.get(t) && !this.hasAttribute(a._$Eu(t, i)))) return;
+      const o = this.constructor;
+      if (s === !1 && (r = this[t]), i ??= o.getPropertyOptions(t), !((i.hasChanged ?? pt)(r, e) || i.useDefault && i.reflect && r === this._$Ej?.get(t) && !this.hasAttribute(o._$Eu(t, i)))) return;
       this.C(t, e, i);
     }
     this.isUpdatePending === !1 && (this._$ES = this._$EP());
   }
-  C(t, e, { useDefault: i, reflect: n, wrapped: r }, a) {
-    i && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t) && (this._$Ej.set(t, a ?? e ?? this[t]), r !== !0 || a !== void 0) || (this._$AL.has(t) || (this.hasUpdated || i || (e = void 0), this._$AL.set(t, e)), n === !0 && this._$Em !== t && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t));
+  C(t, e, { useDefault: i, reflect: s, wrapped: r }, o) {
+    i && !(this._$Ej ??= /* @__PURE__ */ new Map()).has(t) && (this._$Ej.set(t, o ?? e ?? this[t]), r !== !0 || o !== void 0) || (this._$AL.has(t) || (this.hasUpdated || i || (e = void 0), this._$AL.set(t, e)), s === !0 && this._$Em !== t && (this._$Eq ??= /* @__PURE__ */ new Set()).add(t));
   }
   async _$EP() {
     this.isUpdatePending = !0;
@@ -202,13 +202,13 @@ let x = class extends HTMLElement {
     if (!this.isUpdatePending) return;
     if (!this.hasUpdated) {
       if (this.renderRoot ??= this.createRenderRoot(), this._$Ep) {
-        for (const [n, r] of this._$Ep) this[n] = r;
+        for (const [s, r] of this._$Ep) this[s] = r;
         this._$Ep = void 0;
       }
       const i = this.constructor.elementProperties;
-      if (i.size > 0) for (const [n, r] of i) {
-        const { wrapped: a } = r, o = this[n];
-        a !== !0 || this._$AL.has(n) || o === void 0 || this.C(n, void 0, r, o);
+      if (i.size > 0) for (const [s, r] of i) {
+        const { wrapped: o } = r, d = this[s];
+        o !== !0 || this._$AL.has(s) || d === void 0 || this.C(s, void 0, r, d);
       }
     }
     let t = !1;
@@ -245,70 +245,70 @@ let x = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-x.elementStyles = [], x.shadowRootOptions = { mode: "open" }, x[O("elementProperties")] = /* @__PURE__ */ new Map(), x[O("finalized")] = /* @__PURE__ */ new Map(), ce?.({ ReactiveElement: x }), (tt.reactiveElementVersions ??= []).push("2.1.2");
-const ot = globalThis, bt = (s) => s, K = ot.trustedTypes, vt = K ? K.createPolicy("lit-html", { createHTML: (s) => s }) : void 0, Ht = "$lit$", _ = `lit$${Math.random().toFixed(9).slice(2)}$`, Dt = "?" + _, he = `<${Dt}>`, C = document, V = () => C.createComment(""), B = (s) => s === null || typeof s != "object" && typeof s != "function", at = Array.isArray, pe = (s) => at(s) || typeof s?.[Symbol.iterator] == "function", it = `[ 	
-\f\r]`, L = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, $t = /-->/g, St = />/g, k = RegExp(`>|${it}(?:([^\\s"'>=/]+)(${it}*=${it}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), At = /'/g, Et = /"/g, Nt = /^(?:script|style|textarea|title)$/i, ue = (s) => (t, ...e) => ({ _$litType$: s, strings: t, values: e }), T = ue(1), P = /* @__PURE__ */ Symbol.for("lit-noChange"), b = /* @__PURE__ */ Symbol.for("lit-nothing"), _t = /* @__PURE__ */ new WeakMap(), I = C.createTreeWalker(C, 129);
-function Vt(s, t) {
-  if (!at(s) || !s.hasOwnProperty("raw")) throw Error("invalid template strings array");
-  return vt !== void 0 ? vt.createHTML(t) : t;
+U.elementStyles = [], U.shadowRootOptions = { mode: "open" }, U[B("elementProperties")] = /* @__PURE__ */ new Map(), U[B("finalized")] = /* @__PURE__ */ new Map(), ue?.({ ReactiveElement: U }), (it.reactiveElementVersions ??= []).push("2.1.2");
+const ut = globalThis, Et = (n) => n, Z = ut.trustedTypes, kt = Z ? Z.createPolicy("lit-html", { createHTML: (n) => n }) : void 0, Dt = "$lit$", k = `lit$${Math.random().toFixed(9).slice(2)}$`, qt = "?" + k, ge = `<${qt}>`, T = document, D = () => T.createComment(""), q = (n) => n === null || typeof n != "object" && typeof n != "function", gt = Array.isArray, fe = (n) => gt(n) || typeof n?.[Symbol.iterator] == "function", at = `[ 	
+\f\r]`, V = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, _t = /-->/g, zt = />/g, z = RegExp(`>|${at}(?:([^\\s"'>=/]+)(${at}*=${at}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), xt = /'/g, Pt = /"/g, Ft = /^(?:script|style|textarea|title)$/i, me = (n) => (t, ...e) => ({ _$litType$: n, strings: t, values: e }), x = me(1), H = /* @__PURE__ */ Symbol.for("lit-noChange"), w = /* @__PURE__ */ Symbol.for("lit-nothing"), Tt = /* @__PURE__ */ new WeakMap(), P = T.createTreeWalker(T, 129);
+function Gt(n, t) {
+  if (!gt(n) || !n.hasOwnProperty("raw")) throw Error("invalid template strings array");
+  return kt !== void 0 ? kt.createHTML(t) : t;
 }
-const ge = (s, t) => {
-  const e = s.length - 1, i = [];
-  let n, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", a = L;
-  for (let o = 0; o < e; o++) {
-    const l = s[o];
-    let c, h, u = -1, w = 0;
-    for (; w < l.length && (a.lastIndex = w, h = a.exec(l), h !== null); ) w = a.lastIndex, a === L ? h[1] === "!--" ? a = $t : h[1] !== void 0 ? a = St : h[2] !== void 0 ? (Nt.test(h[2]) && (n = RegExp("</" + h[2], "g")), a = k) : h[3] !== void 0 && (a = k) : a === k ? h[0] === ">" ? (a = n ?? L, u = -1) : h[1] === void 0 ? u = -2 : (u = a.lastIndex - h[2].length, c = h[1], a = h[3] === void 0 ? k : h[3] === '"' ? Et : At) : a === Et || a === At ? a = k : a === $t || a === St ? a = L : (a = k, n = void 0);
-    const p = a === k && s[o + 1].startsWith("/>") ? " " : "";
-    r += a === L ? l + he : u >= 0 ? (i.push(c), l.slice(0, u) + Ht + l.slice(u) + _ + p) : l + _ + (u === -2 ? o : p);
+const we = (n, t) => {
+  const e = n.length - 1, i = [];
+  let s, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = V;
+  for (let d = 0; d < e; d++) {
+    const a = n[d];
+    let h, c, p = -1, v = 0;
+    for (; v < a.length && (o.lastIndex = v, c = o.exec(a), c !== null); ) v = o.lastIndex, o === V ? c[1] === "!--" ? o = _t : c[1] !== void 0 ? o = zt : c[2] !== void 0 ? (Ft.test(c[2]) && (s = RegExp("</" + c[2], "g")), o = z) : c[3] !== void 0 && (o = z) : o === z ? c[0] === ">" ? (o = s ?? V, p = -1) : c[1] === void 0 ? p = -2 : (p = o.lastIndex - c[2].length, h = c[1], o = c[3] === void 0 ? z : c[3] === '"' ? Pt : xt) : o === Pt || o === xt ? o = z : o === _t || o === zt ? o = V : (o = z, s = void 0);
+    const S = o === z && n[d + 1].startsWith("/>") ? " " : "";
+    r += o === V ? a + ge : p >= 0 ? (i.push(h), a.slice(0, p) + Dt + a.slice(p) + k + S) : a + k + (p === -2 ? d : S);
   }
-  return [Vt(s, r + (s[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
+  return [Gt(n, r + (n[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), i];
 };
-class M {
+class F {
   constructor({ strings: t, _$litType$: e }, i) {
-    let n;
+    let s;
     this.parts = [];
-    let r = 0, a = 0;
-    const o = t.length - 1, l = this.parts, [c, h] = ge(t, e);
-    if (this.el = M.createElement(c, i), I.currentNode = this.el.content, e === 2 || e === 3) {
-      const u = this.el.content.firstChild;
-      u.replaceWith(...u.childNodes);
+    let r = 0, o = 0;
+    const d = t.length - 1, a = this.parts, [h, c] = we(t, e);
+    if (this.el = F.createElement(h, i), P.currentNode = this.el.content, e === 2 || e === 3) {
+      const p = this.el.content.firstChild;
+      p.replaceWith(...p.childNodes);
     }
-    for (; (n = I.nextNode()) !== null && l.length < o; ) {
-      if (n.nodeType === 1) {
-        if (n.hasAttributes()) for (const u of n.getAttributeNames()) if (u.endsWith(Ht)) {
-          const w = h[a++], p = n.getAttribute(u).split(_), v = /([.?@])?(.*)/.exec(w);
-          l.push({ type: 1, index: r, name: v[2], strings: p, ctor: v[1] === "." ? me : v[1] === "?" ? we : v[1] === "@" ? ye : et }), n.removeAttribute(u);
-        } else u.startsWith(_) && (l.push({ type: 6, index: r }), n.removeAttribute(u));
-        if (Nt.test(n.tagName)) {
-          const u = n.textContent.split(_), w = u.length - 1;
-          if (w > 0) {
-            n.textContent = K ? K.emptyScript : "";
-            for (let p = 0; p < w; p++) n.append(u[p], V()), I.nextNode(), l.push({ type: 2, index: ++r });
-            n.append(u[w], V());
+    for (; (s = P.nextNode()) !== null && a.length < d; ) {
+      if (s.nodeType === 1) {
+        if (s.hasAttributes()) for (const p of s.getAttributeNames()) if (p.endsWith(Dt)) {
+          const v = c[o++], S = s.getAttribute(p).split(k), _ = /([.?@])?(.*)/.exec(v);
+          a.push({ type: 1, index: r, name: _[2], strings: S, ctor: _[1] === "." ? be : _[1] === "?" ? ve : _[1] === "@" ? $e : st }), s.removeAttribute(p);
+        } else p.startsWith(k) && (a.push({ type: 6, index: r }), s.removeAttribute(p));
+        if (Ft.test(s.tagName)) {
+          const p = s.textContent.split(k), v = p.length - 1;
+          if (v > 0) {
+            s.textContent = Z ? Z.emptyScript : "";
+            for (let S = 0; S < v; S++) s.append(p[S], D()), P.nextNode(), a.push({ type: 2, index: ++r });
+            s.append(p[v], D());
           }
         }
-      } else if (n.nodeType === 8) if (n.data === Dt) l.push({ type: 2, index: r });
+      } else if (s.nodeType === 8) if (s.data === qt) a.push({ type: 2, index: r });
       else {
-        let u = -1;
-        for (; (u = n.data.indexOf(_, u + 1)) !== -1; ) l.push({ type: 7, index: r }), u += _.length - 1;
+        let p = -1;
+        for (; (p = s.data.indexOf(k, p + 1)) !== -1; ) a.push({ type: 7, index: r }), p += k.length - 1;
       }
       r++;
     }
   }
   static createElement(t, e) {
-    const i = C.createElement("template");
+    const i = T.createElement("template");
     return i.innerHTML = t, i;
   }
 }
-function R(s, t, e = s, i) {
-  if (t === P) return t;
-  let n = i !== void 0 ? e._$Co?.[i] : e._$Cl;
-  const r = B(t) ? void 0 : t._$litDirective$;
-  return n?.constructor !== r && (n?._$AO?.(!1), r === void 0 ? n = void 0 : (n = new r(s), n._$AT(s, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = n : e._$Cl = n), n !== void 0 && (t = R(s, n._$AS(s, t.values), n, i)), t;
+function L(n, t, e = n, i) {
+  if (t === H) return t;
+  let s = i !== void 0 ? e._$Co?.[i] : e._$Cl;
+  const r = q(t) ? void 0 : t._$litDirective$;
+  return s?.constructor !== r && (s?._$AO?.(!1), r === void 0 ? s = void 0 : (s = new r(n), s._$AT(n, e, i)), i !== void 0 ? (e._$Co ??= [])[i] = s : e._$Cl = s), s !== void 0 && (t = L(n, s._$AS(n, t.values), s, i)), t;
 }
-class fe {
+class ye {
   constructor(t, e) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = e;
   }
@@ -319,29 +319,29 @@ class fe {
     return this._$AM._$AU;
   }
   u(t) {
-    const { el: { content: e }, parts: i } = this._$AD, n = (t?.creationScope ?? C).importNode(e, !0);
-    I.currentNode = n;
-    let r = I.nextNode(), a = 0, o = 0, l = i[0];
-    for (; l !== void 0; ) {
-      if (a === l.index) {
-        let c;
-        l.type === 2 ? c = new F(r, r.nextSibling, this, t) : l.type === 1 ? c = new l.ctor(r, l.name, l.strings, this, t) : l.type === 6 && (c = new be(r, this, t)), this._$AV.push(c), l = i[++o];
+    const { el: { content: e }, parts: i } = this._$AD, s = (t?.creationScope ?? T).importNode(e, !0);
+    P.currentNode = s;
+    let r = P.nextNode(), o = 0, d = 0, a = i[0];
+    for (; a !== void 0; ) {
+      if (o === a.index) {
+        let h;
+        a.type === 2 ? h = new K(r, r.nextSibling, this, t) : a.type === 1 ? h = new a.ctor(r, a.name, a.strings, this, t) : a.type === 6 && (h = new Se(r, this, t)), this._$AV.push(h), a = i[++d];
       }
-      a !== l?.index && (r = I.nextNode(), a++);
+      o !== a?.index && (r = P.nextNode(), o++);
     }
-    return I.currentNode = C, n;
+    return P.currentNode = T, s;
   }
   p(t) {
     let e = 0;
     for (const i of this._$AV) i !== void 0 && (i.strings !== void 0 ? (i._$AI(t, i, e), e += i.strings.length - 2) : i._$AI(t[e])), e++;
   }
 }
-class F {
+class K {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
-  constructor(t, e, i, n) {
-    this.type = 2, this._$AH = b, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = n, this._$Cv = n?.isConnected ?? !0;
+  constructor(t, e, i, s) {
+    this.type = 2, this._$AH = w, this._$AN = void 0, this._$AA = t, this._$AB = e, this._$AM = i, this.options = s, this._$Cv = s?.isConnected ?? !0;
   }
   get parentNode() {
     let t = this._$AA.parentNode;
@@ -355,7 +355,7 @@ class F {
     return this._$AB;
   }
   _$AI(t, e = this) {
-    t = R(this, t, e), B(t) ? t === b || t == null || t === "" ? (this._$AH !== b && this._$AR(), this._$AH = b) : t !== this._$AH && t !== P && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : pe(t) ? this.k(t) : this._(t);
+    t = L(this, t, e), q(t) ? t === w || t == null || t === "" ? (this._$AH !== w && this._$AR(), this._$AH = w) : t !== this._$AH && t !== H && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : fe(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -364,92 +364,92 @@ class F {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== b && B(this._$AH) ? this._$AA.nextSibling.data = t : this.T(C.createTextNode(t)), this._$AH = t;
+    this._$AH !== w && q(this._$AH) ? this._$AA.nextSibling.data = t : this.T(T.createTextNode(t)), this._$AH = t;
   }
   $(t) {
-    const { values: e, _$litType$: i } = t, n = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = M.createElement(Vt(i.h, i.h[0]), this.options)), i);
-    if (this._$AH?._$AD === n) this._$AH.p(e);
+    const { values: e, _$litType$: i } = t, s = typeof i == "number" ? this._$AC(t) : (i.el === void 0 && (i.el = F.createElement(Gt(i.h, i.h[0]), this.options)), i);
+    if (this._$AH?._$AD === s) this._$AH.p(e);
     else {
-      const r = new fe(n, this), a = r.u(this.options);
-      r.p(e), this.T(a), this._$AH = r;
+      const r = new ye(s, this), o = r.u(this.options);
+      r.p(e), this.T(o), this._$AH = r;
     }
   }
   _$AC(t) {
-    let e = _t.get(t.strings);
-    return e === void 0 && _t.set(t.strings, e = new M(t)), e;
+    let e = Tt.get(t.strings);
+    return e === void 0 && Tt.set(t.strings, e = new F(t)), e;
   }
   k(t) {
-    at(this._$AH) || (this._$AH = [], this._$AR());
+    gt(this._$AH) || (this._$AH = [], this._$AR());
     const e = this._$AH;
-    let i, n = 0;
-    for (const r of t) n === e.length ? e.push(i = new F(this.O(V()), this.O(V()), this, this.options)) : i = e[n], i._$AI(r), n++;
-    n < e.length && (this._$AR(i && i._$AB.nextSibling, n), e.length = n);
+    let i, s = 0;
+    for (const r of t) s === e.length ? e.push(i = new K(this.O(D()), this.O(D()), this, this.options)) : i = e[s], i._$AI(r), s++;
+    s < e.length && (this._$AR(i && i._$AB.nextSibling, s), e.length = s);
   }
   _$AR(t = this._$AA.nextSibling, e) {
     for (this._$AP?.(!1, !0, e); t !== this._$AB; ) {
-      const i = bt(t).nextSibling;
-      bt(t).remove(), t = i;
+      const i = Et(t).nextSibling;
+      Et(t).remove(), t = i;
     }
   }
   setConnected(t) {
     this._$AM === void 0 && (this._$Cv = t, this._$AP?.(t));
   }
 }
-class et {
+class st {
   get tagName() {
     return this.element.tagName;
   }
   get _$AU() {
     return this._$AM._$AU;
   }
-  constructor(t, e, i, n, r) {
-    this.type = 1, this._$AH = b, this._$AN = void 0, this.element = t, this.name = e, this._$AM = n, this.options = r, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = b;
+  constructor(t, e, i, s, r) {
+    this.type = 1, this._$AH = w, this._$AN = void 0, this.element = t, this.name = e, this._$AM = s, this.options = r, i.length > 2 || i[0] !== "" || i[1] !== "" ? (this._$AH = Array(i.length - 1).fill(new String()), this.strings = i) : this._$AH = w;
   }
-  _$AI(t, e = this, i, n) {
+  _$AI(t, e = this, i, s) {
     const r = this.strings;
-    let a = !1;
-    if (r === void 0) t = R(this, t, e, 0), a = !B(t) || t !== this._$AH && t !== P, a && (this._$AH = t);
+    let o = !1;
+    if (r === void 0) t = L(this, t, e, 0), o = !q(t) || t !== this._$AH && t !== H, o && (this._$AH = t);
     else {
-      const o = t;
-      let l, c;
-      for (t = r[0], l = 0; l < r.length - 1; l++) c = R(this, o[i + l], e, l), c === P && (c = this._$AH[l]), a ||= !B(c) || c !== this._$AH[l], c === b ? t = b : t !== b && (t += (c ?? "") + r[l + 1]), this._$AH[l] = c;
+      const d = t;
+      let a, h;
+      for (t = r[0], a = 0; a < r.length - 1; a++) h = L(this, d[i + a], e, a), h === H && (h = this._$AH[a]), o ||= !q(h) || h !== this._$AH[a], h === w ? t = w : t !== w && (t += (h ?? "") + r[a + 1]), this._$AH[a] = h;
     }
-    a && !n && this.j(t);
+    o && !s && this.j(t);
   }
   j(t) {
-    t === b ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
+    t === w ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class me extends et {
+class be extends st {
   constructor() {
     super(...arguments), this.type = 3;
   }
   j(t) {
-    this.element[this.name] = t === b ? void 0 : t;
+    this.element[this.name] = t === w ? void 0 : t;
   }
 }
-class we extends et {
+class ve extends st {
   constructor() {
     super(...arguments), this.type = 4;
   }
   j(t) {
-    this.element.toggleAttribute(this.name, !!t && t !== b);
+    this.element.toggleAttribute(this.name, !!t && t !== w);
   }
 }
-class ye extends et {
-  constructor(t, e, i, n, r) {
-    super(t, e, i, n, r), this.type = 5;
+class $e extends st {
+  constructor(t, e, i, s, r) {
+    super(t, e, i, s, r), this.type = 5;
   }
   _$AI(t, e = this) {
-    if ((t = R(this, t, e, 0) ?? b) === P) return;
-    const i = this._$AH, n = t === b && i !== b || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, r = t !== b && (i === b || n);
-    n && this.element.removeEventListener(this.name, this, i), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
+    if ((t = L(this, t, e, 0) ?? w) === H) return;
+    const i = this._$AH, s = t === w && i !== w || t.capture !== i.capture || t.once !== i.once || t.passive !== i.passive, r = t !== w && (i === w || s);
+    s && this.element.removeEventListener(this.name, this, i), r && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
   handleEvent(t) {
     typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, t) : this._$AH.handleEvent(t);
   }
 }
-class be {
+class Se {
   constructor(t, e, i) {
     this.element = t, this.type = 6, this._$AN = void 0, this._$AM = e, this.options = i;
   }
@@ -457,22 +457,22 @@ class be {
     return this._$AM._$AU;
   }
   _$AI(t) {
-    R(this, t);
+    L(this, t);
   }
 }
-const ve = ot.litHtmlPolyfillSupport;
-ve?.(M, F), (ot.litHtmlVersions ??= []).push("3.3.2");
-const $e = (s, t, e) => {
+const Ae = ut.litHtmlPolyfillSupport;
+Ae?.(F, K), (ut.litHtmlVersions ??= []).push("3.3.2");
+const Ee = (n, t, e) => {
   const i = e?.renderBefore ?? t;
-  let n = i._$litPart$;
-  if (n === void 0) {
+  let s = i._$litPart$;
+  if (s === void 0) {
     const r = e?.renderBefore ?? null;
-    i._$litPart$ = n = new F(t.insertBefore(V(), r), r, void 0, e ?? {});
+    i._$litPart$ = s = new K(t.insertBefore(D(), r), r, void 0, e ?? {});
   }
-  return n._$AI(s), n;
+  return s._$AI(n), s;
 };
-const lt = globalThis;
-class z extends x {
+const ft = globalThis;
+class I extends U {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -482,7 +482,7 @@ class z extends x {
   }
   update(t) {
     const e = this.render();
-    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = $e(e, this.renderRoot, this.renderOptions);
+    this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(t), this._$Do = Ee(e, this.renderRoot, this.renderOptions);
   }
   connectedCallback() {
     super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -491,49 +491,49 @@ class z extends x {
     super.disconnectedCallback(), this._$Do?.setConnected(!1);
   }
   render() {
-    return P;
+    return H;
   }
 }
-z._$litElement$ = !0, z.finalized = !0, lt.litElementHydrateSupport?.({ LitElement: z });
-const Se = lt.litElementPolyfillSupport;
-Se?.({ LitElement: z });
-(lt.litElementVersions ??= []).push("4.2.2");
-const Bt = (s) => (t, e) => {
+I._$litElement$ = !0, I.finalized = !0, ft.litElementHydrateSupport?.({ LitElement: I });
+const ke = ft.litElementPolyfillSupport;
+ke?.({ LitElement: I });
+(ft.litElementVersions ??= []).push("4.2.2");
+const Wt = (n) => (t, e) => {
   e !== void 0 ? e.addInitializer(() => {
-    customElements.define(s, t);
-  }) : customElements.define(s, t);
+    customElements.define(n, t);
+  }) : customElements.define(n, t);
 };
-const Ae = { attribute: !0, type: String, converter: W, reflect: !1, hasChanged: rt }, Ee = (s = Ae, t, e) => {
-  const { kind: i, metadata: n } = e;
-  let r = globalThis.litPropertyMetadata.get(n);
-  if (r === void 0 && globalThis.litPropertyMetadata.set(n, r = /* @__PURE__ */ new Map()), i === "setter" && ((s = Object.create(s)).wrapped = !0), r.set(e.name, s), i === "accessor") {
-    const { name: a } = e;
-    return { set(o) {
-      const l = t.get.call(this);
-      t.set.call(this, o), this.requestUpdate(a, l, s, !0, o);
-    }, init(o) {
-      return o !== void 0 && this.C(a, void 0, s, o), o;
+const _e = { attribute: !0, type: String, converter: X, reflect: !1, hasChanged: pt }, ze = (n = _e, t, e) => {
+  const { kind: i, metadata: s } = e;
+  let r = globalThis.litPropertyMetadata.get(s);
+  if (r === void 0 && globalThis.litPropertyMetadata.set(s, r = /* @__PURE__ */ new Map()), i === "setter" && ((n = Object.create(n)).wrapped = !0), r.set(e.name, n), i === "accessor") {
+    const { name: o } = e;
+    return { set(d) {
+      const a = t.get.call(this);
+      t.set.call(this, d), this.requestUpdate(o, a, n, !0, d);
+    }, init(d) {
+      return d !== void 0 && this.C(o, void 0, n, d), d;
     } };
   }
   if (i === "setter") {
-    const { name: a } = e;
-    return function(o) {
-      const l = this[a];
-      t.call(this, o), this.requestUpdate(a, l, s, !0, o);
+    const { name: o } = e;
+    return function(d) {
+      const a = this[o];
+      t.call(this, d), this.requestUpdate(o, a, n, !0, d);
     };
   }
   throw Error("Unsupported decorator location: " + i);
 };
-function m(s) {
-  return (t, e) => typeof e == "object" ? Ee(s, t, e) : ((i, n, r) => {
-    const a = n.hasOwnProperty(r);
-    return n.constructor.createProperty(r, i), a ? Object.getOwnPropertyDescriptor(n, r) : void 0;
-  })(s, t, e);
+function f(n) {
+  return (t, e) => typeof e == "object" ? ze(n, t, e) : ((i, s, r) => {
+    const o = s.hasOwnProperty(r);
+    return s.constructor.createProperty(r, i), o ? Object.getOwnPropertyDescriptor(s, r) : void 0;
+  })(n, t, e);
 }
-function Mt(s) {
-  return m({ ...s, state: !0, attribute: !1 });
+function Kt(n) {
+  return f({ ...n, state: !0, attribute: !1 });
 }
-const _e = `dreams-ad-engine {
+const xe = `dreams-ad-engine {
   display: var(--dae-display, block);
   contain: var(--dae-contain, layout style);
   min-height: var(--dae-min-height, 100px);
@@ -637,16 +637,16 @@ dreams-ad-engine > .dae-slot {
     animation: none;
   }
 }
-`, kt = {
+`, Ct = {
   enabled: "auto",
   prefix: "[DreamsAdEngine]",
   verbose: !1
-}, X = class X {
+}, tt = class tt {
   /**
    * Configure the logger
    */
   static configure(t) {
-    this.config = { ...kt, ...t };
+    this.config = { ...Ct, ...t };
   }
   /**
    * Log info message
@@ -723,7 +723,7 @@ dreams-ad-engine > .dae-slot {
       slotId: e.slotId,
       adUnit: e.adUnit,
       error_message: e.error instanceof Error ? e.error.message : String(e.error)
-    })), X.error(
+    })), tt.error(
       `[${e.phase}] ${e.slotId || e.adUnit}: ${e.error instanceof Error ? e.error.message : String(e.error)}`
     );
   }
@@ -739,9 +739,9 @@ dreams-ad-engine > .dae-slot {
     return t !== "localhost" && !t.includes(".local") && !t.includes("127.0.0.1") && !t.includes("192.168.") && !t.includes("0.0.0.0");
   }
 };
-X.config = kt;
-let f = X;
-const ke = {
+tt.config = Ct;
+let u = tt;
+const Pe = {
   "top-1": {
     mapping: [
       {
@@ -970,7 +970,7 @@ const ke = {
   fetchMarginPercent: 500,
   renderMarginPercent: 200,
   mobileScaling: 2
-}, Ie = (() => {
+}, Ce = (() => {
   if (typeof window > "u") return !1;
   try {
     return new URLSearchParams(window.location.search).get("dae-debug") === "1";
@@ -978,42 +978,44 @@ const ke = {
     return !1;
   }
 })();
-var Z, jt;
-const S = class S {
+var A, Yt, dt, W, ct;
+const b = class b {
   static createReadyPromise() {
     return new Promise((t) => {
-      S.readyResolve = t;
+      b.readyResolve = t;
     });
   }
   static init(t) {
-    var i;
-    if (gt(i = S, Z, jt).call(i, t.debug), this.instance && !t.force) {
-      f.warn(
+    var s;
+    if (C(s = b, A, Yt).call(s, t.debug), this.instance && !t.force) {
+      u.warn(
         "Already initialized. Use { force: true } to override."
       );
       return;
     }
-    let e = !1;
-    t.lazyLoad !== void 0 ? e = t.lazyLoad : t.defaultLazyLoad && (e = t.defaultLazyLoad), this.instance = {
+    const e = this.instance !== null;
+    let i = !1;
+    t.lazyLoad !== void 0 ? i = t.lazyLoad : t.defaultLazyLoad && (i = t.defaultLazyLoad), this.instance = {
       networkId: t.networkId,
       sitePrefix: t.sitePrefix,
       pubId: t.pubId || "",
       bidTimeout: t.bidTimeout || 2e3,
-      lazyLoad: e,
+      lazyLoad: i,
       centering: t.centering ?? !1,
       slots: {
-        ...ke,
+        ...Pe,
         ...t.slots
       },
-      privacy: t.privacy || null,
+      privacy: this.instance?.privacy ?? null,
       interstitial: t.interstitial || null,
       anchor: t.anchor || null,
       threadYield: t.threadYield ?? !1,
       collapseEmptyDivs: t.collapseEmptyDivs ?? "DISABLED",
       keepEmptyReserve: t.keepEmptyReserve ?? !1,
       navigationScope: t.navigationScope ?? "href",
+      ipEndpoint: t.ipEndpoint || null,
       targeting: t.targeting || null
-    }, this.readyResolve && (this.readyResolve(), this.readyResolve = null);
+    }, t.privacy && C(this, A, dt).call(this, t.privacy, e), this.readyResolve && (this.readyResolve(), this.readyResolve = null), C(this, A, ct).call(this);
   }
   /**
    * Open the GPT Console overlay for ad debugging. Safe to call even
@@ -1023,15 +1025,15 @@ const S = class S {
    */
   static openConsole(t) {
     if (typeof window > "u" || !window.googletag) {
-      f.warn("openConsole called but googletag is not available");
+      u.warn("openConsole called but googletag is not available");
       return;
     }
     const e = window.googletag;
     window.googletag.cmd.push(() => {
       try {
-        typeof e.openConsole == "function" ? e.openConsole(t) : f.warn("googletag.openConsole is not available in this build");
+        typeof e.openConsole == "function" ? e.openConsole(t) : u.warn("googletag.openConsole is not available in this build");
       } catch (i) {
-        f.error("openConsole failed", i);
+        u.error("openConsole failed", i);
       }
     });
   }
@@ -1042,9 +1044,9 @@ const S = class S {
     let e;
     return this.pendingReady = Promise.race([
       this.readyPromise,
-      new Promise((i, n) => {
+      new Promise((i, s) => {
         e = setTimeout(
-          () => n(
+          () => s(
             new Error(
               "[DreamsAdConfig] init() not called within timeout. Ensure DreamsAdConfig.init() runs before <dreams-ad-engine> elements mount."
             )
@@ -1102,6 +1104,9 @@ const S = class S {
   static getNavigationScope() {
     return this.assertInitialized(), this.instance.navigationScope;
   }
+  static getIpEndpoint() {
+    return this.assertInitialized(), this.instance.ipEndpoint;
+  }
   static getTargeting() {
     return this.assertInitialized(), this.instance.targeting;
   }
@@ -1115,10 +1120,20 @@ const S = class S {
       window.googletag.setConfig({ targeting: t });
     });
   }
+  /**
+   * Update privacy settings at runtime. Keys merge with the current ones,
+   * as in GPT: keys not passed keep their value, `false` turns a flag off
+   * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+   */
   static setPrivacy(t) {
-    this.assertInitialized(), this.instance.privacy = t, typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
-      window.googletag.pubads().setPrivacySettings(t);
-    });
+    this.assertInitialized(), C(this, A, dt).call(this, t, !0), C(this, A, ct).call(this);
+  }
+  /**
+   * Call `fn` after every `init()` and `setPrivacy()`, so services that
+   * depend on the endpoint or privacy flags can react at once.
+   */
+  static onChange(t) {
+    rt(this, W).add(t);
   }
   static getSlot(t) {
     return this.assertInitialized(), this.instance.slots[t];
@@ -1140,7 +1155,7 @@ const S = class S {
   }
   static buildAdUnit(t) {
     this.assertInitialized();
-    const e = this.instance.sitePrefix, n = {
+    const e = this.instance.sitePrefix, s = {
       "top-1": "is-t-01",
       "top-2": "is-t-02",
       "top-3": "is-t-03",
@@ -1154,13 +1169,13 @@ const S = class S {
       footer: "is-f-01",
       interstitial: "is-i"
     }[t];
-    return n ? `${e}-${n}` : `${e}-${t}`;
+    return s ? `${e}-${s}` : `${e}-${t}`;
   }
   static registerSlot(t, e) {
     this.assertInitialized(), this.instance.slots[t] = e;
   }
   static reset() {
-    this.instance = null, this.pendingReady = null, this.readyPromise = S.createReadyPromise();
+    this.instance = null, this.pendingReady = null, this.readyPromise = b.createReadyPromise();
   }
   static assertInitialized() {
     if (!this.instance)
@@ -1169,29 +1184,43 @@ const S = class S {
       );
   }
 };
-Z = new WeakSet(), jt = function(t) {
+A = new WeakSet(), Yt = function(t) {
   if (t === !0 || t === !1) {
-    f.configure({
+    u.configure({
       enabled: t,
       verbose: t
     });
     return;
   }
-  if (Ie) {
-    f.configure({ enabled: !0, verbose: !0 });
+  if (Ce) {
+    u.configure({ enabled: !0, verbose: !0 });
     return;
   }
-}, ut(S, Z), S.instance = null, S.readyResolve = null, S.readyPromise = S.createReadyPromise(), S.pendingReady = null;
-let g = S;
-const Tt = {
+}, dt = function(t, e) {
+  const i = Object.fromEntries(
+    Object.entries(t).filter(([, s]) => s !== void 0)
+  );
+  this.instance.privacy = { ...this.instance.privacy, ...i }, e && typeof window < "u" && window.googletag && window.googletag.cmd.push(() => {
+    window.googletag.pubads().setPrivacySettings(i);
+  });
+}, W = new WeakMap(), ct = function() {
+  for (const t of rt(this, W))
+    try {
+      t();
+    } catch (e) {
+      u.error("config listener failed", e);
+    }
+}, ot(b, A), b.instance = null, b.readyResolve = null, b.readyPromise = b.createReadyPromise(), b.pendingReady = null, ot(b, W, /* @__PURE__ */ new Set());
+let g = b;
+const Ut = {
   contextKey: "@context",
   maxRetries: 20,
   retryInterval: 100,
   includeUrl: !0,
   customSegmentFn: "_rl_gen_sg"
-}, H = class H {
+}, M = class M {
   static async getTargeting(t) {
-    const e = { ...Tt, ...t }, i = typeof window < "u" ? window.location.href : "";
+    const e = { ...Ut, ...t }, i = typeof window < "u" ? window.location.href : "";
     if (this.cache && this.cacheUrl === i)
       return { targeting: this.cache, source: "cache" };
     if (this.pendingPromise)
@@ -1203,44 +1232,44 @@ const Tt = {
     }
   }
   static pollForContext(t, e) {
-    return new Promise((i, n) => {
-      let r = 0, a = null;
-      const o = () => {
+    return new Promise((i, s) => {
+      let r = 0, o = null;
+      const d = () => {
         if (typeof window > "u") return null;
-        const c = window.dfp;
-        if (!c?.[t.contextKey]) return null;
+        const h = window.dfp;
+        if (!h?.[t.contextKey]) return null;
         try {
-          const h = c[t.contextKey], u = this.buildFromContext(h, t);
-          return this.cache = u, this.cacheUrl = e, { targeting: u, source: "context" };
-        } catch (h) {
-          return n(h), null;
+          const c = h[t.contextKey], p = this.buildFromContext(c, t);
+          return this.cache = p, this.cacheUrl = e, { targeting: p, source: "context" };
+        } catch (c) {
+          return s(c), null;
         }
-      }, l = o();
-      if (l) {
-        i(l);
+      }, a = d();
+      if (a) {
+        i(a);
         return;
       }
-      a = setInterval(() => {
+      o = setInterval(() => {
         r++;
-        const c = o();
-        if (c) {
-          a && clearInterval(a), i(c);
+        const h = d();
+        if (h) {
+          o && clearInterval(o), i(h);
           return;
         }
-        r >= t.maxRetries && (a && clearInterval(a), i({ targeting: [], source: "timeout" }));
+        r >= t.maxRetries && (o && clearInterval(o), i({ targeting: [], source: "timeout" }));
       }, t.retryInterval);
     });
   }
   static buildFromContext(t, e) {
-    const i = { ...Tt, ...e }, n = [];
-    if (i.includeUrl && typeof window < "u" && n.push({ key: "url", value: window.location.pathname }), t.dataSection?.catName && n.push({ key: "catName", value: t.dataSection.catName }), t.postId && n.push({ key: "postId", value: t.postId }), t.catId && n.push({ key: "catId", value: t.catId }), t.tagId && n.push({ key: "tag", value: t.tagId }), t.typeId && n.push({ key: "type", value: t.typeId }), t.taxId && n.push({ key: "taxId", value: t.taxId }), t.dataSection?.author && n.push({ key: "author", value: t.dataSection.author }), typeof window < "u" && i.customSegmentFn) {
+    const i = { ...Ut, ...e }, s = [];
+    if (i.includeUrl && typeof window < "u" && s.push({ key: "url", value: window.location.pathname }), t.dataSection?.catName && s.push({ key: "catName", value: t.dataSection.catName }), t.postId && s.push({ key: "postId", value: t.postId }), t.catId && s.push({ key: "catId", value: t.catId }), t.tagId && s.push({ key: "tag", value: t.tagId }), t.typeId && s.push({ key: "type", value: t.typeId }), t.taxId && s.push({ key: "taxId", value: t.taxId }), t.dataSection?.author && s.push({ key: "author", value: t.dataSection.author }), typeof window < "u" && i.customSegmentFn) {
       const r = window[i.customSegmentFn];
       if (typeof r == "function") {
-        const a = r();
-        a && n.push({ key: "_rl", value: a });
+        const o = r();
+        o && s.push({ key: "_rl", value: o });
       }
     }
-    return n;
+    return s;
   }
   static clearCache() {
     this.cache = null, this.cacheUrl = "", this.pendingPromise = null;
@@ -1250,15 +1279,15 @@ const Tt = {
     return this.cache && this.cacheUrl === t ? this.cache : null;
   }
 };
-H.cache = null, H.cacheUrl = "", H.pendingPromise = null;
-let J = H;
+M.cache = null, M.cacheUrl = "", M.pendingPromise = null;
+let N = M;
 const It = {
   threshold: 0.5,
   // IAB: 50% visible
   duration: 2e3,
   // IAB: 2 seconds
   debug: !1
-}, Q = class Q {
+}, et = class et {
   /**
    * Configure the viewability service
    */
@@ -1272,7 +1301,7 @@ const It = {
   static track(t, e, i) {
     if (this.trackedAds.has(e))
       return;
-    const n = {
+    const s = {
       adId: e,
       position: i,
       isViewable: !1,
@@ -1280,21 +1309,21 @@ const It = {
       totalTime: 0,
       viewabilityRate: 0
     }, r = new IntersectionObserver(
-      (o) => this.handleIntersection(o, e),
+      (d) => this.handleIntersection(d, e),
       {
         threshold: [0, 0.25, 0.5, 0.75, 1],
         rootMargin: "0px"
       }
-    ), a = {
+    ), o = {
       element: t,
-      metrics: n,
+      metrics: s,
       observer: r,
       viewabilityTimer: null,
       trackingInterval: null,
       startTime: Date.now(),
       isCurrentlyVisible: !1
     };
-    this.trackedAds.set(e, a), r.observe(t), this.dispatchEvent("impression", e, n), this.config.debug && console.log(`[Viewability] Tracking started: ${e}`);
+    this.trackedAds.set(e, o), r.observe(t), this.dispatchEvent("impression", e, s), this.config.debug && console.log(`[Viewability] Tracking started: ${e}`);
   }
   /**
    * Stop tracking an ad element
@@ -1346,8 +1375,8 @@ const It = {
   static handleIntersection(t, e) {
     const i = this.trackedAds.get(e);
     if (i)
-      for (const n of t) {
-        const r = n.intersectionRatio >= this.config.threshold;
+      for (const s of t) {
+        const r = s.intersectionRatio >= this.config.threshold;
         r && !i.isCurrentlyVisible ? (i.isCurrentlyVisible = !0, this.startViewabilityTimer(e)) : !r && i.isCurrentlyVisible && (i.isCurrentlyVisible = !1, this.stopViewabilityTimer(e), this.dispatchEvent("hidden", e, i.metrics));
       }
   }
@@ -1370,7 +1399,7 @@ const It = {
     e.metrics.totalTime = i - e.startTime, e.isCurrentlyVisible && (e.metrics.viewableTime += 500), e.metrics.totalTime > 0 && (e.metrics.viewabilityRate = e.metrics.viewableTime / e.metrics.totalTime * 100);
   }
   static dispatchEvent(t, e, i) {
-    const n = new CustomEvent("ad:viewability", {
+    const s = new CustomEvent("ad:viewability", {
       detail: {
         type: t,
         adId: e,
@@ -1378,12 +1407,12 @@ const It = {
         timestamp: Date.now()
       }
     });
-    window.dispatchEvent(n);
+    window.dispatchEvent(s);
   }
 };
-Q.config = It, Q.trackedAds = /* @__PURE__ */ new Map();
-let Y = Q;
-const st = 3e4, Ct = {
+et.config = It, et.trackedAds = /* @__PURE__ */ new Map();
+let Q = et;
+const lt = 3e4, Ht = {
   enabled: !1,
   interval: 6e4,
   checkVisibility: !0,
@@ -1398,7 +1427,7 @@ const st = 3e4, Ct = {
    * Configure the refresh manager
    */
   static configure(t) {
-    this.config = { ...Ct, ...t }, this.config.interval < st && (this.config.interval = st);
+    this.config = { ...Ht, ...t }, this.config.interval < lt && (this.config.interval = lt);
   }
   /**
    * Start auto-refresh loop
@@ -1485,45 +1514,45 @@ const st = 3e4, Ct = {
     if (!window.googletag?.pubads)
       return !1;
     const e = Date.now(), i = window.lastAdRefresh || 0;
-    if (e - i < st)
+    if (e - i < lt)
       return !1;
     window.lastAdRefresh = e;
     let r = t || window.dreamsSlotsToUpdate || [];
-    this.config.viewabilityGated && !t && (r = r.filter((l) => {
+    this.config.viewabilityGated && !t && (r = r.filter((a) => {
       try {
-        return this.viewableSlots.has(l.getSlotElementId());
+        return this.viewableSlots.has(a.getSlotElementId());
       } catch {
         return !1;
       }
-    })), this.config.backfillOnly && (r = r.filter((l) => {
+    })), this.config.backfillOnly && (r = r.filter((a) => {
       try {
-        return this.lastRenderBackfill.get(l.getSlotElementId()) === !0;
-      } catch {
-        return !1;
-      }
-    }));
-    const a = this.config.maxRefreshes;
-    a > 0 && (r = r.filter((l) => {
-      try {
-        const c = l.getSlotElementId();
-        return (this.refreshCounts.get(c) || 0) < a;
+        return this.lastRenderBackfill.get(a.getSlotElementId()) === !0;
       } catch {
         return !1;
       }
     }));
-    const o = r.length;
-    if (o === 0)
+    const o = this.config.maxRefreshes;
+    o > 0 && (r = r.filter((a) => {
+      try {
+        const h = a.getSlotElementId();
+        return (this.refreshCounts.get(h) || 0) < o;
+      } catch {
+        return !1;
+      }
+    }));
+    const d = r.length;
+    if (d === 0)
       return !1;
-    for (const l of r)
+    for (const a of r)
       try {
-        const c = l.getSlotElementId(), h = (this.refreshCounts.get(c) || 0) + 1;
-        this.refreshCounts.set(c, h), l.setConfig({ targeting: { refresh_count: String(h) } });
+        const h = a.getSlotElementId(), c = (this.refreshCounts.get(h) || 0) + 1;
+        this.refreshCounts.set(h, c), a.setConfig({ targeting: { refresh_count: String(c) } });
       } catch {
       }
     try {
       return window.googletag.pubads().refresh(r, {
         changeCorrelator: !1
-      }), this.dispatchEvent("refresh", void 0, o), !0;
+      }), this.dispatchEvent("refresh", void 0, d), !0;
     } catch {
       return !1;
     }
@@ -1541,27 +1570,146 @@ const st = 3e4, Ct = {
     );
   }
 };
-E.config = Ct, E.refreshTimer = null, E.running = !1, E.viewableSlots = /* @__PURE__ */ new Set(), E.refreshCounts = /* @__PURE__ */ new Map(), E.lastRenderBackfill = /* @__PURE__ */ new Map();
-let j = E;
-var Ce = Object.defineProperty, xe = Object.getOwnPropertyDescriptor, q = (s, t, e, i) => {
-  for (var n = i > 1 ? void 0 : i ? xe(t, e) : t, r = s.length - 1, a; r >= 0; r--)
-    (a = s[r]) && (n = (i ? a(t, e, n) : a(n)) || n);
-  return i && n && Ce(t, e, n), n;
+E.config = Ht, E.refreshTimer = null, E.running = !1, E.viewableSlots = /* @__PURE__ */ new Set(), E.refreshCounts = /* @__PURE__ */ new Map(), E.lastRenderBackfill = /* @__PURE__ */ new Map();
+let G = E;
+const Ue = 300, Ie = /^[A-Za-z0-9_-]{67,124}$/, He = [
+  "restrictDataProcessing",
+  "childDirectedTreatment",
+  "underAgeOfConsent",
+  "nonPersonalizedAds",
+  "limitedAds"
+];
+class nt {
+  static #e = null;
+  static #i = !1;
+  static #t = null;
+  static #o = [];
+  static #s = 0;
+  static #a = !1;
+  static #l = !1;
+  /**
+   * Run `fn` now when no endpoint is configured; otherwise once the current
+   * pageview's IP has been set or skipped, in the order `run()` was called.
+   * Never throws or rejects.
+   */
+  static run(t) {
+    this.#u();
+    const e = this.#r();
+    if (!e) {
+      this.#c(), t();
+      return;
+    }
+    this.#o.push(t), this.#i ? this.#n() : this.#e ??= this.#h(e, this.#s);
+  }
+  /**
+   * Start a new pageview; called on SPA navigation. Aborts the request in
+   * flight, and callbacks still waiting move to a fresh request.
+   */
+  static reset() {
+    this.#d();
+    const t = this.#r();
+    this.#o.length && (t ? this.#e = this.#h(t, this.#s) : this.#n());
+  }
+  static #u() {
+    this.#l || (this.#l = !0, g.onChange(() => {
+      this.#r() || this.#c();
+    }));
+  }
+  static #d() {
+    this.#s++, this.#t?.abort(), this.#t = null, this.#e = null, this.#i = !1;
+  }
+  static #c() {
+    (this.#e || this.#i) && this.#d(), this.#a && this.#p(null), this.#n();
+  }
+  static #n() {
+    for (const t of this.#o.splice(0))
+      try {
+        t();
+      } catch (e) {
+        u.error("ad callback failed", e);
+      }
+  }
+  static #r() {
+    if (!g.isInitialized()) return null;
+    const t = g.getIpEndpoint();
+    if (!t) return null;
+    const e = g.getPrivacy();
+    return He.some((i) => e?.[i]) ? null : t;
+  }
+  static async #h(t, e) {
+    let i = null;
+    try {
+      i = await this.#g(t);
+    } catch (s) {
+      u.error("ipAddress request failed", s);
+    }
+    e === this.#s && (this.#i = !0, this.#p(this.#r() ? i : null), this.#n());
+  }
+  static #p(t) {
+    try {
+      window.googletag = window.googletag || { cmd: [] }, window.googletag.cmd.push(() => {
+        try {
+          window.googletag.setConfig({ ipAddress: t });
+        } catch (e) {
+          u.warn("setConfig({ ipAddress }) failed", e);
+        }
+      }), this.#a = t !== null;
+    } catch (e) {
+      u.warn("googletag.cmd.push failed", e);
+    }
+  }
+  static async #g(t) {
+    if (typeof fetch != "function" || typeof AbortController != "function")
+      return null;
+    const e = new AbortController();
+    this.#t = e;
+    let i;
+    const s = new Promise((r) => {
+      i = setTimeout(() => {
+        e.abort(), r(null);
+      }, Ue);
+    });
+    try {
+      return await Promise.race([this.#f(t, e.signal), s]);
+    } finally {
+      clearTimeout(i), this.#t === e && (this.#t = null);
+    }
+  }
+  static async #f(t, e) {
+    try {
+      const i = await fetch(t, {
+        mode: "same-origin",
+        credentials: "same-origin",
+        cache: "no-store",
+        signal: e
+      });
+      if (i.status !== 200) return null;
+      const r = (await i.json())?.ip;
+      return typeof r == "string" && Ie.test(r) ? r : null;
+    } catch {
+      return null;
+    }
+  }
+}
+var Le = Object.defineProperty, Re = Object.getOwnPropertyDescriptor, Y = (n, t, e, i) => {
+  for (var s = i > 1 ? void 0 : i ? Re(t, e) : t, r = n.length - 1, o; r >= 0; r--)
+    (o = n[r]) && (s = (i ? o(t, e, s) : o(s)) || s);
+  return i && s && Le(t, e, s), s;
 };
-const ze = `
+const Ve = `
 dreams-ad-skeleton { display: block; }
 .dae-skeleton { position: relative; overflow: hidden; background: var(--dreams-skeleton-bg, #f0f0f0); border-radius: var(--dreams-skeleton-radius, 4px); max-width: 100%; }
 .dae-skeleton::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent 0%, var(--dreams-skeleton-shine, rgba(255,255,255,0.6)) 50%, transparent 100%); animation: dae-shimmer 1.5s infinite; }
 @keyframes dae-shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 .dae-skeleton-label { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--dreams-skeleton-label-color, #999); font-family: system-ui, -apple-system, sans-serif; }
 `;
-let xt = !1;
-function Pe() {
-  if (xt || typeof document > "u") return;
-  const s = document.createElement("style");
-  s.textContent = ze, document.head.appendChild(s), xt = !0;
+let Lt = !1;
+function Be() {
+  if (Lt || typeof document > "u") return;
+  const n = document.createElement("style");
+  n.textContent = Ve, document.head.appendChild(n), Lt = !0;
 }
-let U = class extends z {
+let R = class extends I {
   constructor() {
     super(...arguments), this.width = 300, this.height = 250, this.showLabel = !1, this.label = "Ad";
   }
@@ -1569,37 +1717,37 @@ let U = class extends z {
     return this;
   }
   connectedCallback() {
-    super.connectedCallback(), Pe();
+    super.connectedCallback(), Be();
   }
   render() {
-    return T`
+    return x`
       <div
         class="dae-skeleton"
         style="width: ${this.width}px; height: ${this.height}px;"
       >
-        ${this.showLabel ? T`<span class="dae-skeleton-label">${this.label}</span>` : ""}
+        ${this.showLabel ? x`<span class="dae-skeleton-label">${this.label}</span>` : ""}
       </div>
     `;
   }
 };
-q([
-  m({ type: Number })
-], U.prototype, "width", 2);
-q([
-  m({ type: Number })
-], U.prototype, "height", 2);
-q([
-  m({ type: Boolean })
-], U.prototype, "showLabel", 2);
-q([
-  m({ type: String })
-], U.prototype, "label", 2);
-U = q([
-  Bt("dreams-ad-skeleton")
-], U);
-function Me(s, t) {
+Y([
+  f({ type: Number })
+], R.prototype, "width", 2);
+Y([
+  f({ type: Number })
+], R.prototype, "height", 2);
+Y([
+  f({ type: Boolean })
+], R.prototype, "showLabel", 2);
+Y([
+  f({ type: String })
+], R.prototype, "label", 2);
+R = Y([
+  Wt("dreams-ad-skeleton")
+], R);
+function Ye(n, t) {
   const e = t >= 1280, i = t >= 728;
-  switch (s) {
+  switch (n) {
     case "top-1":
       return e ? { width: 970, height: 250 } : i ? { width: 728, height: 90 } : { width: 320, height: 100 };
     case "top-2":
@@ -1619,23 +1767,23 @@ function Me(s, t) {
       return { width: 300, height: 250 };
   }
 }
-var Re = Object.defineProperty, Ue = Object.getOwnPropertyDescriptor, Ft = (s) => {
-  throw TypeError(s);
-}, y = (s, t, e, i) => {
-  for (var n = i > 1 ? void 0 : i ? Ue(t, e) : t, r = s.length - 1, a; r >= 0; r--)
-    (a = s[r]) && (n = (i ? a(t, e, n) : a(n)) || n);
-  return i && n && Re(t, e, n), n;
-}, Le = (s, t, e) => t.has(s) || Ft("Cannot " + e), Oe = (s, t, e) => t.has(s) ? Ft("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(s) : t.set(s, e), A = (s, t, e) => (Le(s, t, "access private method"), e), $, qt, Gt, Wt, dt, ct, Kt, Jt, Yt;
-let zt = !1;
-const He = "#google_vignette";
-function De() {
-  if (zt || typeof document > "u") return;
-  const s = document.createElement("style");
-  s.textContent = _e, document.head.appendChild(s), zt = !0;
+var Me = Object.defineProperty, Oe = Object.getOwnPropertyDescriptor, Jt = (n) => {
+  throw TypeError(n);
+}, m = (n, t, e, i) => {
+  for (var s = i > 1 ? void 0 : i ? Oe(t, e) : t, r = n.length - 1, o; r >= 0; r--)
+    (o = n[r]) && (s = (i ? o(t, e, s) : o(s)) || s);
+  return i && s && Me(t, e, s), s;
+}, je = (n, t, e) => t.has(n) || Jt("Cannot " + e), De = (n, t, e) => t.has(n) ? Jt("Cannot add the same private member more than once") : t instanceof WeakSet ? t.add(n) : t.set(n, e), $ = (n, t, e) => (je(n, t, "access private method"), e), y, Xt, Zt, Nt, mt, wt, Qt, te, ee, ie;
+let Rt = !1;
+const qe = "#google_vignette";
+function Fe() {
+  if (Rt || typeof document > "u") return;
+  const n = document.createElement("style");
+  n.textContent = xe, document.head.appendChild(n), Rt = !0;
 }
-let d = class extends z {
+let l = class extends I {
   constructor() {
-    super(...arguments), Oe(this, $), this.gptSlot = null, this.slotRenderHandler = null, this.impressionViewableHandler = null, this.slotVisibilityHandler = null, this.slotRequestedHandler = null, this.slotResponseHandler = null, this.slotOnloadHandler = null, this.pendingBidsTimeout = null, this.lastVisibilityPct = -1, this.networkId = "", this.adUnit = "", this.divId = "", this.adSlot = "", this.mapping = [], this.sizing = [], this.targeting = [], this.autoTargeting = !1, this.resolvedTargeting = [], this.refresh = !1, this.enableTitle = !1, this.apstag = !1, this.pubId = "", this.bidTimeout = 2e3, this.prebid = !1, this.prebidConfig = "", this.bidders = [], this.title = "Publicidad", this.trackViewability = !1, this.showSkeleton = !1, this.ready = !1;
+    super(...arguments), De(this, y), this.gptSlot = null, this.slotRenderHandler = null, this.impressionViewableHandler = null, this.slotVisibilityHandler = null, this.slotRequestedHandler = null, this.slotResponseHandler = null, this.slotOnloadHandler = null, this.pendingBidsTimeout = null, this.lastVisibilityPct = -1, this.networkId = "", this.adUnit = "", this.divId = "", this.adSlot = "", this.mapping = [], this.sizing = [], this.targeting = [], this.autoTargeting = !1, this.resolvedTargeting = [], this.refresh = !1, this.enableTitle = !1, this.apstag = !1, this.pubId = "", this.bidTimeout = 2e3, this.prebid = !1, this.prebidConfig = "", this.bidders = [], this.title = "Publicidad", this.trackViewability = !1, this.showSkeleton = !1, this.ready = !1;
   }
   createRenderRoot() {
     return this;
@@ -1646,131 +1794,133 @@ let d = class extends z {
    * GPT adds it while the vignette covers the page, not on navigation.
    */
   static _navigationKey() {
-    const s = g.isInitialized() ? g.getNavigationScope() : "href", t = location.origin + location.pathname;
-    if (s === "path") return t;
-    if (s === "path+search") return t + location.search;
-    const e = location.hash === He ? "" : location.hash;
+    const n = g.isInitialized() ? g.getNavigationScope() : "href", t = location.origin + location.pathname;
+    if (n === "path") return t;
+    if (n === "path+search") return t + location.search;
+    const e = location.hash === qe ? "" : location.hash;
     return t + location.search + e;
   }
   /**
    * Set up global navigation listeners for SPA support
    */
   static _setupNavigationListeners() {
-    if (d.navigationListenersAttached || typeof window > "u") return;
-    window.addEventListener("popstate", d._handleNavigation), window.addEventListener("hashchange", d._handleNavigation);
-    const s = history.pushState.bind(history), t = history.replaceState.bind(history);
+    if (l.navigationListenersAttached || typeof window > "u") return;
+    window.addEventListener("popstate", l._handleNavigation), window.addEventListener("hashchange", l._handleNavigation);
+    const n = history.pushState.bind(history), t = history.replaceState.bind(history);
     history.pushState = (...e) => {
-      s(...e), d._handleNavigation();
+      n(...e), l._handleNavigation();
     }, history.replaceState = (...e) => {
-      t(...e), d._handleNavigation();
-    }, d.navigationListenersAttached = !0;
+      t(...e), l._handleNavigation();
+    }, l.navigationListenersAttached = !0;
   }
   connectedCallback() {
-    super.connectedCallback(), De(), d.initialized ? (d._handleNavigation(), d.configApplied && window.googletag.cmd.push(() => A(this, $, dt).call(this))) : (A(this, $, qt).call(this), d.initialized = !0, d.old_url = d._navigationKey());
+    super.connectedCallback(), Fe(), l.initialized ? (l._handleNavigation(), l.configApplied && nt.run(
+      () => window.googletag.cmd.push(() => $(this, y, mt).call(this))
+    )) : ($(this, y, Xt).call(this), l.initialized = !0, l.old_url = l._navigationKey());
   }
   disconnectedCallback() {
-    if (super.disconnectedCallback(), this.trackViewability && this.divId && Y.untrack(this.divId), this.pendingBidsTimeout && (clearTimeout(this.pendingBidsTimeout), this.pendingBidsTimeout = null), window.googletag?.pubads) {
-      const s = window.googletag.pubads();
-      this.slotRenderHandler && (s.removeEventListener("slotRenderEnded", this.slotRenderHandler), this.slotRenderHandler = null), this.impressionViewableHandler && (s.removeEventListener(
+    if (super.disconnectedCallback(), this.trackViewability && this.divId && Q.untrack(this.divId), this.pendingBidsTimeout && (clearTimeout(this.pendingBidsTimeout), this.pendingBidsTimeout = null), window.googletag?.pubads) {
+      const n = window.googletag.pubads();
+      this.slotRenderHandler && (n.removeEventListener("slotRenderEnded", this.slotRenderHandler), this.slotRenderHandler = null), this.impressionViewableHandler && (n.removeEventListener(
         "impressionViewable",
         this.impressionViewableHandler
-      ), this.impressionViewableHandler = null), this.slotVisibilityHandler && (s.removeEventListener(
+      ), this.impressionViewableHandler = null), this.slotVisibilityHandler && (n.removeEventListener(
         "slotVisibilityChanged",
         this.slotVisibilityHandler
-      ), this.slotVisibilityHandler = null), this.slotRequestedHandler && (s.removeEventListener(
+      ), this.slotVisibilityHandler = null), this.slotRequestedHandler && (n.removeEventListener(
         "slotRequested",
         this.slotRequestedHandler
-      ), this.slotRequestedHandler = null), this.slotResponseHandler && (s.removeEventListener(
+      ), this.slotRequestedHandler = null), this.slotResponseHandler && (n.removeEventListener(
         "slotResponseReceived",
         this.slotResponseHandler
-      ), this.slotResponseHandler = null), this.slotOnloadHandler && (s.removeEventListener("slotOnload", this.slotOnloadHandler), this.slotOnloadHandler = null);
+      ), this.slotResponseHandler = null), this.slotOnloadHandler && (n.removeEventListener("slotOnload", this.slotOnloadHandler), this.slotOnloadHandler = null);
     }
     if (this.gptSlot) {
       if (window.dreamsAllSlots) {
-        const s = window.dreamsAllSlots.indexOf(this.gptSlot);
-        s > -1 && window.dreamsAllSlots.splice(s, 1);
+        const n = window.dreamsAllSlots.indexOf(this.gptSlot);
+        n > -1 && window.dreamsAllSlots.splice(n, 1);
       }
       if (window.dreamsSlotsToUpdate) {
-        const s = window.dreamsSlotsToUpdate.indexOf(this.gptSlot);
-        s > -1 && window.dreamsSlotsToUpdate.splice(s, 1);
+        const n = window.dreamsSlotsToUpdate.indexOf(this.gptSlot);
+        n > -1 && window.dreamsSlotsToUpdate.splice(n, 1);
       }
       window.googletag?.destroySlots && window.googletag.destroySlots([this.gptSlot]), this.gptSlot = null;
     }
   }
   async firstUpdated() {
-    if (await A(this, $, Gt).call(this), !this.divId) {
-      const s = typeof crypto < "u" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
-      this.divId = `div-gpt-ad-${this.adUnit}-${s}`;
+    if (await $(this, y, Zt).call(this), !this.divId) {
+      const n = typeof crypto < "u" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+      this.divId = `div-gpt-ad-${this.adUnit}-${n}`;
     }
-    if (await A(this, $, Wt).call(this), this.apstag && this.pubId && !d.initialized_aps)
+    if (await $(this, y, Nt).call(this), this.apstag && this.pubId && !l.initialized_aps)
       if (typeof window.apstag?.init == "function")
         try {
           window.apstag.init({
             pubID: this.pubId,
             adServer: "googletag",
             bidTimeout: this.bidTimeout
-          }), d.initialized_aps = !0;
-        } catch (s) {
-          this.apstag = !1, f.dispatchAdError(this, {
+          }), l.initialized_aps = !0;
+        } catch (n) {
+          this.apstag = !1, u.dispatchAdError(this, {
             slotId: this.divId,
             adUnit: this.adUnit,
             phase: "apstag-init",
-            error: s instanceof Error ? s : String(s),
+            error: n instanceof Error ? n : String(n),
             recoverable: !0
           });
         }
       else
         this.apstag = !1;
-    if (this.prebid && !d.initialized_prebid)
+    if (this.prebid && !l.initialized_prebid)
       if (typeof window.pbjs?.que?.push == "function")
         try {
           window.pbjs.que.push(() => {
             try {
               if (this.prebidConfig) {
-                const s = typeof this.prebidConfig == "string" ? JSON.parse(this.prebidConfig) : this.prebidConfig;
-                window.pbjs.setConfig(s);
+                const n = typeof this.prebidConfig == "string" ? JSON.parse(this.prebidConfig) : this.prebidConfig;
+                window.pbjs.setConfig(n);
               }
-              window.pbjs.onEvent("bidWon", (s) => {
+              window.pbjs.onEvent("bidWon", (n) => {
                 window.dataLayer = window.dataLayer || [], window.dataLayer.push({
                   event: "prebid_bid_won",
-                  bidder: s.bidderCode,
-                  cpm: s.cpm,
-                  currency: s.currency,
-                  ad_unit: s.adUnitCode,
-                  size: s.size
+                  bidder: n.bidderCode,
+                  cpm: n.cpm,
+                  currency: n.currency,
+                  ad_unit: n.adUnitCode,
+                  size: n.size
                 });
               });
-            } catch (s) {
-              f.dispatchAdError(this, {
+            } catch (n) {
+              u.dispatchAdError(this, {
                 slotId: this.divId,
                 adUnit: this.adUnit,
                 phase: "prebid-init",
-                error: s instanceof Error ? s : String(s),
+                error: n instanceof Error ? n : String(n),
                 recoverable: !0
               });
             }
-          }), d.initialized_prebid = !0;
-        } catch (s) {
-          this.prebid = !1, f.dispatchAdError(this, {
+          }), l.initialized_prebid = !0;
+        } catch (n) {
+          this.prebid = !1, u.dispatchAdError(this, {
             slotId: this.divId,
             adUnit: this.adUnit,
             phase: "prebid-init",
-            error: s instanceof Error ? s : String(s),
+            error: n instanceof Error ? n : String(n),
             recoverable: !0
           });
         }
       else
         this.prebid = !1;
-    this.ready = !0, await this.updateComplete, A(this, $, Kt).call(this);
+    this.ready = !0, await this.updateComplete, $(this, y, Qt).call(this);
   }
   render() {
-    return this.ready ? T`
+    return this.ready ? x`
 			<div class="dae-container">
-				${this.enableTitle ? T`<span class="dae-label">${this.title}</span>` : ""}
-				${this.showSkeleton ? T`<dreams-ad-skeleton
-              width="${A(this, $, Jt).call(this)}"
-              height="${A(this, $, Yt).call(this)}"
-            ></dreams-ad-skeleton>` : T`<div class="dae-loader" data-ad-loader="${this.divId}"></div>`}
+				${this.enableTitle ? x`<span class="dae-label">${this.title}</span>` : ""}
+				${this.showSkeleton ? x`<dreams-ad-skeleton
+              width="${$(this, y, ee).call(this)}"
+              height="${$(this, y, ie).call(this)}"
+            ></dreams-ad-skeleton>` : x`<div class="dae-loader" data-ad-loader="${this.divId}"></div>`}
 				<div
 					class="dae-serving"
 					data-post-id="${this.divId}"
@@ -1779,43 +1929,45 @@ let d = class extends z {
 				>
 				</div>
 			</div>
-		` : T``;
+		` : x``;
   }
 };
-$ = /* @__PURE__ */ new WeakSet();
-qt = function() {
+y = /* @__PURE__ */ new WeakSet();
+Xt = function() {
   window.googletag = window.googletag || { cmd: [] };
-  const s = () => {
+  const n = () => {
     window.googletag.cmd.push(() => {
       if (window.dreamsAllSlots = window.dreamsAllSlots || [], window.dreamsSlotsToUpdate = window.dreamsSlotsToUpdate || [], window.googletag.pubadsReady === !0) return;
       g.isInitialized() && g.getLazyLoad() || window.googletag.pubads().disableInitialLoad(), typeof window.googletag.setConfig == "function" ? window.googletag.setConfig({ singleRequest: !0 }) : window.googletag.pubads().enableSingleRequest(), window.googletag.enableServices();
     });
   }, t = () => {
-    g.isInitialized() && (d.configApplied || (d.configApplied = !0, window.googletag.cmd.push(() => {
+    g.isInitialized() && (l.configApplied || (l.configApplied = !0, window.googletag.cmd.push(() => {
       const e = {}, i = g.getLazyLoad();
       i && (e.lazyLoad = i), g.getThreadYield() && (e.threadYield = "ENABLED_ALL_SLOTS");
-      const n = g.getCollapseEmptyDivs();
-      n !== "DISABLED" && (e.collapseDiv = n);
+      const s = g.getCollapseEmptyDivs();
+      s !== "DISABLED" && (e.collapseDiv = s);
       const r = g.getTargeting();
       r && (e.targeting = r), Object.keys(e).length > 0 && (typeof window.googletag.setConfig == "function" ? window.googletag.setConfig(e) : i && window.googletag.pubads().enableLazyLoad(i)), g.getCentering() && window.googletag.pubads().setCentering(!0);
-      const a = g.getPrivacy();
-      a && window.googletag.pubads().setPrivacySettings(a), A(this, $, dt).call(this);
-    })));
+      const o = g.getPrivacy();
+      o && window.googletag.pubads().setPrivacySettings(o);
+    }), nt.run(
+      () => window.googletag.cmd.push(() => $(this, y, mt).call(this))
+    )));
   };
-  s(), g.isInitialized() ? t() : g.whenReady().then(t).catch(() => {
-  }), d._setupNavigationListeners();
+  n(), g.isInitialized() ? t() : g.whenReady().then(t).catch(() => {
+  }), l._setupNavigationListeners();
 };
-Gt = async function() {
+Zt = async function() {
   if (this.adSlot === "interstitial") {
-    f.warn(
+    u.warn(
       '<dreams-ad-engine ad-slot="interstitial"> is deprecated. Configure interstitials via DreamsAdConfig.init({ interstitial: { enabled: true } }).'
     );
     return;
   }
   if (this.adSlot) {
     await g.whenReady();
-    const s = g.getSlot(this.adSlot);
-    s && (this.networkId || (this.networkId = g.getNetworkId()), this.adUnit || (this.adUnit = g.buildAdUnit(this.adSlot)), (!this.mapping || this.mapping.length === 0) && (this.mapping = s.mapping), (!this.sizing || this.sizing.length === 0) && (this.sizing = s.sizing), this.pubId || (this.pubId = g.getPubId() || ""), this.pubId && (this.apstag = !0));
+    const n = g.getSlot(this.adSlot);
+    n && (this.networkId || (this.networkId = g.getNetworkId()), this.adUnit || (this.adUnit = g.buildAdUnit(this.adSlot)), (!this.mapping || this.mapping.length === 0) && (this.mapping = n.mapping), (!this.sizing || this.sizing.length === 0) && (this.sizing = n.sizing), this.pubId || (this.pubId = g.getPubId() || ""), this.pubId && (this.apstag = !0));
   }
   if (typeof this.mapping == "string")
     try {
@@ -1842,64 +1994,64 @@ Gt = async function() {
       this.bidders = [];
     }
 };
-Wt = async function() {
+Nt = async function() {
   if (this.autoTargeting)
     try {
-      const s = await J.getTargeting();
-      this.resolvedTargeting = s.targeting, s.source === "timeout" && f.dispatchAdError(this, {
+      const n = await N.getTargeting();
+      this.resolvedTargeting = n.targeting, n.source === "timeout" && u.dispatchAdError(this, {
         slotId: this.divId,
         adUnit: this.adUnit,
         phase: "targeting-resolution",
         error: "window.dfp[@context] not present after retry budget",
         recoverable: !0
       });
-    } catch (s) {
-      this.resolvedTargeting = [], f.dispatchAdError(this, {
+    } catch (n) {
+      this.resolvedTargeting = [], u.dispatchAdError(this, {
         slotId: this.divId,
         adUnit: this.adUnit,
         phase: "targeting-resolution",
-        error: s instanceof Error ? s : String(s),
+        error: n instanceof Error ? n : String(n),
         recoverable: !0
       });
     }
   else this.targeting && this.targeting.length > 0 && (this.resolvedTargeting = this.targeting);
 };
-dt = function() {
-  if (d.outOfPageRegistered) return;
-  d.outOfPageRegistered = !0;
-  const s = g.getNetworkId(), t = g.getSitePrefix(), e = `/${s}/${t}-is-i`, i = (a, o) => {
+mt = function() {
+  if (l.outOfPageRegistered) return;
+  l.outOfPageRegistered = !0;
+  const n = g.getNetworkId(), t = g.getSitePrefix(), e = `/${n}/${t}-is-i`, i = (o, d) => {
     try {
-      const l = window.googletag.defineOutOfPageSlot(a, o);
-      l && (l.addService(window.googletag.pubads()), window.dreamsAllSlots.push(l));
-    } catch (l) {
-      f.dispatchAdError(this, {
+      const a = window.googletag.defineOutOfPageSlot(o, d);
+      a && (a.addService(window.googletag.pubads()), window.dreamsAllSlots.push(a));
+    } catch (a) {
+      u.dispatchAdError(this, {
         slotId: "",
-        adUnit: a,
+        adUnit: o,
         phase: "out-of-page-define",
-        error: l instanceof Error ? l : String(l),
+        error: a instanceof Error ? a : String(a),
         recoverable: !1
       });
     }
-  }, n = g.getInterstitial();
-  n?.enabled && i(
-    n.adUnit ? `/${s}/${n.adUnit}` : e,
+  }, s = g.getInterstitial();
+  s?.enabled && i(
+    s.adUnit ? `/${n}/${s.adUnit}` : e,
     window.googletag.enums.OutOfPageFormat.INTERSTITIAL
   );
   const r = g.getAnchor();
   if (r?.enabled) {
-    const a = r.adUnit ? `/${s}/${r.adUnit}` : `/${s}/${t}-is-a`;
-    (r.position === "top" || r.position === "both") && i(a, window.googletag.enums.OutOfPageFormat.TOP_ANCHOR), (r.position === "bottom" || r.position === "both") && i(
-      a,
+    const o = r.adUnit ? `/${n}/${r.adUnit}` : `/${n}/${t}-is-a`;
+    (r.position === "top" || r.position === "both") && i(o, window.googletag.enums.OutOfPageFormat.TOP_ANCHOR), (r.position === "bottom" || r.position === "both") && i(
+      o,
       window.googletag.enums.OutOfPageFormat.BOTTOM_ANCHOR
     );
   }
 };
-ct = function() {
-  const s = (t) => {
+wt = function() {
+  const n = (t) => {
     let e = 0;
     for (const i of t) {
-      const n = i[1];
-      typeof n == "number" && n > 1 && (e = Math.max(e, n));
+      const s = i[1];
+      typeof s == "number" && s > 1 && (e = Math.max(e, s));
     }
     return e;
   };
@@ -1909,26 +2061,33 @@ ct = function() {
     for (const i of this.mapping)
       i.viewport[0] <= t && (!e || i.viewport[0] > e.viewport[0]) && (e = i);
     if (e) {
-      const i = s(e.sizing);
+      const i = n(e.sizing);
       if (i > 0) return i;
     }
   }
   if (this.sizing && this.sizing.length > 0) {
-    const t = s(this.sizing);
+    const t = n(this.sizing);
     if (t > 0) return t;
   }
   return 2;
 };
-Kt = function() {
-  const s = `/${this.networkId}/${this.adUnit}`, t = this.divId, e = document.createElement("div");
+Qt = function() {
+  const n = `/${this.networkId}/${this.adUnit}`, t = this.divId, e = document.createElement("div");
   e.id = t, e.setAttribute("data-ad", this.divId), e.setAttribute("role", "complementary"), e.setAttribute("aria-label", "Advertisement"), e.classList.add("dae-slot"), e.style.cssText = "width:100%";
-  const i = A(this, $, ct).call(this), n = this.querySelector(".dae-serving");
-  n instanceof HTMLElement ? (n.style.minHeight = `${i}px`, n.appendChild(e)) : this.appendChild(e), setTimeout(() => {
+  const i = $(this, y, wt).call(this), s = this.querySelector(".dae-serving");
+  s instanceof HTMLElement ? (s.style.minHeight = `${i}px`, s.appendChild(e)) : this.appendChild(e);
+  let r = !1;
+  nt.run(() => {
+    r && !this.isConnected || $(this, y, te).call(this, n, t);
+  }), r = !0;
+};
+te = function(n, t) {
+  setTimeout(() => {
     try {
       if (!window.googletag?.cmd?.push) {
-        f.dispatchAdError(this, {
+        u.dispatchAdError(this, {
           slotId: t,
-          adUnit: s,
+          adUnit: n,
           phase: "slot-define",
           error: "googletag.cmd not available",
           recoverable: !1
@@ -1937,260 +2096,260 @@ Kt = function() {
       }
       window.googletag.cmd.push(() => {
         if (!document.getElementById(t)) {
-          f.dispatchAdError(this, {
+          u.dispatchAdError(this, {
             slotId: t,
-            adUnit: s,
+            adUnit: n,
             phase: "slot-display",
             error: `Slot div ${t} not in DOM, aborting`,
             recoverable: !1
           });
           return;
         }
-        let r;
+        let e;
         try {
-          r = window.googletag.defineSlot(s, this.sizing, t).addService(window.googletag.pubads());
-        } catch (o) {
-          f.dispatchAdError(this, {
+          e = window.googletag.defineSlot(n, this.sizing, t).addService(window.googletag.pubads());
+        } catch (s) {
+          u.dispatchAdError(this, {
             slotId: t,
-            adUnit: s,
+            adUnit: n,
             phase: "slot-define",
-            error: o instanceof Error ? o : String(o),
+            error: s instanceof Error ? s : String(s),
             recoverable: !1
           });
           return;
         }
         if (this.resolvedTargeting.length > 0) {
-          const o = {};
-          for (const l of this.resolvedTargeting)
-            o[l.key] = l.value;
+          const s = {};
+          for (const r of this.resolvedTargeting)
+            s[r.key] = r.value;
           try {
-            r.setConfig({ targeting: o });
-          } catch (l) {
-            f.dispatchAdError(this, {
+            e.setConfig({ targeting: s });
+          } catch (r) {
+            u.dispatchAdError(this, {
               slotId: t,
-              adUnit: s,
+              adUnit: n,
               phase: "targeting-resolution",
-              error: l instanceof Error ? l : String(l),
+              error: r instanceof Error ? r : String(r),
               recoverable: !0
             });
           }
         }
-        this.slotRenderHandler = (o) => {
-          if (o.slot.getSlotElementId() !== t) return;
-          const l = this.querySelector(".dae-loader");
-          l instanceof HTMLElement && (l.style.display = "none");
-          const c = this.querySelector("dreams-ad-skeleton");
-          c instanceof HTMLElement && (c.style.display = "none");
-          const h = document.getElementById(t), u = o.size?.length === 2 && o.size[0] <= 1 && o.size[1] <= 1;
-          if (o.isEmpty || u) {
+        this.slotRenderHandler = (s) => {
+          if (s.slot.getSlotElementId() !== t) return;
+          const r = this.querySelector(".dae-loader");
+          r instanceof HTMLElement && (r.style.display = "none");
+          const o = this.querySelector("dreams-ad-skeleton");
+          o instanceof HTMLElement && (o.style.display = "none");
+          const d = document.getElementById(t), a = s.size?.length === 2 && s.size[0] <= 1 && s.size[1] <= 1;
+          if (s.isEmpty || a) {
             if (!(g.isInitialized() && g.getKeepEmptyReserve())) {
-              h instanceof HTMLElement && (h.style.minHeight = "0");
-              const p = this.querySelector(".dae-serving");
-              p instanceof HTMLElement && (p.style.minHeight = "0");
+              d instanceof HTMLElement && (d.style.minHeight = "0");
+              const c = this.querySelector(".dae-serving");
+              c instanceof HTMLElement && (c.style.minHeight = "0");
             }
-          } else if (h instanceof HTMLElement) {
-            if (o.size?.length === 2) {
-              const [w, p] = o.size;
-              if (w > 1 && p > 1) {
-                h.style.minHeight = `${p}px`;
-                const v = h.querySelector("iframe");
-                v && (v.style.width = `${w}px`, v.style.height = `${p}px`);
+          } else if (d instanceof HTMLElement) {
+            if (s.size?.length === 2) {
+              const [h, c] = s.size;
+              if (h > 1 && c > 1) {
+                d.style.minHeight = `${c}px`;
+                const p = d.querySelector("iframe");
+                p && (p.style.width = `${h}px`, p.style.height = `${c}px`);
               }
             }
             typeof ResizeObserver < "u" && requestAnimationFrame(() => {
-              const w = h.querySelector("iframe");
-              if (w) {
-                const p = new ResizeObserver((v) => {
-                  for (const Xt of v) {
-                    const { width: Zt, height: ht } = Xt.contentRect;
-                    Zt > 1 && ht > 1 && (h.style.minHeight = `${ht}px`, p.disconnect());
+              const h = d.querySelector("iframe");
+              if (h) {
+                const c = new ResizeObserver((p) => {
+                  for (const v of p) {
+                    const { width: S, height: _ } = v.contentRect;
+                    S > 1 && _ > 1 && (d.style.minHeight = `${_}px`, c.disconnect());
                   }
                 });
-                p.observe(w), setTimeout(() => p.disconnect(), 1e4);
+                c.observe(h), setTimeout(() => c.disconnect(), 1e4);
               }
             });
           }
-          if (j.markRendered(
+          if (G.markRendered(
             t,
-            o.isBackfill === !0
+            s.isBackfill === !0
           ), this.dispatchEvent(
             new CustomEvent("ad:rendered", {
               bubbles: !0,
               detail: {
-                isEmpty: o.isEmpty,
-                size: o.size ?? null,
-                advertiserId: o.advertiserId ?? null,
-                creativeId: o.creativeId ?? null,
-                lineItemId: o.lineItemId ?? null,
-                isBackfill: o.isBackfill ?? !1,
+                isEmpty: s.isEmpty,
+                size: s.size ?? null,
+                advertiserId: s.advertiserId ?? null,
+                creativeId: s.creativeId ?? null,
+                lineItemId: s.lineItemId ?? null,
+                isBackfill: s.isBackfill ?? !1,
                 slotId: t,
-                adUnit: s
+                adUnit: n
               }
             })
-          ), this.trackViewability && !o.isEmpty) {
-            const w = document.getElementById(t);
-            w instanceof HTMLElement && Y.track(
-              w,
+          ), this.trackViewability && !s.isEmpty) {
+            const h = document.getElementById(t);
+            h instanceof HTMLElement && Q.track(
+              h,
               t,
               this.adSlot || this.adUnit
             );
           }
-        }, window.googletag.pubads().addEventListener("slotRenderEnded", this.slotRenderHandler), this.impressionViewableHandler = (o) => {
-          o.slot.getSlotElementId() === t && (j.markViewable(t), this.dispatchEvent(
+        }, window.googletag.pubads().addEventListener("slotRenderEnded", this.slotRenderHandler), this.impressionViewableHandler = (s) => {
+          s.slot.getSlotElementId() === t && (G.markViewable(t), this.dispatchEvent(
             new CustomEvent("ad:viewable", {
               bubbles: !0,
-              detail: { slotId: t, adUnit: s }
+              detail: { slotId: t, adUnit: n }
             })
           ));
         }, window.googletag.pubads().addEventListener(
           "impressionViewable",
           this.impressionViewableHandler
-        ), this.slotVisibilityHandler = (o) => {
-          if (o.slot.getSlotElementId() !== t) return;
-          const l = o.inViewPercentage, c = Math.floor(l / 25) * 25, h = Math.floor(this.lastVisibilityPct / 25) * 25;
-          c === h && this.lastVisibilityPct >= 0 || (this.lastVisibilityPct = l, this.dispatchEvent(
+        ), this.slotVisibilityHandler = (s) => {
+          if (s.slot.getSlotElementId() !== t) return;
+          const r = s.inViewPercentage, o = Math.floor(r / 25) * 25, d = Math.floor(this.lastVisibilityPct / 25) * 25;
+          o === d && this.lastVisibilityPct >= 0 || (this.lastVisibilityPct = r, this.dispatchEvent(
             new CustomEvent("ad:visibility", {
               bubbles: !0,
               detail: {
                 slotId: t,
-                adUnit: s,
-                inViewPercentage: l
+                adUnit: n,
+                inViewPercentage: r
               }
             })
           ));
         }, window.googletag.pubads().addEventListener(
           "slotVisibilityChanged",
           this.slotVisibilityHandler
-        ), this.slotRequestedHandler = (o) => {
-          o.slot.getSlotElementId() === t && this.dispatchEvent(
+        ), this.slotRequestedHandler = (s) => {
+          s.slot.getSlotElementId() === t && this.dispatchEvent(
             new CustomEvent("ad:requested", {
               bubbles: !0,
-              detail: { slotId: t, adUnit: s }
+              detail: { slotId: t, adUnit: n }
             })
           );
-        }, window.googletag.pubads().addEventListener("slotRequested", this.slotRequestedHandler), this.slotResponseHandler = (o) => {
-          o.slot.getSlotElementId() === t && this.dispatchEvent(
+        }, window.googletag.pubads().addEventListener("slotRequested", this.slotRequestedHandler), this.slotResponseHandler = (s) => {
+          s.slot.getSlotElementId() === t && this.dispatchEvent(
             new CustomEvent("ad:response", {
               bubbles: !0,
-              detail: { slotId: t, adUnit: s }
+              detail: { slotId: t, adUnit: n }
             })
           );
         }, window.googletag.pubads().addEventListener(
           "slotResponseReceived",
           this.slotResponseHandler
-        ), this.slotOnloadHandler = (o) => {
-          o.slot.getSlotElementId() === t && this.dispatchEvent(
+        ), this.slotOnloadHandler = (s) => {
+          s.slot.getSlotElementId() === t && this.dispatchEvent(
             new CustomEvent("ad:loaded", {
               bubbles: !0,
-              detail: { slotId: t, adUnit: s }
+              detail: { slotId: t, adUnit: n }
             })
           );
         }, window.googletag.pubads().addEventListener("slotOnload", this.slotOnloadHandler);
         try {
-          const o = window.googletag.sizeMapping();
-          this.mapping.forEach((l) => {
-            o.addSize(l.viewport, l.sizing);
-          }), r.defineSizeMapping(o.build());
-        } catch (o) {
-          f.dispatchAdError(this, {
+          const s = window.googletag.sizeMapping();
+          this.mapping.forEach((r) => {
+            s.addSize(r.viewport, r.sizing);
+          }), e.defineSizeMapping(s.build());
+        } catch (s) {
+          u.dispatchAdError(this, {
             slotId: t,
-            adUnit: s,
+            adUnit: n,
             phase: "size-mapping",
-            error: o instanceof Error ? o : String(o),
+            error: s instanceof Error ? s : String(s),
             recoverable: !0
           });
         }
-        this.gptSlot = r, this.refresh && window.dreamsSlotsToUpdate.push(r), window.dreamsAllSlots.push(r);
+        this.gptSlot = e, this.refresh && window.dreamsSlotsToUpdate.push(e), window.dreamsAllSlots.push(e);
         try {
           window.googletag.display(t);
-        } catch (o) {
-          f.dispatchAdError(this, {
+        } catch (s) {
+          u.dispatchAdError(this, {
             slotId: t,
-            adUnit: s,
+            adUnit: n,
             phase: "slot-display",
-            error: o instanceof Error ? o : String(o),
+            error: s instanceof Error ? s : String(s),
             recoverable: !1
           });
           return;
         }
         if (!(g.isInitialized() && !!g.getLazyLoad())) {
-          const o = this.apstag && this.pubId && typeof window.apstag?.fetchBids == "function", l = this.prebid && Array.isArray(this.bidders) && this.bidders.length > 0 && typeof window.pbjs?.requestBids == "function";
-          if (!o && !l)
+          const s = this.apstag && this.pubId && typeof window.apstag?.fetchBids == "function", r = this.prebid && Array.isArray(this.bidders) && this.bidders.length > 0 && typeof window.pbjs?.requestBids == "function";
+          if (!s && !r)
             try {
-              window.googletag.pubads().refresh([r]);
-            } catch (c) {
-              f.dispatchAdError(this, {
+              window.googletag.pubads().refresh([e]);
+            } catch (o) {
+              u.dispatchAdError(this, {
                 slotId: t,
-                adUnit: s,
+                adUnit: n,
                 phase: "slot-refresh",
-                error: c instanceof Error ? c : String(c),
+                error: o instanceof Error ? o : String(o),
                 recoverable: !1
               });
             }
           else {
-            const c = this.bidTimeout || 2e3;
-            let h = !1;
-            const u = () => {
-              h || (h = !0, this.pendingBidsTimeout && (clearTimeout(this.pendingBidsTimeout), this.pendingBidsTimeout = null), window.googletag.cmd.push(() => {
-                if (l)
+            const o = this.bidTimeout || 2e3;
+            let d = !1;
+            const a = () => {
+              d || (d = !0, this.pendingBidsTimeout && (clearTimeout(this.pendingBidsTimeout), this.pendingBidsTimeout = null), window.googletag.cmd.push(() => {
+                if (r)
                   try {
                     window.pbjs.setTargetingForGPTAsync([t]);
-                  } catch (p) {
-                    f.dispatchAdError(this, {
+                  } catch (c) {
+                    u.dispatchAdError(this, {
                       slotId: t,
-                      adUnit: s,
+                      adUnit: n,
                       phase: "prebid-init",
-                      error: p instanceof Error ? p : String(p),
+                      error: c instanceof Error ? c : String(c),
                       recoverable: !0
                     });
                   }
-                if (o)
+                if (s)
                   try {
                     window.apstag.setDisplayBids();
-                  } catch (p) {
-                    f.dispatchAdError(this, {
+                  } catch (c) {
+                    u.dispatchAdError(this, {
                       slotId: t,
-                      adUnit: s,
+                      adUnit: n,
                       phase: "apstag-init",
-                      error: p instanceof Error ? p : String(p),
+                      error: c instanceof Error ? c : String(c),
                       recoverable: !0
                     });
                   }
                 try {
-                  window.googletag.pubads().refresh([r]);
-                } catch (p) {
-                  f.dispatchAdError(this, {
+                  window.googletag.pubads().refresh([e]);
+                } catch (c) {
+                  u.dispatchAdError(this, {
                     slotId: t,
-                    adUnit: s,
+                    adUnit: n,
                     phase: "slot-refresh",
-                    error: p instanceof Error ? p : String(p),
+                    error: c instanceof Error ? c : String(c),
                     recoverable: !1
                   });
                 }
               }));
             };
             this.pendingBidsTimeout = setTimeout(
-              u,
-              c + 500
+              a,
+              o + 500
             );
-            const w = [];
-            o && w.push(
-              new Promise((p) => {
+            const h = [];
+            s && h.push(
+              new Promise((c) => {
                 window.apstag.fetchBids(
                   {
                     slots: [
                       {
                         slotID: t,
-                        slotName: s,
+                        slotName: n,
                         sizes: this.sizing
                       }
                     ]
                   },
-                  () => p()
+                  () => c()
                 );
               })
-            ), l && w.push(
-              new Promise((p) => {
+            ), r && h.push(
+              new Promise((c) => {
                 window.pbjs.que.push(() => {
                   try {
                     window.pbjs.addAdUnits([
@@ -2201,129 +2360,129 @@ Kt = function() {
                       }
                     ]), window.pbjs.requestBids({
                       adUnitCodes: [t],
-                      bidsBackHandler: () => p()
+                      bidsBackHandler: () => c()
                     });
-                  } catch (v) {
-                    f.dispatchAdError(this, {
+                  } catch (p) {
+                    u.dispatchAdError(this, {
                       slotId: t,
-                      adUnit: s,
+                      adUnit: n,
                       phase: "prebid-init",
-                      error: v instanceof Error ? v : String(v),
+                      error: p instanceof Error ? p : String(p),
                       recoverable: !0
-                    }), p();
+                    }), c();
                   }
                 });
               })
-            ), Promise.all(w).then(u);
+            ), Promise.all(h).then(a);
           }
         }
       });
-    } catch (r) {
-      f.dispatchAdError(this, {
+    } catch (e) {
+      u.dispatchAdError(this, {
         slotId: t,
-        adUnit: s,
+        adUnit: n,
         phase: "slot-define",
-        error: r instanceof Error ? r : String(r),
+        error: e instanceof Error ? e : String(e),
         recoverable: !1
       });
     }
   }, 0);
 };
-Jt = function() {
-  const s = typeof window < "u" ? window.innerWidth : 320;
-  return s >= 1280 ? 970 : s >= 728 ? 728 : 320;
+ee = function() {
+  const n = typeof window < "u" ? window.innerWidth : 320;
+  return n >= 1280 ? 970 : n >= 728 ? 728 : 320;
 };
-Yt = function() {
-  return A(this, $, ct).call(this);
+ie = function() {
+  return $(this, y, wt).call(this);
 };
-d.initialized = !1;
-d.old_url = "";
-d.initialized_aps = !1;
-d.initialized_prebid = !1;
-d.configApplied = !1;
-d.navigationListenersAttached = !1;
-d.outOfPageRegistered = !1;
-d._handleNavigation = () => {
-  const s = d._navigationKey();
-  d.old_url !== s && (window.googletag?.destroySlots && window.dreamsAllSlots?.length > 0 && (window.googletag.destroySlots(window.dreamsAllSlots), window.googletag.pubads().updateCorrelator()), d.old_url = s, window.dreamsAllSlots = [], window.dreamsSlotsToUpdate = [], d.outOfPageRegistered = !1, J.clearCache(), j.resetPageview());
+l.initialized = !1;
+l.old_url = "";
+l.initialized_aps = !1;
+l.initialized_prebid = !1;
+l.configApplied = !1;
+l.navigationListenersAttached = !1;
+l.outOfPageRegistered = !1;
+l._handleNavigation = () => {
+  const n = l._navigationKey();
+  l.old_url !== n && (window.googletag?.destroySlots && window.dreamsAllSlots?.length > 0 && (window.googletag.destroySlots(window.dreamsAllSlots), window.googletag.pubads().updateCorrelator()), l.old_url = n, window.dreamsAllSlots = [], window.dreamsSlotsToUpdate = [], l.outOfPageRegistered = !1, N.clearCache(), G.resetPageview(), nt.reset());
 };
-y([
-  m({ type: String })
-], d.prototype, "networkId", 2);
-y([
-  m({ type: String })
-], d.prototype, "adUnit", 2);
-y([
-  m({ type: String })
-], d.prototype, "divId", 2);
-y([
-  m({ type: String, attribute: "ad-slot" })
-], d.prototype, "adSlot", 2);
-y([
-  m({ type: Array })
-], d.prototype, "mapping", 2);
-y([
-  m({ type: Array })
-], d.prototype, "sizing", 2);
-y([
-  m({ type: Array })
-], d.prototype, "targeting", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "autoTargeting", 2);
-y([
-  Mt()
-], d.prototype, "resolvedTargeting", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "refresh", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "enableTitle", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "apstag", 2);
-y([
-  m({ type: String })
-], d.prototype, "pubId", 2);
-y([
-  m({ type: Number })
-], d.prototype, "bidTimeout", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "prebid", 2);
-y([
-  m({ type: String })
-], d.prototype, "prebidConfig", 2);
-y([
-  m({ type: Array })
-], d.prototype, "bidders", 2);
-y([
-  m({ type: String })
-], d.prototype, "title", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "trackViewability", 2);
-y([
-  m({ type: Boolean, reflect: !0 })
-], d.prototype, "showSkeleton", 2);
-y([
-  Mt()
-], d.prototype, "ready", 2);
-d = y([
-  Bt("dreams-ad-engine")
-], d);
-const Pt = {
+m([
+  f({ type: String })
+], l.prototype, "networkId", 2);
+m([
+  f({ type: String })
+], l.prototype, "adUnit", 2);
+m([
+  f({ type: String })
+], l.prototype, "divId", 2);
+m([
+  f({ type: String, attribute: "ad-slot" })
+], l.prototype, "adSlot", 2);
+m([
+  f({ type: Array })
+], l.prototype, "mapping", 2);
+m([
+  f({ type: Array })
+], l.prototype, "sizing", 2);
+m([
+  f({ type: Array })
+], l.prototype, "targeting", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "autoTargeting", 2);
+m([
+  Kt()
+], l.prototype, "resolvedTargeting", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "refresh", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "enableTitle", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "apstag", 2);
+m([
+  f({ type: String })
+], l.prototype, "pubId", 2);
+m([
+  f({ type: Number })
+], l.prototype, "bidTimeout", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "prebid", 2);
+m([
+  f({ type: String })
+], l.prototype, "prebidConfig", 2);
+m([
+  f({ type: Array })
+], l.prototype, "bidders", 2);
+m([
+  f({ type: String })
+], l.prototype, "title", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "trackViewability", 2);
+m([
+  f({ type: Boolean, reflect: !0 })
+], l.prototype, "showSkeleton", 2);
+m([
+  Kt()
+], l.prototype, "ready", 2);
+l = m([
+  Wt("dreams-ad-engine")
+], l);
+const Vt = {
   enabled: !0,
   addBodyClass: !0,
   bodyClass: "ad-blocker-detected",
   timeout: 1e3
-}, D = class D {
+}, O = class O {
   /**
    * Configure the ad block detector
    */
   static configure(t) {
-    this.config = { ...Pt, ...t };
+    this.config = { ...Vt, ...t };
   }
   /**
    * Check if ad blocker is detected (cached result)
@@ -2425,9 +2584,9 @@ const Pt = {
     });
   }
 };
-D.config = Pt, D.detected = null, D.detecting = null;
-let Rt = D;
-const Ut = {
+O.config = Vt, O.detected = null, O.detecting = null;
+let Bt = O;
+const Mt = {
   enabled: !1,
   positions: [],
   minViewportHeight: 768,
@@ -2435,12 +2594,12 @@ const Ut = {
   headerSelector: null,
   smoothTransition: !0,
   transitionDuration: 150
-}, N = class N {
+}, j = class j {
   /**
    * Configure the sticky manager
    */
   static configure(t) {
-    this.config = { ...Ut, ...t };
+    this.config = { ...Mt, ...t };
   }
   /**
    * Check if a position supports sticky
@@ -2454,27 +2613,27 @@ const Ut = {
   static enable(t, e, i) {
     if (!this.config.enabled || !this.isStickyPosition(i) || this.stickyAds.has(e) || window.innerHeight < this.config.minViewportHeight)
       return !1;
-    const n = t.querySelector(
+    const s = t.querySelector(
       '[class*="ad-serving"]'
     );
-    if (!n) return !1;
+    if (!s) return !1;
     const r = this.getTopOffset();
-    this.config.smoothTransition && (n.style.transition = `top ${this.config.transitionDuration}ms ease-out`), n.style.position = "sticky", n.style.top = `${r}px`, n.style.alignSelf = "flex-start", n.style.zIndex = "10";
-    const a = {
+    this.config.smoothTransition && (s.style.transition = `top ${this.config.transitionDuration}ms ease-out`), s.style.position = "sticky", s.style.top = `${r}px`, s.style.alignSelf = "flex-start", s.style.zIndex = "10";
+    const o = {
       adId: e,
       position: i,
       stickyTime: 0,
       totalTime: 0,
       isCurrentlySticky: !1
-    }, o = () => this.handleScroll(e, r), l = {
-      element: n,
+    }, d = () => this.handleScroll(e, r), a = {
+      element: s,
       container: t,
-      metrics: a,
+      metrics: o,
       startTime: Date.now(),
       stickyStartTime: null,
-      scrollHandler: o
+      scrollHandler: d
     };
-    return this.stickyAds.set(e, l), window.addEventListener("scroll", o, { passive: !0 }), !0;
+    return this.stickyAds.set(e, a), window.addEventListener("scroll", d, { passive: !0 }), !0;
   }
   /**
    * Disable sticky behavior for an ad
@@ -2535,18 +2694,19 @@ const Ut = {
     );
   }
 };
-N.config = Ut, N.stickyAds = /* @__PURE__ */ new Map(), N.lastScrollTime = 0;
-let Lt = N;
+j.config = Mt, j.stickyAds = /* @__PURE__ */ new Map(), j.lastScrollTime = 0;
+let Ot = j;
 export {
-  Rt as AdBlockDetector,
-  ke as DEFAULT_SLOTS,
-  d as DreamsAdComponent,
+  Bt as AdBlockDetector,
+  Pe as DEFAULT_SLOTS,
+  l as DreamsAdComponent,
   g as DreamsAdConfig,
-  U as DreamsAdSkeleton,
-  J as DreamsTargetingService,
-  f as Logger,
-  j as RefreshManager,
-  Lt as StickyManager,
-  Y as ViewabilityService,
-  Me as getSkeletonDimensions
+  R as DreamsAdSkeleton,
+  N as DreamsTargetingService,
+  nt as IpAddressService,
+  u as Logger,
+  G as RefreshManager,
+  Ot as StickyManager,
+  Q as ViewabilityService,
+  Ye as getSkeletonDimensions
 };

@@ -7,3 +7,4 @@ export * from "./adblock/";
 export * from "./refresh/";
 export * from "./logging/";
 export * from "./sticky/";
+export * from "./ip-address/";

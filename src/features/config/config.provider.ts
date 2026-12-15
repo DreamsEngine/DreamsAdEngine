@@ -55,6 +55,8 @@ export class DreamsAdConfig {
     }
 
     // Resolve lazyLoad: new `lazyLoad` takes precedence over deprecated `defaultLazyLoad`
+    const reinit = this.instance !== null;
+
     let resolvedLazyLoad: LazyLoadConfig | false = false;
     if (config.lazyLoad !== undefined) {
       resolvedLazyLoad = config.lazyLoad;
@@ -73,20 +75,25 @@ export class DreamsAdConfig {
         ...DEFAULT_SLOTS,
         ...config.slots,
       },
-      privacy: config.privacy || null,
+      privacy: this.instance?.privacy ?? null,
       interstitial: config.interstitial || null,
       anchor: config.anchor || null,
       threadYield: config.threadYield ?? false,
       collapseEmptyDivs: config.collapseEmptyDivs ?? "DISABLED",
       keepEmptyReserve: config.keepEmptyReserve ?? false,
       navigationScope: config.navigationScope ?? "href",
+      ipEndpoint: config.ipEndpoint || null,
       targeting: config.targeting || null,
     };
+
+    if (config.privacy) this.#mergePrivacy(config.privacy, reinit);
 
     if (this.readyResolve) {
       this.readyResolve();
       this.readyResolve = null;
     }
+
+    this.#notify();
   }
 
   /**
@@ -245,6 +252,11 @@ export class DreamsAdConfig {
     return this.instance!.navigationScope;
   }
 
+  static getIpEndpoint(): string | null {
+    this.assertInitialized();
+    return this.instance!.ipEndpoint;
+  }
+
   static getTargeting(): Record<string, string | string[]> | null {
     this.assertInitialized();
     return this.instance!.targeting;
@@ -267,15 +279,52 @@ export class DreamsAdConfig {
     }
   }
 
+  /**
+   * Update privacy settings at runtime. Keys merge with the current ones,
+   * as in GPT: keys not passed keep their value, `false` turns a flag off
+   * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+   */
   static setPrivacy(config: PrivacyConfig): void {
     this.assertInitialized();
-    this.instance!.privacy = config;
-    if (typeof window !== "undefined" && window.googletag) {
+    this.#mergePrivacy(config, true);
+    this.#notify();
+  }
+
+  /**
+   * Merge `update` into the stored privacy, skipping undefined keys, and,
+   * when `push` is set, send the same keys to GPT so both copies agree.
+   */
+  static #mergePrivacy(update: PrivacyConfig, push: boolean): void {
+    const defined = Object.fromEntries(
+      Object.entries(update).filter(([, value]) => value !== undefined),
+    ) as PrivacyConfig;
+    this.instance!.privacy = { ...this.instance!.privacy, ...defined };
+    if (push && typeof window !== "undefined" && window.googletag) {
       window.googletag.cmd.push(() => {
         window.googletag
           .pubads()
-          .setPrivacySettings(config as Record<string, boolean>);
+          .setPrivacySettings(defined as Record<string, boolean | null>);
       });
+    }
+  }
+
+  static #listeners = new Set<() => void>();
+
+  /**
+   * Call `fn` after every `init()` and `setPrivacy()`, so services that
+   * depend on the endpoint or privacy flags can react at once.
+   */
+  static onChange(fn: () => void): void {
+    this.#listeners.add(fn);
+  }
+
+  static #notify(): void {
+    for (const fn of this.#listeners) {
+      try {
+        fn();
+      } catch (e) {
+        Logger.error("config listener failed", e);
+      }
     }
   }
 

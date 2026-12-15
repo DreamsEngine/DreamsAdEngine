@@ -6,10 +6,17 @@ export interface LazyLoadConfig {
     renderMarginPercent: number;
     mobileScaling: number;
 }
+/**
+ * GPT privacy settings. Updates merge: keys left out keep their value, as
+ * in `pubads().setPrivacySettings()`. `null` clears `childDirectedTreatment`
+ * and `underAgeOfConsent`; `false` turns any flag off.
+ */
 export interface PrivacyConfig {
     restrictDataProcessing?: boolean;
-    childDirectedTreatment?: boolean;
-    underAgeOfConsent?: boolean;
+    childDirectedTreatment?: boolean | null;
+    underAgeOfConsent?: boolean | null;
+    nonPersonalizedAds?: boolean;
+    limitedAds?: boolean;
     trafficSource?: boolean;
 }
 export interface InterstitialConfig {
@@ -49,7 +56,11 @@ export interface AdConfigInit {
     slots?: Record<string, SlotConfig>;
     /** Set to true to allow re-initialization (overwrites existing config) */
     force?: boolean;
-    /** GDPR/CCPA privacy settings */
+    /**
+     * GDPR/CCPA privacy settings. A forced re-init merges them into the
+     * current ones, as `setPrivacy()` does, and omitting them keeps the
+     * current ones.
+     */
     privacy?: PrivacyConfig;
     /** Web interstitial ad configuration */
     interstitial?: InterstitialConfig;
@@ -89,6 +100,20 @@ export interface AdConfigInit {
      */
     navigationScope?: NavigationScope;
     /**
+     * Same-origin URL that returns the visitor's IP encrypted for Google, as
+     * JSON `{"ip": "<payload>"}` (publisher-provided IP, Google's "Method 2").
+     * When set, each pageview's first ad request waits up to 300 ms for it and
+     * sends it through `googletag.setConfig({ ipAddress })`; any other answer
+     * or a timeout sends the request without it. The 300 ms runs per
+     * pageview: a navigation during the wait starts a new request, so a slot
+     * queued before it waits for both. Unset (default) changes nothing. No
+     * request is made while `restrictDataProcessing`, `childDirectedTreatment`,
+     * `underAgeOfConsent`, `nonPersonalizedAds` or `limitedAds` is on. Call `init()`
+     * before the first slot mounts. An IP address is personal data: cover it
+     * in the privacy notice before turning this on.
+     */
+    ipEndpoint?: string;
+    /**
      * Page-level key-value targeting, applied once via
      * `googletag.setConfig({ targeting })` when GPT config is applied.
      * Update it on SPA route changes with `DreamsAdConfig.setPageTargeting()`.
@@ -119,5 +144,6 @@ export interface AdConfigData {
     collapseEmptyDivs: "DISABLED" | "AFTER_FETCH" | "BEFORE_FETCH";
     keepEmptyReserve: boolean;
     navigationScope: NavigationScope;
+    ipEndpoint: string | null;
     targeting: Record<string, string | string[]> | null;
 }

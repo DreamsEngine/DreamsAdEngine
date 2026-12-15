@@ -33,6 +33,7 @@ export declare class DreamsAdConfig {
     static getCollapseEmptyDivs(): "DISABLED" | "AFTER_FETCH" | "BEFORE_FETCH";
     static getKeepEmptyReserve(): boolean;
     static getNavigationScope(): NavigationScope;
+    static getIpEndpoint(): string | null;
     static getTargeting(): Record<string, string | string[]> | null;
     /**
      * Update page-level targeting at runtime (e.g. on SPA route changes).
@@ -40,7 +41,17 @@ export declare class DreamsAdConfig {
      * their previous value.
      */
     static setPageTargeting(targeting: Record<string, string | string[]>): void;
+    /**
+     * Update privacy settings at runtime. Keys merge with the current ones,
+     * as in GPT: keys not passed keep their value, `false` turns a flag off
+     * and `null` clears `childDirectedTreatment` or `underAgeOfConsent`.
+     */
     static setPrivacy(config: PrivacyConfig): void;
+    /**
+     * Call `fn` after every `init()` and `setPrivacy()`, so services that
+     * depend on the endpoint or privacy flags can react at once.
+     */
+    static onChange(fn: () => void): void;
     static getSlot(slotName: string): SlotConfig | undefined;
     static getSlotMapping(slotName: string): DreamsAdMapping[];
     static getSlotSizing(slotName: string): number[][];
